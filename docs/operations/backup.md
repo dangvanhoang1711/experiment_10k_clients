@@ -3,9 +3,13 @@
 ## 21/11 — BERT import update
 
 Git destination remains private `dangvanhoang1711/fl_dagsnet_veremi_10000clients`, branch `main`.
-Prepared code/docs update: old-main BERT FL suite plus alignment fixes; CNN-LSTM executable code removed.
+Code/docs commit `8d297e1bbbc4503ebcd991ea7aa0363e7734ddf2` pushed successfully;
+remote `refs/heads/main` matched exactly. Old-main BERT FL suite plus alignment fixes;
+CNN-LSTM executable code removed. CPU checks: 75 BERT + 9 centralized passed,
+3 environment-dependent skips; notebook follow-up 9 passed. Staged credential scan PASS (125 files).
 No checkpoints, data, generated notebooks, credentials or old BERT DVC remotes/manifests included.
-No cleanup or DVC/cloud upload requested. Commit/push verification is reported in the task receipt.
+No cleanup or DVC/cloud upload requested. Whole-tree doc link check retains historical missing
+artifact/archive/PDF targets; current audit navigation resolves.
 
 ## Initial private repository — 21/11/2026
 
