@@ -8,7 +8,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ("mlp","tabm","bert","sae")
+MODELS = ("dagsnet","mlp","tabm","bert","sae")
 FILES = ["core/data.py","core/metrics.py","core/central_backbones.py",
          "knowledge/input_order.json","knowledge/dataset_contract.json","knowledge/label_mapping.json","scripts/run_central_backbones.py",
          "scripts/prepare_central_cache.py","scripts/audit_central_backbones.py","tests/test_central_backbones.py"]

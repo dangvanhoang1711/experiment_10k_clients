@@ -1,5 +1,12 @@
 # Git / DVC backup record
 
+## 21/11 — 303-run preparation push
+
+Scope: contract-based mixed audit for all cases, six-model central builder, 303-run
+plan and dependency check. Destination remains private origin/main. Plan unittest and
+diff checks passed. No credentials, datasets, checkpoints or generated notebooks staged.
+GPU pilot and production readiness remain pending; this push is source preparation only.
+
 ## 21/11 — dataset10003 configuration
 
 Prepared same private-main Git destination; dataset contract, loader/cache/resume guards,

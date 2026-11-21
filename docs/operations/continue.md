@@ -1,5 +1,15 @@
 # Continue — bàn giao sống, 01/11/2026 (giờ VN)
 
+## 21/11 — 303-run preparation
+
+Generated experiments/10k-experiment-plan.json: 6 centralized seed42, 252 single FL,
+45 mixed FL; 18 CANPerFL depend on matching model/seed FedAvg R50. Mixed V2X uses a2.
+Audit now reads contract counts and all three cases, with separate 10k outputs and
+case/method/seed repair keys. Central builder accepts DAGSNet. Plan unit check passed.
+These are planned configurations, not 303 built notebooks or launched runs.
+Next: GPU cache/precision/capacity pilots, notebook generation and quota-based scheduling.
+No pilot launched at this milestone; quota survey pending. Keep production gated.
+
 ## 21/11 — dataset configured, actual10003 clients
 
 Owner supplied Kaggle dataset; sidecars/client table and train/test samples audited.
