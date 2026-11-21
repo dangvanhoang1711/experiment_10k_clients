@@ -1,5 +1,9 @@
 # Bài học vận hành MobiHet
 
+- 21/11 private-repo import: old BERT notebook cloned its former standalone repo. Embed exact
+  local source with SHA-256 manifest instead; test unpacked files, not only cell syntax. Windows
+  snapshot names must use POSIX separators. Dataset is explicit; old account launchers stay historical.
+
 - 19/11 terminal resume: `ERROR`/`CANCEL_ACKNOWLEDGED` không tự chứng minh có checkpoint dùng được.
   Chỉ resume khi tải được marker + checkpoint + history liên tục và fingerprint khớp; nếu child terminal
   thiếu artifact, quay về parent `COMPLETE` gần nhất có committed round, không suy round từ tên slug.

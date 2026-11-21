@@ -6,9 +6,13 @@ Planned scope:
 
 - centralized;
 - 14 FL baselines × 6 single models × seeds 41/42/43;
+- models: DAGSNet, BERT, CNN-BiGRU-Attention, MLP, TabM, SAE; CNN-LSTM removed;
 - 3 fixed mixed-model cases × seeds 41/42/43;
 - same protocol, model code and evaluation contracts as the audited 5,343-client repository;
 - intended scientific change: client population/partition only.
+
+BERT standalone FL from old main is under [bert/](bert/README.md).
+Configuration checks and retained architecture-specific adapters: [alignment audit](docs/research/bert-import-alignment.md).
 
 ## Current gate
 

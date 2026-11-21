@@ -59,43 +59,7 @@ class TCNN(nn.Module):
         return self.head(self.blocks(x.unsqueeze(-1)).flatten(1))
 
 
-class CNNLSTM(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.conv = nn.Sequential(nn.Conv1d(77, 512, 1), nn.Tanh(), nn.Conv1d(512, 256, 1), nn.Tanh())
-        self.lstm = nn.LSTM(256, 128, num_layers=2, batch_first=True)
-        self.head = nn.Linear(128, 16)
-
-    def forward(self, x):
-        z = self.conv(x.transpose(1, 2)).transpose(1, 2)
-        z, _ = self.lstm(z)
-        return self.head(z[:, -1])
-
-
-class CNNLSTMFeature(nn.Module):
-    """One message: 77 scalar feature positions, not a temporal message window.
-
-    Budget adaptation: Conv256/128, two LSTM96 layers, 196,240 parameters.
-    The historical CNNLSTM above remains available for its existing checkpoints.
-    """
-    def __init__(self):
-        super().__init__()
-        self.conv = nn.Sequential(nn.Conv1d(1, 256, 1), nn.Tanh(),
-                                  nn.Conv1d(256, 128, 1), nn.Tanh())
-        self.lstm = nn.LSTM(128, 96, num_layers=2, batch_first=True)
-        self.head = nn.Linear(96, 16)
-
-    def forward(self, x):
-        if x.ndim != 2 or x.shape[1] != 77:
-            raise ValueError("cnn-lstm-feature expects (batch, 77), one message per row")
-        z = self.conv(x.unsqueeze(1)).transpose(1, 2)
-        z, _ = self.lstm(z)
-        return self.head(z[:, -1])
-
-
 def build_model(name):
-    if name == "cnn-lstm-feature":
-        return CNNLSTMFeature()
     if name == "mambacnn":
         from core.mambacnn import MambaCNN
         return MambaCNN()
@@ -117,7 +81,7 @@ def build_model(name):
     if name == "mlp":
         return nn.Sequential(nn.Linear(77, 64), nn.ReLU(), nn.Dropout(0.1),
                              nn.Linear(64, 32), nn.ReLU(), nn.Dropout(0.1), nn.Linear(32, 16))
-    return {"bert": FeatureBERT, "tcnn": TCNN, "cnn-lstm": CNNLSTM, "tabm": TabM}[name]()
+    return {"bert": FeatureBERT, "tcnn": TCNN, "tabm": TabM}[name]()
 
 
 def classification_loss(logits, target):

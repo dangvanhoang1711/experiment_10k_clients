@@ -1,5 +1,12 @@
 # Git / DVC backup record
 
+## 21/11 — BERT import update
+
+Git destination remains private `dangvanhoang1711/fl_dagsnet_veremi_10000clients`, branch `main`.
+Prepared code/docs update: old-main BERT FL suite plus alignment fixes; CNN-LSTM executable code removed.
+No checkpoints, data, generated notebooks, credentials or old BERT DVC remotes/manifests included.
+No cleanup or DVC/cloud upload requested. Commit/push verification is reported in the task receipt.
+
 ## Initial private repository — 21/11/2026
 
 - GitHub: `https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients`;

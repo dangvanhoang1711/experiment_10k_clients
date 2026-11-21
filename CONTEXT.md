@@ -1,5 +1,10 @@
 # CONTEXT — fl_dagsnet_veremi_v2 / FL baselines + MobiHet trên VeReMi NextGen v4 (5.343 xe)
 
+> 21/11/2026 current scope: six models = DAGSNet, BERT, CNN-BiGRU-Attention, MLP, TabM, SAE.
+> BERT standalone FL imported from old main and aligned; CNN-LSTM removed from executable source.
+> [Alignment audit](docs/research/bert-import-alignment.md). No training launched; 10,000-client dataset still pending.
+> Older status/results below describe the inherited 5,343-client experiments.
+
 > **10.000-client repository override — 21/11/2026:** repository mới phục vụ ma trận
 > centralized + 14 baseline × 6 single model × 3 seed + 3 mixed case × 3 seed.
 > Nội dung 5.343-client bên dưới là baseline kế thừa, không phải trạng thái chạy mới.

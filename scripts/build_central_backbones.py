@@ -8,8 +8,8 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ("mlp","tabm","bert","cnn-lstm-feature","sae")
-FILES = ["core/data.py","core/metrics.py","core/central_backbones.py","core/central_windows.py",
+MODELS = ("mlp","tabm","bert","sae")
+FILES = ["core/data.py","core/metrics.py","core/central_backbones.py",
          "knowledge/input_order.json","knowledge/label_mapping.json","scripts/run_central_backbones.py",
          "scripts/prepare_central_cache.py","scripts/audit_central_backbones.py","tests/test_central_backbones.py"]
 
@@ -17,7 +17,7 @@ FILES = ["core/data.py","core/metrics.py","core/central_backbones.py","core/cent
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--owner", required=True)
-    ap.add_argument("--model", choices=(*MODELS,"cnn-lstm","grande","gru-attention","cnn-bigru-attention","mambacnn","probe"), required=True)
+    ap.add_argument("--model", choices=(*MODELS,"grande","gru-attention","cnn-bigru-attention","mambacnn","probe"), required=True)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--parent", help="attach owner/slug for same-model cross-session resume")
     ap.add_argument("--parent-artifacts", type=Path, help="version-scoped pull with frozen source/config and last epoch checkpoint")
@@ -25,7 +25,7 @@ def main():
     a = ap.parse_args()
     if a.parent and a.model == "probe":
         ap.error("probe has no parent")
-    source = {f:(ROOT/f).read_text(encoding="utf-8") for f in [*FILES,"core/grande.py","core/dagsnet.py","core/sae.py","core/gru_attention.py","core/cnn_bigru_attention.py","core/mambacnn.py"]}
+    source = {f:(ROOT/f).read_text(encoding="utf-8") for f in [*FILES,"core/grande.py","core/dagsnet.py","core/sae.py","core/tabm.py","core/gru_attention.py","core/cnn_bigru_attention.py","core/mambacnn.py"]}
     if a.model == "mambacnn":
         source["scripts/check_mambacnn_cuda.py"] = (ROOT/"scripts/check_mambacnn_cuda.py").read_text(encoding="utf-8")
     hashes = {f:hashlib.sha256(s.encode()).hexdigest() for f,s in source.items()}
@@ -82,15 +82,14 @@ for name,digest in {parent_hashes!r}.items():
 shutil.copytree(parent, out/parent.name, copy_function=shutil.copyfile, ignore=shutil.ignore_patterns(".epoch_*"))
 print("IMPORTED epoch {a.parent_epoch}; next epoch {a.parent_epoch+1}",flush=True)
 ''')
-    cells.append(f'''run(sys.executable,"scripts/prepare_central_cache.py","--cache",cache,
-    *{(["--windows"] if a.model == "cnn-lstm" else [])!r})
+    cells.append(f'''run(sys.executable,"scripts/prepare_central_cache.py","--cache",cache)
 ''')
     if a.model == "grande" and not a.parent:
         cells.append('''for name in ("dagsnet","grande"):
     run("torchrun","--standalone","--nproc_per_node=2","scripts/run_central_backbones.py",
         "--cache",cache,"--out",out/("timing-"+name),"--model",name,"--epochs","50","--probe")
 ''')
-    if a.model in ("cnn-bigru-attention", "cnn-lstm-feature") and not a.parent:
+    if a.model == "cnn-bigru-attention" and not a.parent:
         cells.append(f'''run("torchrun","--standalone","--nproc_per_node=2","scripts/run_central_backbones.py",
     "--cache",cache,"--out",out/"timing-{a.model}","--model","{a.model}",
     "--epochs","50","--probe")
@@ -113,13 +112,6 @@ print("MAMBA_BUDGET", "estimated_hours_50", probe["estimated_hours_50_epochs"],
       "remaining_hours", available_seconds/3600, flush=True)
 assert 0 < epoch_seconds*1.5 < available_seconds, "probe: one epoch cannot safely fit session; inspect timing before training"
 assert equivalence.returncode == 0, "CUDA equivalence gate failed; timing only, no production"
-''')
-    if a.model == "cnn-lstm-feature" and not a.parent:
-        cells.append('''probe = json.loads((out/"timing-cnn-lstm-feature"/"probe.json").read_text())
-epoch_seconds = sum(probe["estimated_train_eval_seconds_per_epoch"])
-available_seconds = 11.25*3600-(time.monotonic()-start)
-print("CNN_LSTM_BUDGET", probe["estimated_hours_50_epochs"], "hours/50epochs", flush=True)
-assert 0 < epoch_seconds*1.5 < available_seconds, "probe: one epoch cannot safely fit session"
 ''')
     cells.append(f'''for name in {(MODELS if a.model=="probe" else (a.model,))!r}:
     budget = 11.25-(time.monotonic()-start)/3600

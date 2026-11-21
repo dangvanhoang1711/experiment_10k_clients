@@ -1,5 +1,9 @@
 # Centralized VeReMi v4 — năm backbone, 50 epoch
 
+> Historical 5,343-client experiments. CNN-LSTM was removed from this repository's executable
+> source on 21/11/2026; former aliases/configuration below describe archived runs only.
+> Current six-model scope: [BERT import audit](bert-import-alignment.md).
+
 ## CNN–LSTM một bản tin — đã push14/11/2026
 
 Owner đồng ý thống nhất thông tin đầu vào: một dòng77feature, không lịch sử10bản tin. Alias mới **`cnn-lstm-feature`**, [model](../../core/central_backbones.py): input ngoài(B,77), nội bộ77vị trí×1giá trị → Conv1d1→256→128(kernel1,Tanh) → hai LSTM hidden96 → hidden vị trí cuối → Linear96→16. **196.240tham số train/inference**, gồm Conv768+32.896, LSTM86.784+74.496, head1.552. Đây là bản chuyển thể theo ngân sách~200k; quan hệ tuần tự là thứ tự feature, không phải thời gian. Conv kernel1 không trộn vị trí; LSTM đảm nhiệm phần đó.
@@ -74,7 +78,7 @@ Checkpoint cho thấy 57/480 ngưỡng của cột đang được chọn vượt
 
 ## Chạy và kiểm
 
-- [Runner](../../scripts/run_central_backbones.py), [backbone](../../core/central_backbones.py), [temporal index](../../core/central_windows.py), [builder](../../scripts/build_central_backbones.py), [tests](../../tests/test_central_backbones.py).
+- [Runner](../../scripts/run_central_backbones.py), [backbone](../../core/central_backbones.py), historical temporal index `core/central_windows.py` (removed), [builder](../../scripts/build_central_backbones.py), [tests](../../tests/test_central_backbones.py).
 - Notebook đóng băng source local, hash source/data, đính dataset v4 public, chạy 2 T4. Dữ liệu cache ở temp. Model và output ở working. Probe đo trên global batch thật, sau warmup, cả train và eval, để lập ngân sách. File probe không chứa kết quả chất lượng của 50 epoch.
 - Tạo notebook bằng `python scripts/build_central_backbones.py --owner ACCOUNT --slug SLUG --model MODEL`. MODEL là `probe`, `bert`, `cnn-lstm`, `mlp`, `tabm`, `sae` hoặc `grande`. Nối tiếp bằng slug mới và `--parent ACCOUNT/PARENT_SLUG` cùng MODEL, cùng thư mục artifact và epoch đã commit. Notebook kiểm source của parent rồi mới train.
 - Kết quả run cần đối chiếu epoch 1…50, hash source/data, dự đoán → CM → 10 metric. Kiểm local CPU dùng fixture để kiểm forward/backward, đệm, biên split, resume và metric. Chi phí/độ chính xác thực nghiệm chỉ xác định khi chạy trên Kaggle.

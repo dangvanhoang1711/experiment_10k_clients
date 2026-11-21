@@ -18,8 +18,7 @@ if __name__ == '__main__':
     jobs = [(owner, f'tabm-fl-{method.replace("_", "-")}-s{seed}')
             for method in ('lwfednids', 'tinyproto', 'pfedes', 'nilm', 'fedtgp')
             for seed, owner in zip((41,42,43), OWNERS[method])]
-    jobs += [('qwerasdf3004', 'tabm-fl-v2x-htfl-s43'),
-             ('qwerasdf3004', 'veremi-central-cnn-lstm-feature-e50')]
+    jobs += [('qwerasdf3004', 'tabm-fl-v2x-htfl-s43')]
     from launch_tabm_remaining_wave import JOBS
     jobs += [(owner, f'tabm-fl-{method.replace("_", "-")}-s{seed}') for owner, method, seed in JOBS]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:

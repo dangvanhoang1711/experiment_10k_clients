@@ -1,5 +1,14 @@
 # Continue — bàn giao sống, 01/11/2026 (giờ VN)
 
+## 21/11 — BERT FL import and CNN-LSTM removal
+
+Six models: DAGSNet, BERT, CNN-BiGRU-Attention, MLP, TabM, SAE.
+BERT standalone runner is `bert/scripts/run_fl.py`; shared engine/defaults aligned with root.
+See [audit](../research/bert-import-alignment.md) for provenance, tests and adapters.
+No Kaggle runs started by this change. Historical account/run lists below are not a current launch plan.
+Next: freeze actual 10,000-client dataset, update both loader contracts and mixed assignments,
+then run GPU 2xT4 compile/precision/resource gates before the experiment matrix.
+
 ## 21/11 — khởi tạo repository 10.000-client
 
 Repo private mới lấy snapshot code/docs sạch từ 5.343-client; không mang checkpoint,

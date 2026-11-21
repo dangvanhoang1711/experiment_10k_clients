@@ -1,5 +1,10 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 21/11 BERT import: finite reported loss can hide 100% skipped steps in a CPU V2X fixture.
+  Old grouped BERT kept FP16 storage dtype even with AMP disabled. Use FP32 compute outside
+  CUDA autocast (retain FP64 reference tests); inspect applied/skipped telemetry. FedAvg/V2X
+  runner continuation now matches uninterrupted state and CMs for seeds41/42/43 on the small CPU fixture.
+
 - 18/11 BERT/V2X regression: loss thật, batch64, scale4096, seed41/42/43 trên CPU fp16 tái hiện gradient nonfinite ở attention in_proj_bias/out_proj.bias block0. FP32 cùng fixture/loss hữu hạn cả3seed. Sửa precision policy cho BERT+SAE riêng mixed V2X; không đổi kiến trúc/loss/LR/gate1%. tests/test_mixed_bert_precision.py; GPU T4 regression cũng PASS cả3seed (runs/mixed128-bert-precision-gpu.json); còn cần full-data gate, fixture không chứng minh đủ50round.
 
 - 18/11 mixed128: cả 6 V2X case1/3 seed41/42/43 fail full round đầu vì BERT AMP skip 2,62998–3,68301%, vượt gate1%. SAE-only FP32 fix không bao phủ BERT. Không nối/chạy lại nguyên mã lỗi; cần replay/precision proof riêng trước khi sửa và chạy lại.
