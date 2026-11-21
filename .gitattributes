@@ -1,1 +1,2 @@
 artifacts/*.zip filter=lfs diff=lfs merge=lfs -text
+experiments/mixed-model-10k-v1/* text eol=lf
