@@ -1,5 +1,18 @@
 # Git / DVC backup record
 
+## Initial private repository — 21/11/2026
+
+- GitHub: `https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients`;
+  visibility `private`; default branch `main`.
+- Clean source/docs snapshot: 328 files; initial commit
+  `8e1f131fcdc058338c70962453eaa5e5b3811180` verified against remote.
+- Excluded from snapshot: prior `artifacts/`, checkpoints, run outputs, generated notebooks,
+  local paper PDFs, credentials, `tmp/` and `output/`.
+- Checks: forbidden-artifact scan PASS; credential-pattern scan PASS; `compileall` PASS;
+  staged diff check PASS. Link scan still reports pre-existing broken links in archived handoff
+  and links to local copyrighted PDFs; no new 10.000-client link is broken.
+- DVC not configured. No 10.000-client dataset or experiment artifact exists yet.
+
 ## GitHub centralized CNN-LSTM-feature supplement — 20/11/2026
 
 - Remote: `origin` → `https://github.com/odixe06/experiment.git`; branch:
