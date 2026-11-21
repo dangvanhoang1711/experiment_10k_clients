@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-10k-clients",
+  "partition": "fixed supplied subclient partition (10003 clients from 5343 parent vehicles); train+val -> test",
+  "client_count": 10003,
+  "client_id_range": [
+    0,
+    10002
+  ],
+  "assignment_seed": 2026,
+  "assignment_algorithm": "Python Random(str(seed)+':'+case).shuffle(sorted client IDs)",
+  "rounding": "largest remainder; ties by declared model order",
+  "training_seeds": [
+    41,
+    42,
+    43
+  ],
+  "fixed_across": [
+    "methods",
+    "training_seeds",
+    "rounds",
+    "GPU_shards",
+    "resume"
+  ],
+  "cases": {
+    "case1": {
+      "ratios_percent": {
+        "dagsnet": 30,
+        "bert": 30,
+        "cnn-bigru-attention": 40
+      },
+      "counts": {
+        "dagsnet": 3001,
+        "bert": 3001,
+        "cnn-bigru-attention": 4001
+      },
+      "file": "case1.csv",
+      "sha256": "7ac2a7d882c124fe9b291493dc4f07688fb0f394e95461ae123929590f759fad"
+    },
+    "case2": {
+      "ratios_percent": {
+        "tabm": 30,
+        "sae": 30,
+        "mlp": 40
+      },
+      "counts": {
+        "tabm": 3001,
+        "sae": 3001,
+        "mlp": 4001
+      },
+      "file": "case2.csv",
+      "sha256": "0252b8e022ead871d5d27ebe691fd63aea3caa3f39ed15082bb075c33988f511"
+    },
+    "case3": {
+      "ratios_percent": {
+        "dagsnet": 20,
+        "bert": 20,
+        "cnn-bigru-attention": 20,
+        "tabm": 20,
+        "sae": 20
+      },
+      "counts": {
+        "dagsnet": 2001,
+        "bert": 2001,
+        "cnn-bigru-attention": 2001,
+        "tabm": 2000,
+        "sae": 2000
+      },
+      "file": "case3.csv",
+      "sha256": "05a7e82d2cb6be8416bc6a93e72a42b6d098af6d43b4d605de43e0923266af3d"
+    }
+  }
+}

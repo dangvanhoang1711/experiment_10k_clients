@@ -31,7 +31,7 @@ def test_protocol_and_data_contract():
         return next(ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body
                     if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "PROTOCOL" for t in n.targets))
     assert protocol(ROOT / "scripts/run_fl.py") == protocol(BERT / "scripts/run_fl.py")
-    for name in ("input_order.json", "label_mapping.json"):
+    for name in ("input_order.json", "label_mapping.json", "dataset_contract.json"):
         assert json.loads((ROOT / "knowledge" / name).read_text()) == json.loads((BERT / "knowledge" / name).read_text())
 
 

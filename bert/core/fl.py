@@ -31,6 +31,7 @@ class Env:
         if self.dev.type == "cuda":
             torch.cuda.set_device(self.dev)
         self.cfg, self.hp, self.lay = cfg, hp, Layout(cfg)
+        self.dataset_sha256 = D.CONTRACT_SHA256
         root = root or D.find_root()
         all_ids = np.arange(D.N_CLIENTS) if clients is None else np.sort(np.asarray(clients))
         sizes = self._sizes(root, cache)
@@ -54,10 +55,11 @@ class Env:
     def _sizes(root, cache):
         npy = os.environ.get("V4_NPY")
         if npy and os.path.exists(os.path.join(npy, "done")):
+            D.validate_npy(npy)
             n = np.zeros(D.N_CLIENTS, np.int64)
             n[np.load(os.path.join(npy, "train_ids.npy"))] = np.diff(np.load(os.path.join(npy, "train_off.npy")))
             return n
-        p = os.path.join(cache or ".", "train_sizes.npy")
+        p = os.path.join(cache or ".", f"train_sizes_{D.CONTRACT_SHA256[:16]}.npy")
         if os.path.exists(p):
             return np.load(p)
         import pyarrow.parquet as pq

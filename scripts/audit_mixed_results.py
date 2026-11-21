@@ -12,7 +12,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'scripts/cloud_dispatch'),str(ROOT/'.agents/ski
 import dispatcher as d
 from pull_kernel_output import fetch
 from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
-from core import metrics
+from core import data, metrics
 from core.model_assignment import load_assignment
 
 def audit(job):
@@ -47,17 +47,17 @@ def audit(job):
         for obj in (marker,manifest):
             assert all(obj[k]==job[k] for k in ('case','method','seed'))
         assert marker['complete'] and marker['last_round']==50
-        assert cfg['smoke_rows']==0 and len(cfg['clients'])==5343
+        assert cfg['smoke_rows']==0 and len(cfg['clients'])==data.N_CLIENTS
         assert cfg['assignment_sha256']==manifest['assignment_sha256']
         history=json.loads((dest/slug/'round_r050.json').read_text());assert history['round']==50
-        mapping=load_assignment(ROOT/'experiments/mixed-model-v1',job['case'])
+        mapping=load_assignment(ROOT/'experiments/mixed-model-10k-v1',job['case'])
         row['views']={};row['by_model']={}
         with np.load(dest/slug/'cms_r050.npz') as arr:
             ids=arr['ids'];assert len(ids)==5343 and set(ids)==set(mapping)
             for view in arr.files:
                 if view=='ids':continue
                 cms=arr[view]
-                assert cms.shape==(5343,16,16) and (cms>=0).all() and int(cms.sum())==9347679
+                assert cms.shape==(data.N_CLIENTS,16,16) and (cms>=0).all() and int(cms.sum())==9347679
                 assert (cms.sum((1,2))>0).all()
                 stat=metrics.summary(cms)
                 for key in metrics.TEN:assert abs(stat[key]-history[f'{view}/{key}'])<1e-10
@@ -97,7 +97,7 @@ def main():
                                          **{k:f'{stat[k]:.5f}' for k in metrics.TEN}))
     lines=['# Case 2 — kết quả mixed128 round 50','',
         '30% TabM, 30% SAE, 40% MLP; giữ nguyên dữ liệu từng xe. '+
-        'Ô có số đã qua final-CM audit: đủ5343xe/9347679dòng và10metric. Ô chưa đạt để trống.',
+        'Ô có số đã qua final-CM audit: đủ10003client/9347679dòng và10metric. Ô chưa đạt để trống.',
         '', '| Phương pháp | View | Seed41 | Seed42 | Seed43 |', '|---|---|---:|---:|---:|']
     for method in ('fedproto','fedtgp','tinyproto','v2x_htfl','pfedes'):
         view='client_proto' if method in ('fedproto','fedtgp','tinyproto') else 'client'

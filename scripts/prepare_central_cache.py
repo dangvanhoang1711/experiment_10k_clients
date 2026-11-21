@@ -32,12 +32,14 @@ def main():
     if (a.cache/"identity.json").exists():
         raise FileExistsError("cache already sealed")
     data.build_npy(str(root), str(a.cache))
-    identity = {k: digest(root/k) for k in ("label_mapping.json", "scaler.json")}
-    for split, n in (("train",37361273), ("test",9347679)):
+    identity = {k: digest(root/k) for k in data.CONTRACT["sidecar_sha256"]}
+    identity["dataset_sha256"] = data.CONTRACT_SHA256
+    for split, n in data.CONTRACT["split_rows"].items():
         x, y, ids, folds = [np.load(a.cache/f"{split}_{field}.npy", mmap_mode="r") for field in ("X","Y","ids","F")]
-        if x.shape != (n,77) or not np.array_equal(ids,np.arange(5343)) or len(y) != n:
+        if x.shape != (n,77) or not np.array_equal(ids,np.arange(data.N_CLIENTS)) or len(y) != n:
             raise ValueError(f"unexpected v4 {split} counts")
-        expected = [32685166,4676107,0] if split == "train" else [0,0,9347679]
+        fold_rows = data.CONTRACT["fold_rows"]
+        expected = [fold_rows["train"],fold_rows["val"],0] if split == "train" else [0,0,fold_rows["test"]]
         if np.bincount(folds, minlength=3).tolist() != expected or y.min() != 0 or y.max() != 15:
             raise ValueError(f"unexpected v4 {split} folds/classes")
         for field in ["X","Y","off","ids","F"]:

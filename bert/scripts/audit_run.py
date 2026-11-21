@@ -32,11 +32,11 @@ def test_support(path):
     if path.exists():
         return np.load(path)
     import pyarrow.parquet as pq
-    out = np.zeros((5343, 16), dtype=np.int64)
+    out = np.zeros((data.N_CLIENTS, 16), dtype=np.int64)
     for p in data.files(data.find_root(), "test"):
         t = pq.ParquetFile(p).read(columns=["client_id", "label"])
         ids, y = [t.column(k).to_numpy().astype(np.int64) for k in ("client_id", "label")]
-        out += np.bincount(ids * 16 + y, minlength=5343 * 16).reshape(5343, 16)
+        out += np.bincount(ids * 16 + y, minlength=data.N_CLIENTS * 16).reshape(data.N_CLIENTS, 16)
     assert out.sum() == 9347679 and (out.sum(1) > 0).all()
     path.parent.mkdir(parents=True, exist_ok=True)
     np.save(path, out)
@@ -48,7 +48,7 @@ def audit(root, support, seed=42, rounds=50):
     hp = cfg["hp"]
     locked = dict(rounds=rounds, batch=64, lr_max=1e-3, lr_min=1e-5, weight_decay=1e-4, clip=1.0, seed=seed, amp=True)
     assert all(hp[k] == v for k, v in locked.items()), hp
-    assert cfg["clients"] == 5343 and cfg["n_params"] == (10194 if cfg["method"] == "lwfednids" else (82128 if cfg["method"] == "v2x_htfl" else 77904))  # FeatureBERT; LwFedNIDS prunes, V2X-HtFL adds the projection
+    assert cfg["clients"] == data.N_CLIENTS and cfg["n_params"] == (10194 if cfg["method"] == "lwfednids" else (82128 if cfg["method"] == "v2x_htfl" else 77904))  # FeatureBERT; LwFedNIDS prunes, V2X-HtFL adds the projection
     assert cfg["method"] == "lwfednids" or cfg["cfg"] == cfg_full()
     rows = [json.loads(line) for line in (root / "rounds.jsonl").read_text().splitlines()]
     assert rows and [x["round"] for x in rows] == list(range(1, len(rows) + 1))
@@ -66,13 +66,13 @@ def audit(root, support, seed=42, rounds=50):
         p = root / f"cms_r{r:03d}.npz"
         hashes[p.name] = sha256(p)
         with np.load(p) as z:
-            assert np.array_equal(z["ids"], np.arange(5343))
+            assert np.array_equal(z["ids"], np.arange(data.N_CLIENTS))
             current = sorted(k for k in z.files if k != "ids")
             assert current and (views is None or current == views)
             views = current
             for v in views:
                 cm = z[v]
-                assert cm.shape == (5343, 16, 16) and np.issubdtype(cm.dtype, np.integer) and (cm >= 0).all()
+                assert cm.shape == (data.N_CLIENTS, 16, 16) and np.issubdtype(cm.dtype, np.integer) and (cm >= 0).all()
                 assert np.array_equal(cm.sum(2), support), (r, v, "test support mismatch")
                 s = metrics.summary(cm)
                 keys = metrics.TEN + ["client_f1_macro_mean", "client_f1_macro_p10", "client_f1_macro_median", "client_f1_macro_min", "f1_per_class"]

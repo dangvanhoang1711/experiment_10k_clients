@@ -17,8 +17,9 @@ Configuration checks and retained architecture-specific adapters: [alignment aud
 ## Current gate
 
 Initial commit is a clean source/documentation snapshot from the 5,343-client repository.
-No 10,000-client dataset identity, partition, assignment or run has been approved yet. Do not
-launch training or report 10,000-client results until those four items are frozen and audited.
+Dataset configured: actual **10,003 clients** (not 10,000 independent vehicles).
+See [dataset audit and fixed assignments](knowledge/dataset-10k.md). Source, loader,
+cache/checkpoint identity and active builders updated. No training launched; GPU gates remain.
 
 ## Baseline inherited from previous repository
 

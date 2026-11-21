@@ -23,7 +23,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from core import fl, grouped, local, metrics  # noqa: E402
+from core import data, fl, grouped, local, metrics  # noqa: E402
 from core.dagsnet import width  # noqa: E402
 from core.sae import fl_config as sae_config  # noqa: E402
 from core.tabm import config as tabm_config  # noqa: E402
@@ -73,7 +73,7 @@ def main():
         width(widths[rank] if widths else a.width)
     clients = None
     if a.subset:
-        clients = np.sort(np.random.default_rng(7).choice(5343, a.subset, replace=False)).tolist()
+        clients = np.sort(np.random.default_rng(7).choice(data.N_CLIENTS, a.subset, replace=False)).tolist()
     env = fl.Env(cfg, hp, clients=clients, cache=a.cache or None)
     M = importlib.import_module(f"methods.{a.method}").Method(env)
     cfg = env.cfg                                                     # a method may change the model (LwFedNIDS prunes it)
@@ -95,6 +95,7 @@ def main():
     start = 1
     if os.path.exists(state_p):
         s = torch.load(state_p, map_location="cpu", weights_only=True)
+        assert s.get("dataset_sha256") == data.CONTRACT_SHA256, "resume dataset changed"
         expected_cfg = width(widths[0]) if widths else cfg
         assert s["cfg"] == expected_cfg and s["method"] == a.method and s["hp"] == hp, "resume with a different config"
         if env.rank:
@@ -123,7 +124,8 @@ def main():
                          resume="allow", config={"method": a.method, "cfg": cfg, "hp": hp, "n_params": env.lay.P,
                                                  "clients": len(env.all_ids), "world": env.world, "backend": backend})
     if main_rank:
-        json.dump({"method": a.method, "cfg": cfg, "hp": hp, "n_params": env.lay.P, "n_buffers": env.lay.B,
+        json.dump({"dataset": data.CONTRACT["dataset"], "dataset_sha256": data.CONTRACT_SHA256,
+                   "method": a.method, "cfg": cfg, "hp": hp, "n_params": env.lay.P, "n_buffers": env.lay.B,
                    "clients": len(env.all_ids), "payload_bytes": M.payload_bytes(), "backend": backend},
                   open(os.path.join(a.out, "config.json"), "w"), indent=1)
 
@@ -154,7 +156,7 @@ def main():
         body = {"round": r, "method_state": M.state(), "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state(env.dev) if env.dev.type == "cuda" else None}
         if main_rank:
-            body.update(cfg=cfg, hp=hp, method=a.method, gen=gens)
+            body.update(cfg=cfg, hp=hp, method=a.method, gen=gens, dataset_sha256=data.CONTRACT_SHA256)
         tmp = my_state + ".tmp"
         torch.save(body, tmp)
         os.replace(tmp, my_state)

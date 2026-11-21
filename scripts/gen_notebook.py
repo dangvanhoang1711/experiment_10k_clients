@@ -5,11 +5,13 @@
         --metadata notebooks/fl2-fedavg/kernel-metadata.json
     python .claude/skills/kaggle-training-notebook/scripts/kaggle_as.py odixe0502 -- kaggle kernels push -p notebooks/fl2-fedavg
 
-The notebook clones github.com/odixe06/fl_dagsnet_veremi_v2 at --sha (default: local HEAD, must be pushed), reads the v4
+The notebook embeds local source (hash-verified; --sha is a provenance label) from github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients at --sha (default: local HEAD, must be pushed), reads the v4
 dataset mount, resumes from a previous session's output when --resume-kernel is given, and writes everything under
 /kaggle/working/<run>. notebooks/ is gitignored: embedded notebooks hold a credential.
 """
 import argparse
+import hashlib
+from pathlib import Path
 import json
 import os
 import shlex
@@ -17,10 +19,10 @@ import subprocess
 
 import nbformat
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = str(Path(__file__).resolve().parents[1])
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
-REPO = "https://github.com/odixe06/fl_dagsnet_veremi_v2.git"
+DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
+REPO = "https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients.git"
 WANDB_PROJECT = "fl-dagsnet-veremi-v2"
 
 
@@ -38,9 +40,23 @@ n = torch.cuda.device_count()
 assert n == 2, f"expected 2 GPUs, got {n}"
 assert all(torch.cuda.get_device_capability(i) == (7, 5) for i in range(n)), "expected Tesla T4"
 print(torch.__version__, sys.version, [torch.cuda.get_device_name(i) for i in range(n)])"""
-    yield "code", f"""subprocess.run(["git", "clone", "-q", "{REPO}", "/kaggle/temp/src"], check=True)
-subprocess.run(["git", "-C", "/kaggle/temp/src", "checkout", "-q", "{sha}"], check=True)
-print(subprocess.run(["git", "-C", "/kaggle/temp/src", "log", "-1", "--format=%H %s"], capture_output=True, text=True).stdout)"""
+    paths = [p for folder in ("core", "methods", "scripts", "tests")
+             for p in (Path(ROOT)/folder).glob("*.py")]
+    paths += list((Path(ROOT)/"knowledge").glob("*.json"))
+    source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
+    hashes = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in source.items()}
+    yield "code", f"""import json, hashlib
+from pathlib import Path
+source = {source!r}
+hashes = {hashes!r}
+for name, body in source.items():
+    assert hashlib.sha256(body.encode()).hexdigest() == hashes[name]
+    target = Path("/kaggle/temp/src")/name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(body, encoding="utf-8")
+Path("/kaggle/working/source_snapshot.json").write_text(json.dumps(source))
+Path("/kaggle/working/source_manifest.json").write_text(json.dumps(hashes, indent=2))
+print("embedded source base", "{sha}")"""
     if a.no_wandb:
         yield "code", 'os.environ["WANDB_MODE"] = "disabled"'
     else:
@@ -52,10 +68,16 @@ print("W&B authenticated")"""
     resume = ""
     if a.resume_kernel:
         resume = f"""prev = [p for p in glob.glob("/kaggle/input/**/{run}/state.pt", recursive=True)]
-assert prev, "resume requested but no {run}/state.pt in inputs"
+assert len(prev) == 1, "resume requested but missing/ambiguous {run}/state.pt"
+s = torch.load(prev[0], map_location="cpu", weights_only=True)
+assert s.get("dataset_sha256") == D.CONTRACT_SHA256, "parent belongs to another dataset"
+other = torch.load(Path(prev[0]).parent/"state_rank1.pt", map_location="cpu", weights_only=True)
+assert other["round"] == s["round"] and len(s["gen"]) == 2
+del s, other
 os.makedirs("/kaggle/working/{run}", exist_ok=True)
 for f in glob.glob(os.path.join(os.path.dirname(prev[0]), "*")):
-    shutil.copy(f, "/kaggle/working/{run}/")
+    dest = Path("/kaggle/working/{run}")/Path(f).name
+    shutil.copytree(f, dest, copy_function=shutil.copyfile) if Path(f).is_dir() else shutil.copyfile(f, dest)
 print("resumed from", prev[0])
 """
     yield "code", """t = time.monotonic()

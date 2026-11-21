@@ -24,7 +24,7 @@ def test_resume_matches_continuous(tmp_path, monkeypatch, method, seed):
                       F=np.zeros(2*n, dtype=np.int8))
         for key, value in arrays.items():
             np.save(cache / f"{split}_{key}.npy", value)
-    (cache / "done").write_text('["train", "test"]')
+    (cache / "done").write_text(json.dumps({"splits": ["train", "test"], "dataset_sha256": data.CONTRACT_SHA256}))
     monkeypatch.setenv("V4_NPY", str(cache))
     monkeypatch.setattr(data, "N_CLIENTS", 2)
     monkeypatch.setattr(data, "find_root", lambda: str(tmp_path))

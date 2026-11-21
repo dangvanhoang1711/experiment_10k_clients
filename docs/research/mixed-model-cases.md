@@ -1,5 +1,8 @@
 # Mixed-model: fixed vehicle assignments — 17/11/2026
 
+> 21/11 new population: use [10003-client assignments](../../knowledge/dataset-10k.md).
+> The5343-client mapping and run records below are historical.
+
 Owner confirmed: preserve each vehicle's existing data; randomize only its model.
 This supersedes the earlier 25%/25%/remaining allocation in heterogeneous-backbones.md.
 

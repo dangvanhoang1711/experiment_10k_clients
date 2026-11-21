@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core import metrics
+from core import data, metrics
 
 
 EXPECTED_TEST_ROWS = 9_347_679
@@ -42,7 +42,7 @@ def audit(root: Path, require_complete=True):
     assert cfg["method"] == manifest["method"]
     assert cfg["hp"]["seed"] == manifest["seed"]
     assert cfg["cfg"]["model"] == "tabm" and cfg["n_params"] == manifest["parameters"] == 6548
-    assert cfg["clients"] == 5343 and cfg["n_buffers"] == 0
+    assert cfg["clients"] == data.N_CLIENTS and cfg["n_buffers"] == 0
 
     metric_keys = metrics.TEN + ["client_f1_macro_mean", "client_f1_macro_p10",
                                  "client_f1_macro_median", "client_f1_macro_min"]
@@ -55,13 +55,13 @@ def audit(root: Path, require_complete=True):
         assert path.stat().st_size > 0
         with np.load(path, allow_pickle=False) as payload:
             ids = payload["ids"]
-            assert ids.shape == (5343,) and len(np.unique(ids)) == 5343
+            assert ids.shape == (data.N_CLIENTS,) and len(np.unique(ids)) == data.N_CLIENTS
             current_views = sorted(set(payload.files) - {"ids"})
             views = current_views if views is None else views
             assert current_views == views
             for view in views:
                 cms = payload[view]
-                assert cms.shape == (5343, 16, 16) and np.issubdtype(cms.dtype, np.integer)
+                assert cms.shape == (data.N_CLIENTS, 16, 16) and np.issubdtype(cms.dtype, np.integer)
                 assert int(cms.sum()) == EXPECTED_TEST_ROWS
                 total_cm_rows += int(cms.sum())
                 summary = metrics.summary(cms)

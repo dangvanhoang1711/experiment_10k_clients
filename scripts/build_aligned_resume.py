@@ -8,7 +8,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
 
@@ -40,8 +40,10 @@ print(torch.__version__, [torch.cuda.get_device_name(i) for i in range(2)], flus
     restore_source = f'''snapshots = list(Path("/kaggle/input").glob("**/source_snapshot.json"))
 manifests = list(Path("/kaggle/input").glob("**/source_manifest.json"))
 assert len(snapshots) == len(manifests) == 1, (snapshots, manifests)
+expected_contract = json.loads({(ROOT/"knowledge/dataset_contract.json").read_text()!r})
 source, hashes = json.loads(snapshots[0].read_text()), json.loads(manifests[0].read_text())
 assert source.keys() == hashes.keys()
+assert json.loads(source["knowledge/dataset_contract.json"]) == expected_contract, "parent dataset changed"
 for name, content in source.items():
     assert hashlib.sha256(content.encode()).hexdigest() == hashes[name], name
     path = Path("/kaggle/temp/src") / name

@@ -10,10 +10,10 @@ from core.model_assignment import CASES, assignment, load_assignment, write_bund
 
 class AssignmentTest(unittest.TestCase):
     def test_exact_counts_coverage_and_training_rng_independence(self):
-        expected = [(1603, 1603, 2137), (1603, 1603, 2137), (1069, 1069, 1069, 1068, 1068)]
+        expected = [(3001, 3001, 4001), (3001, 3001, 4001), (2001, 2001, 2001, 2000, 2000)]
         for case, values in zip(CASES, expected):
             original = assignment(case)
-            self.assertEqual(set(original), set(range(5343)))
+            self.assertEqual(set(original), set(range(10003)))
             self.assertEqual(Counter(original.values()), dict(zip(dict(CASES[case]), values)))
             for seed in (41, 42, 43):
                 random.seed(seed)
@@ -33,7 +33,7 @@ class AssignmentTest(unittest.TestCase):
                 right = load_assignment(temp, case, ids[1::2])
                 self.assertFalse(set(left) & set(right))
                 self.assertEqual(whole, left | right)
-            for ids in ([0, 0], [-1], [5343]):
+            for ids in ([0, 0], [-1], [10003]):
                 with self.assertRaises(ValueError):
                     load_assignment(temp, "case1", ids)
 

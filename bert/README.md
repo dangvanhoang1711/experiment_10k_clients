@@ -24,8 +24,8 @@ W&B defaults off; `--wandb` requires credential embedding before launch. Generat
 CANPerFL requires a matching FedAvg round-50 checkpoint; its fine-tuning schedule is 10 rounds,
 as in the old protocol.
 
-**Not yet ready for 10,000-client training:** loaders and subset sampling still contain the old
-5,343-client contract. Update all models together after freezing the new dataset.
+Dataset now configured for **10,003 clients**; see [audit](../knowledge/dataset-10k.md).
+Root/BERT loaders, subset sampling, cache and checkpoint identity use the same locked contract.
 GPU 2xT4/compile/full-data health checks remain required.
 
 Other imported scripts, MobiHet/T3 modules and [old documentation](../docs/bert/README.md)

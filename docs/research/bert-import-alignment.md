@@ -69,6 +69,9 @@ targets were intentionally not copied; current README/audit navigation resolves.
 
 ## Remaining launch gates
 
+Update21/11: dataset configuration and fixed assignment completed; see
+[dataset audit](../../knowledge/dataset-10k.md). Dataset-pending paragraph below describes the import milestone.
+
 The new dataset is **not yet configured**: both root and BERT still carry the inherited 5,343-client
 loader/subset contract. Freeze the actual 10,000-client data fingerprint, partition and fixed mixed
 assignments, then update every loader/runner together. Do not merely rename the old dataset.

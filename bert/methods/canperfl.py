@@ -27,6 +27,9 @@ class Method:
         assert hits, f"no FedAvg state matches {env.hp['init']}"
         s = torch.load(hits[0], map_location="cpu", weights_only=True)
         assert s["method"] == "fedavg" and s["cfg"] == env.cfg and s["round"] == 50, (s["method"], s["round"])
+        if hasattr(env, "dataset_sha256"):
+            assert s.get("dataset_sha256") == env.dataset_sha256, "FedAvg parent dataset changed"
+            assert s["hp"]["seed"] == env.hp["seed"], "FedAvg parent seed changed"
         self.p, self.b = s["method_state"]["p"].to(env.dev), s["method_state"]["b"].to(env.dev)
         self.bank_p, self.bank_b = self.p.repeat(env.K, 1), self.b.repeat(env.K, 1)
 

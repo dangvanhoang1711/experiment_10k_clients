@@ -1,5 +1,8 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 21/11: dataset named10k contains10003 subclients, not10000 vehicles. Row totals equal old dataset;
+  totals alone cannot identify partition. Verify split/client-table hashes and cache/checkpoint fingerprint.
+
 - 21/11 BERT import: finite reported loss can hide 100% skipped steps in a CPU V2X fixture.
   Old grouped BERT kept FP16 storage dtype even with AMP disabled. Use FP32 compute outside
   CUDA autocast (retain FP64 reference tests); inspect applied/skipped telemetry. FedAvg/V2X

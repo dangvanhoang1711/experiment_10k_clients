@@ -6,6 +6,7 @@ preallocated array) so peak RAM is one copy of X. Within a client, rows keep fil
 shuffles and evaluation sums confusion matrices, so neither depends on it. Train split = fold train + val (owner 29/10).
 """
 import glob
+import hashlib
 import json
 import os
 from dataclasses import dataclass
@@ -16,19 +17,44 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = json.load(open(os.path.join(HERE, "..", "knowledge", "input_order.json")))["inputs"]
-N_IN, N_CLS, N_CLIENTS = 77, 16, 5343
+CONTRACT = json.load(open(os.path.join(HERE, "..", "knowledge", "dataset_contract.json")))
+CONTRACT_SHA256 = hashlib.sha256(json.dumps(CONTRACT, sort_keys=True).encode()).hexdigest()
+N_IN, N_CLS, N_CLIENTS = CONTRACT["feature_count"], CONTRACT["class_count"], CONTRACT["client_count"]
+
+
+def validate_root(root):
+    """Reject an old/wrong mount before reading multi-GB parquet arrays."""
+    for name, expected in CONTRACT["sidecar_sha256"].items():
+        with open(os.path.join(root, name), "rb") as f:
+            actual = hashlib.file_digest(f, "sha256").hexdigest()
+        if actual != expected:
+            raise ValueError(f"Dataset identity mismatch: {name}")
+    return root
+
+
+def validate_npy(npy):
+    marker = json.load(open(os.path.join(npy, "done")))
+    if not isinstance(marker, dict) or marker.get("dataset_sha256") != CONTRACT_SHA256:
+        raise ValueError("NPY cache belongs to a different/unverified dataset; rebuild it")
 
 
 def find_root(start="/kaggle/input"):
     """Dataset root = directory holding train/ test/ label_mapping.json (Kaggle mount paths vary)."""
-    for r in [os.environ.get("V4_ROOT", ""), "/home/odixe/project/mobihet-features/data/v4-scaled"]:
-        if r and os.path.exists(os.path.join(r, "label_mapping.json")):
-            return r
+    explicit = os.environ.get("V4_ROOT", "")
+    if explicit:
+        return validate_root(explicit)
+    matches = []
     for p in glob.glob(os.path.join(start, "**", "label_mapping.json"), recursive=True):
         d = os.path.dirname(p)
         if os.path.isdir(os.path.join(d, "train")) and os.path.isdir(os.path.join(d, "test")):
-            return d
-    raise FileNotFoundError("v4 root (label_mapping.json + train/ + test/) not found")
+            try:
+                validate_root(d)
+            except (OSError, ValueError):
+                continue
+            matches.append(d)
+    if len(matches) != 1:
+        raise FileNotFoundError(f"Expected one verified 10003-client mount; found {len(matches)}")
+    return matches[0]
 
 
 @dataclass
@@ -61,16 +87,26 @@ FOLD = {"train": 0, "val": 1, "test": 2}
 def build_npy(root, out, clients=None, splits=("train", "test")):
     """One-time parquet -> npy (all clients, train with per-row fold code, test) in `out`; then load() reads from it via
     V4_NPY=out, each process memmapping the arrays and gathering only its clients (Kaggle: one reader, not one per rank)."""
+    validate_root(root)
     os.makedirs(out, exist_ok=True)
     for split in splits:
         assert split in ("train", "test"), split
         s = load(root, split, clients, with_fold=True)
+        if clients is None:
+            if len(s.Y) != CONTRACT["split_rows"][split] or not np.array_equal(s.ids, np.arange(N_CLIENTS)):
+                raise ValueError(f"Incomplete {split} data: client coverage/row count changed")
+            expected = [CONTRACT["fold_rows"]["train"], CONTRACT["fold_rows"]["val"], 0] if split == "train" \
+                else [0, 0, CONTRACT["fold_rows"]["test"]]
+            if np.bincount(s.F, minlength=3).tolist() != expected:
+                raise ValueError(f"Unexpected {split} fold counts")
         for k in ("X", "Y", "off", "ids", "F"):
             np.save(os.path.join(out, f"{split}_{k}.npy"), getattr(s, k))
-    open(os.path.join(out, "done"), "w").write(json.dumps(list(splits)))
+    open(os.path.join(out, "done"), "w").write(json.dumps({"splits": list(splits),
+        "dataset_sha256": CONTRACT_SHA256}))
 
 
 def load_npy(npy, split, clients=None, folds=None):
+    validate_npy(npy)
     X = np.load(os.path.join(npy, f"{split}_X.npy"), mmap_mode="r")
     Y, off, ids, F = (np.load(os.path.join(npy, f"{split}_{k}.npy")) for k in ("Y", "off", "ids", "F"))
     sel = np.arange(len(ids)) if clients is None else np.nonzero(np.isin(ids, list(clients)))[0]
@@ -93,6 +129,7 @@ def load(root, split, clients=None, cache=None, folds=None, with_fold=False):
     tag = "all" if clients is None else f"sub{len(set(clients))}_{abs(hash(tuple(sorted(set(clients))))) % 10**8}"
     if folds:
         tag += "_" + "+".join(sorted(folds))
+    tag = CONTRACT_SHA256[:16] + "_" + tag
     if cache:
         base = os.path.join(cache, f"{split}_{tag}")
         if os.path.exists(base + ".done"):
@@ -105,6 +142,8 @@ def load(root, split, clients=None, cache=None, folds=None, with_fold=False):
     for f in fs:
         t = pq.ParquetFile(f).read(columns=["client_id", "fold"])
         c = t.column("client_id").to_numpy().copy()
+        if len(c) and (c.min() < 0 or c.max() >= N_CLIENTS):
+            raise ValueError("client_id outside the locked dataset range")
         fo = t.column("fold").to_numpy(zero_copy_only=False)
         if folds:
             c[~np.isin(fo, list(folds))] = -1

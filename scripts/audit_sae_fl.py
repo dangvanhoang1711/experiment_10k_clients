@@ -7,7 +7,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
 METHODS = {"fedavg", "fedprox", "afpha", "fd-ids", "apfed", "lwfednids", "canperfl", "tinyproto",
            "pfedes", "nilm", "fedtgp", "perfedskd", "fedproto", "v2x-htfl"}
 

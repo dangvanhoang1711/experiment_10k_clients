@@ -73,7 +73,7 @@ def main():
         run = wandb.init(project=a.wandb, name=name, id=name, resume="allow",
                          config={"cfg": cfg, "n_params": n_params, "gate": a.gate, "epochs": a.epochs, "batch": a.batch})
     if rank == 0:
-        json.dump({"cfg": cfg, "n_params": n_params, "gate": a.gate, "epochs": a.epochs, "batch": a.batch,
+        json.dump({"dataset": D.CONTRACT["dataset"], "dataset_sha256": D.CONTRACT_SHA256, "cfg": cfg, "n_params": n_params, "gate": a.gate, "epochs": a.epochs, "batch": a.batch,
                    "train_rows": N, "eval_rows": int(ev.X.shape[0])}, open(os.path.join(a.out, "config.json"), "w"), indent=1)
     gen = torch.Generator(device=dev).manual_seed(a.seed)
     for ep in range(1, a.epochs + 1):

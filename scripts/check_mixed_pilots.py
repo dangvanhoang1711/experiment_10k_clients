@@ -32,7 +32,7 @@ def main():
                 if marker.exists():
                     smoke = json.loads(marker.read_text())
                     assert all(smoke[k] == job[k] for k in ("case", "method", "seed"))
-                    expected = json.loads((ROOT/"experiments/mixed-model-v1/manifest.json").read_text())["cases"][job["case"]]["sha256"]
+                    expected = json.loads((ROOT/"experiments/mixed-model-10k-v1/manifest.json").read_text())["cases"][job["case"]]["sha256"]
                     assert smoke["assignment_sha256"] == expected
                     history = [json.loads(line) for line in (dest/"smoke/rounds.jsonl").read_text().splitlines()]
                     assert [x["round"] for x in history] == [1, 2]
@@ -43,7 +43,7 @@ def main():
                     sys.path.insert(0, str(ROOT))
                     from core import metrics
                     from core.model_assignment import load_assignment, CASES
-                    mapping = load_assignment(ROOT/"experiments/mixed-model-v1", job["case"])
+                    mapping = load_assignment(ROOT/"experiments/mixed-model-10k-v1", job["case"])
                     with np.load(dest/"smoke/cms_r002.npz") as arrays:
                         ids = arrays['ids']
                         assert len(ids) == len(set(ids)) == 30

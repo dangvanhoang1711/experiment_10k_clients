@@ -9,7 +9,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 METHODS = {"fedavg", "fedprox", "afpha", "fd_ids", "apfed", "lwfednids", "canperfl", "tinyproto",
            "pfedes", "nilm", "fedtgp", "perfedskd", "fedproto", "v2x_htfl"}
@@ -37,7 +37,7 @@ def main():
              "mlp": {"display": "MLP", "parameters": 7600, "test": "tests/test_dense_recurrent_fl.py"},
              "cnn-bigru-attention": {"display": "CNN-BiGRU-Attention", "parameters": 118288,
                                       "test": "tests/test_dense_recurrent_fl.py"}}[args.backbone]
-    slug = args.slug or f"{args.backbone}-fl-{args.method.replace('_', '-')}-s{args.seed}"
+    slug = args.slug or f"{args.backbone}-10k-fl-{args.method.replace('_', '-')}-s{args.seed}"
     run = slug
     paths = sorted([*ROOT.glob("core/*.py"), *ROOT.glob("methods/*.py"),
                     ROOT / model["test"], ROOT / "tests/test_sae_fl.py", ROOT / "tests/test_aligned_fl.py", ROOT / "scripts/run_fl.py",
@@ -48,7 +48,7 @@ def main():
     hashes = {name: hashlib.sha256(value.encode()).hexdigest() for name, value in source.items()}
     manifest = {"experiment": f"single-backbone-{args.backbone}-baselines", "method": args.method, "seed": args.seed,
                 "backbone": model["display"], "parameters": model["parameters"], "rounds": 10 if args.method == "canperfl" else 50,
-                "parent": args.parent or None, "dataset": DATASET, "client_partition": "fixed-all-5343",
+                "parent": args.parent or None, "dataset": DATASET, "client_partition": "fixed-all-10003",
                 "seed_scope": "initialization-dropout-shuffle", "centralized_warm_start": False,
                 "protocol_revision": "dagsnet-aligned-v2", "tinyproto_mu": 0.00015,
                 "sae_variant": "ce-preclassifier93" if args.backbone == "sae" else None}
@@ -126,7 +126,7 @@ print(json.dumps(status), flush=True)
 '''
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_markdown_cell(
-        f"# {slug}\n\n{model['display']} single-backbone FL · {args.method} · seed {args.seed} · all 5,343 clients."),
+        f"# {slug}\n\n{model['display']} single-backbone FL · {args.method} · seed {args.seed} · all 10,003 clients."),
         code(setup), code(embed), code(cache), code(smoke), code(train)]
     nb.metadata.update({"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                         "language_info": {"name": "python", "version": "3.12"},

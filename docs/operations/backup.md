@@ -1,5 +1,14 @@
 # Git / DVC backup record
 
+## 21/11 — dataset10003 configuration
+
+Prepared same private-main Git destination; dataset contract, loader/cache/resume guards,
+active builders and new mixed assignment CSVs. No data/checkpoints/credentials/notebooks staged.
+Checks:66 BERT tests passed;17 root tests passed/1 CUDA skip; final dataset regression5 passed;
+five mixed-method state/CM resume and homogeneous parity checks passed. Compilation/diff checks pass.
+Remote sidecar/client table plus two-shard audit scope recorded in knowledge/dataset-10k.md.
+No training, DVC upload or cleanup. Historical documentation still contains old unavailable artifact links.
+
 ## 21/11 — BERT import update
 
 Git destination remains private `dangvanhoang1711/fl_dagsnet_veremi_10000clients`, branch `main`.

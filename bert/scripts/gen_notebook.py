@@ -17,6 +17,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = str(Path(__file__).resolve().parents[1])
+CONTRACT = json.load(open(os.path.join(ROOT, "knowledge", "dataset_contract.json")))
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
 
 REPO = "https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients.git"
@@ -41,7 +42,7 @@ print(torch.__version__, sys.version, [torch.cuda.get_device_name(i) for i in ra
     source_files = [p for folder in ("core", "methods", "scripts", "tests")
                     for p in (Path(ROOT) / folder).glob("*.py")]
     source_files += [Path(ROOT) / "knowledge" / n
-                     for n in ("input_order.json", "label_mapping.json", "runtime.json")]
+                     for n in ("input_order.json", "label_mapping.json", "runtime.json", "dataset_contract.json")]
     names = sorted({p.relative_to(Path(ROOT)).as_posix() for p in source_files}
                    | set(a.overlay))
     for name in names:
@@ -59,7 +60,7 @@ for name, spec in overlay.items():
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(data)
 files = [p for folder in ("core", "methods", "scripts") for p in (Path("/kaggle/temp/src") / folder).glob("*.py")]
-files += [Path("/kaggle/temp/src/knowledge") / n for n in ("input_order.json", "label_mapping.json", "runtime.json")]
+files += [Path("/kaggle/temp/src/knowledge") / n for n in ("input_order.json", "label_mapping.json", "runtime.json", "dataset_contract.json")]
 manifest = {{"base_sha": "{sha}", "overlay": {{n: s["sha256"] for n, s in overlay.items()}},
             "files": {{str(p.relative_to("/kaggle/temp/src")): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}}}
 provenance = Path("/kaggle/working/provenance")
@@ -133,7 +134,7 @@ def main():
     ap.add_argument("--owner", required=True)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--method", default="fedavg")
-    ap.add_argument("--dataset", required=True, help="explicit audited input dataset; no legacy default")
+    ap.add_argument("--dataset", default=CONTRACT["dataset"], choices=[CONTRACT["dataset"]], help="locked 10003-client dataset")
     ap.add_argument("--wandb", action="store_true", help="require embedded W&B credential; default off")
     ap.add_argument("--run", default="", help="run dir name (default slug); keep it across resume sessions")
     ap.add_argument("--rounds", type=int, default=50)

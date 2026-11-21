@@ -10,7 +10,7 @@ import nbformat
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("mlp","tabm","bert","sae")
 FILES = ["core/data.py","core/metrics.py","core/central_backbones.py",
-         "knowledge/input_order.json","knowledge/label_mapping.json","scripts/run_central_backbones.py",
+         "knowledge/input_order.json","knowledge/dataset_contract.json","knowledge/label_mapping.json","scripts/run_central_backbones.py",
          "scripts/prepare_central_cache.py","scripts/audit_central_backbones.py","tests/test_central_backbones.py"]
 
 
@@ -142,7 +142,7 @@ print("50 EPOCHS AUDITED" if complete else "PARTIAL; resume from latest committe
     runtime = json.loads((ROOT/"knowledge/runtime.json").read_text())
     meta = dict(id=f"{a.owner}/{a.slug}",title=a.slug,code_file=path.name,language="python",kernel_type="notebook",
                 is_private=True,enable_gpu=True,enable_internet=a.model == "mambacnn",machine_shape=runtime["machine_shape"],
-                docker_image=runtime["docker_image"],dataset_sources=["odixe0502/veremi-nextgen-v4-scaled-per-vehicle"],
+                docker_image=runtime["docker_image"],dataset_sources=["odixe0502/veremi-nextgen-v4-scaled-10k-clients"],
                 kernel_sources=[a.parent] if a.parent else [], competition_sources=[],model_sources=[])
     (d/"kernel-metadata.json").write_text(json.dumps(meta,indent=2))
     print(path, hashlib.sha256(path.read_bytes()).hexdigest())

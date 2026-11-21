@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import torch
 
-from core import fl, local, grouped, metrics
+from core import data, fl, local, grouped, metrics
 from core.dagsnet import width
 from core.model_assignment import CASES, load_assignment, sha256
 from methods.mixed import Method, METHODS
@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--method", choices=METHODS, required=True)
     ap.add_argument("--seed", type=int, choices=(41, 42, 43), required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"experiments/mixed-model-v1")
+    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"experiments/mixed-model-10k-v1")
     ap.add_argument("--smoke-clients", type=int, default=0)
     ap.add_argument("--smoke-rows", type=int, default=0, help="Diagnostic only: cap each client's train/test rows")
     ap.add_argument("--stop-after", type=int, default=50)
@@ -80,9 +80,9 @@ def main():
         env.n = torch.as_tensor(env.train.sizes, dtype=torch.float32, device=env.dev)
     if not args.smoke_clients:
         assert set(env.all_ids.tolist()) == set(mapping)
-        assert int(env.allreduce(env.n.double().sum())) == 37361273
+        assert int(env.allreduce(env.n.double().sum())) == data.CONTRACT["split_rows"]["train"]
         ntest = torch.tensor(len(env.test.Y), dtype=torch.int64, device=env.dev)
-        assert int(env.allreduce(ntest)) == 9347679
+        assert int(env.allreduce(ntest)) == data.CONTRACT["split_rows"]["test"]
     method = Method(env, args.method, mapping, models)
     backend = "eager"
     if args.compile:
@@ -103,7 +103,7 @@ def main():
         if cuda_rng is not None: torch.cuda.set_rng_state(cuda_rng, env.dev)
         backend = "compiled"
     args.out.mkdir(parents=True, exist_ok=True)
-    config = dict(method=args.method, case=args.case, hp=hp, world=env.world,
+    config = dict(dataset=data.CONTRACT["dataset"], dataset_sha256=data.CONTRACT_SHA256, method=args.method, case=args.case, hp=hp, world=env.world,
                   clients=env.all_ids.tolist(), smoke_rows=args.smoke_rows,
                   assignment_sha256=sha256((args.assignment_dir/f"{args.case}.csv").read_bytes()),
                   source_sha256=source_hash(), backend=backend, payload_bytes=method.payload_bytes(),

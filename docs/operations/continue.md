@@ -1,5 +1,13 @@
 # Continue — bàn giao sống, 01/11/2026 (giờ VN)
 
+## 21/11 — dataset configured, actual10003 clients
+
+Owner supplied Kaggle dataset; sidecars/client table and train/test samples audited.
+See [dataset record](../../knowledge/dataset-10k.md). Root/BERT loaders, cache identity,
+resume guards, active builders and fixed mixed assignments updated. No training launched.
+Next: GPU capacity/compile/precision gates, then explicitly authorized production runs.
+Old dataset-pending notes and account/job lists below are historical.
+
 ## 21/11 — BERT FL import and CNN-LSTM removal
 
 Six models: DAGSNet, BERT, CNN-BiGRU-Attention, MLP, TabM, SAE.

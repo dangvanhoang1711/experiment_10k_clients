@@ -44,8 +44,10 @@ for name,url in urls.items():
             if attempt==3:raise RuntimeError('Checkpoint download failed: '+name) from None
             time.sleep(2**attempt)
     print('RESTORED',name,target.stat().st_size,flush=True)
+expected_contract=json.loads({(ROOT/'knowledge/dataset_contract.json').read_text()!r})
 source=json.loads((parent/'source_snapshot.json').read_text())
 hashes=json.loads((parent/'source_manifest.json').read_text())
+assert json.loads(source['knowledge/dataset_contract.json'])==expected_contract, 'parent dataset changed'
 for name,body in source.items():
     assert hashlib.sha256(body.encode()).hexdigest()==hashes[name]
     path=Path('/kaggle/temp/src')/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body)

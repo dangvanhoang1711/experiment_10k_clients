@@ -1,5 +1,9 @@
 # Protocol chung — mọi phương pháp chạy đúng cấu hình này
 
+> 21/11 new repository override: supplied dataset has **10003 subclients from5343 parent vehicles**.
+> Use [locked dataset contract](../../knowledge/dataset-10k.md); seeds41/42/43.
+> Train/val/test row counts and remaining training settings below stay unchanged.
+
 Owner chốt 29/10/2026. Một phương pháp chỉ được khác ở **cơ chế của chính nó** (loss, cái gì trao đổi, cách gộp, siêu tham số
 riêng lấy từ bài gốc). Mọi thứ dưới đây dùng chung, code chung (`core/`), không sửa riêng cho một phương pháp.
 Đổi bất kỳ dòng nào ⇒ chạy lại mọi phương pháp.

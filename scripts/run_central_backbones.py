@@ -16,7 +16,7 @@ import torch.distributed as dist
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from core import metrics
+from core import data, metrics
 from core.central_backbones import build_model, classification_loss, predict
 from core.sae import batch_code_mean, sae_loss
 
@@ -90,6 +90,8 @@ def main():
                data=json.loads((a.cache/"identity.json").read_text()),
                params=sum(p.numel() for p in model.parameters()), optimizer="AdamW", wd=1e-4,
                lr_start=1e-3, lr_end=1e-5, clip=1.)
+    if not a.cpu and cfg["data"].get("dataset_sha256") != data.CONTRACT_SHA256:
+        raise ValueError("Centralized cache belongs to a different dataset")
     epochs = sorted(p for p in out.glob("epoch_[0-9][0-9][0-9]") if p.is_dir())
     first = len(epochs) + 1
     if [p.name for p in epochs] != [f"epoch_{i:03}" for i in range(1, first)]:
