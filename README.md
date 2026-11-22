@@ -1,4 +1,4 @@
-# fl_dagsnet_veremi_10000clients
+# experiment_10k_clients
 
 Private working repository for the **10,000-client** VeReMi experiment matrix.
 
