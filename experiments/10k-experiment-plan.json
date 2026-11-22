@@ -1,13 +1,43 @@
 {
   "dataset": "odixe0502/veremi-nextgen-v4-scaled-10k-clients",
   "client_count": 10003,
-  "total_runs": 303,
+  "total_runs": 315,
   "runs": [
+    {
+      "id": "central-10k-dagsnet-e50-s41",
+      "kind": "centralized",
+      "model": "dagsnet",
+      "seed": 41,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
     {
       "id": "central-10k-dagsnet-e50",
       "kind": "centralized",
       "model": "dagsnet",
       "seed": 42,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-dagsnet-e50-s43",
+      "kind": "centralized",
+      "model": "dagsnet",
+      "seed": 43,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-bert-e50-s41",
+      "kind": "centralized",
+      "model": "bert",
+      "seed": 41,
       "epochs": 50,
       "builder": "scripts/build_central_backbones.py",
       "phase": "centralized",
@@ -24,10 +54,50 @@
       "depends_on": []
     },
     {
+      "id": "central-10k-bert-e50-s43",
+      "kind": "centralized",
+      "model": "bert",
+      "seed": 43,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-cnn-bigru-attention-e50-s41",
+      "kind": "centralized",
+      "model": "cnn-bigru-attention",
+      "seed": 41,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
       "id": "central-10k-cnn-bigru-attention-e50",
       "kind": "centralized",
       "model": "cnn-bigru-attention",
       "seed": 42,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-cnn-bigru-attention-e50-s43",
+      "kind": "centralized",
+      "model": "cnn-bigru-attention",
+      "seed": 43,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-mlp-e50-s41",
+      "kind": "centralized",
+      "model": "mlp",
+      "seed": 41,
       "epochs": 50,
       "builder": "scripts/build_central_backbones.py",
       "phase": "centralized",
@@ -44,6 +114,26 @@
       "depends_on": []
     },
     {
+      "id": "central-10k-mlp-e50-s43",
+      "kind": "centralized",
+      "model": "mlp",
+      "seed": 43,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-tabm-e50-s41",
+      "kind": "centralized",
+      "model": "tabm",
+      "seed": 41,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
       "id": "central-10k-tabm-e50",
       "kind": "centralized",
       "model": "tabm",
@@ -54,10 +144,40 @@
       "depends_on": []
     },
     {
+      "id": "central-10k-tabm-e50-s43",
+      "kind": "centralized",
+      "model": "tabm",
+      "seed": 43,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-sae-e50-s41",
+      "kind": "centralized",
+      "model": "sae",
+      "seed": 41,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
       "id": "central-10k-sae-e50",
       "kind": "centralized",
       "model": "sae",
       "seed": 42,
+      "epochs": 50,
+      "builder": "scripts/build_central_backbones.py",
+      "phase": "centralized",
+      "depends_on": []
+    },
+    {
+      "id": "central-10k-sae-e50-s43",
+      "kind": "centralized",
+      "model": "sae",
+      "seed": 43,
       "epochs": 50,
       "builder": "scripts/build_central_backbones.py",
       "phase": "centralized",

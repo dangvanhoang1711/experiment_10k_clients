@@ -205,7 +205,9 @@ def main():
                 run.log({k: v for k, v in row.items() if not isinstance(v, list)}, step=r)
         r_done = r
         if main_rank:
-            snap = {k: v for k, v in M.state().items() if torch.is_tensor(v) and v.numel() < 10_000_000}
+            state = M.small_state() if hasattr(M, "small_state") else M.state()
+            snap = {k: v for k, v in state.items() if torch.is_tensor(v) and v.numel() < 10_000_000}
+            del state
             os.makedirs(os.path.join(a.out, "models"), exist_ok=True)
             torch.save(snap, os.path.join(a.out, "models", f"r{r:03d}.pt"))
         if (a.save_every and r % a.save_every == 0) or r == hp["rounds"]:

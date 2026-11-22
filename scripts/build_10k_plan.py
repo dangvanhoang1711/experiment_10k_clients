@@ -15,9 +15,11 @@ SEEDS = (41, 42, 43)
 def build_plan():
     rows = []
     for model in MODELS:
-        rows.append({"id": f"central-10k-{model}-e50", "kind": "centralized", "model": model,
-                     "seed": 42, "epochs": 50, "builder": "scripts/build_central_backbones.py",
-                     "phase": "centralized", "depends_on": []})
+        for seed in SEEDS:
+            run_id = f"central-10k-{model}-e50" + ("" if seed == 42 else f"-s{seed}")
+            rows.append({"id": run_id, "kind": "centralized", "model": model,
+                         "seed": seed, "epochs": 50, "builder": "scripts/build_central_backbones.py",
+                         "phase": "centralized", "depends_on": []})
     for model in MODELS:
         builder = ("scripts/gen_notebook.py" if model == "dagsnet" else
                    "bert/scripts/gen_notebook.py" if model == "bert" else
@@ -43,8 +45,8 @@ def build_plan():
 
 def validate(rows):
     ids = [row["id"] for row in rows]
-    assert len(rows) == 303 and len(set(ids)) == 303
-    assert sum(row["kind"] == "centralized" for row in rows) == 6
+    assert len(rows) == 315 and len(set(ids)) == 315
+    assert sum(row["kind"] == "centralized" for row in rows) == 18
     assert sum(row["kind"] == "single" for row in rows) == 252
     assert sum(row["kind"] == "mixed" for row in rows) == 45
     known = set(ids)
@@ -61,7 +63,7 @@ def main():
                                "client_count": 10003, "total_runs": len(rows), "runs": rows},
                               indent=2) + "\n", encoding="utf-8")
     print(out)
-    print("centralized=6 single=252 mixed=45 total=303")
+    print("centralized=18 single=252 mixed=45 total=315")
 
 
 if __name__ == "__main__":

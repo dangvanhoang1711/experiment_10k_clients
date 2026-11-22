@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--owner", required=True)
     ap.add_argument("--model", choices=(*MODELS,"grande","gru-attention","cnn-bigru-attention","mambacnn","probe"), required=True)
     ap.add_argument("--slug", required=True)
+    ap.add_argument("--seed", type=int, choices=(41,42,43), default=42)
     ap.add_argument("--parent", help="attach owner/slug for same-model cross-session resume")
     ap.add_argument("--parent-artifacts", type=Path, help="version-scoped pull with frozen source/config and last epoch checkpoint")
     ap.add_argument("--parent-epoch", type=int)
@@ -38,6 +39,8 @@ def main():
             raise ValueError("parent source snapshot/manifest mismatch")
         parent_dir = a.parent_artifacts/f"central-{a.model}"
         parent_micro = json.loads((parent_dir/"config.json").read_text())["micro"]
+        if json.loads((parent_dir/"config.json").read_text())["seed"] != a.seed:
+            ap.error("parent seed differs from --seed")
         last_dir = f"epoch_{a.parent_epoch:03}"
         parent_hashes = {f:hashlib.sha256((parent_dir/f).read_bytes()).hexdigest()
                          for f in ("config.json",f"{last_dir}/weights.pt",f"{last_dir}/resume.pt",f"{last_dir}/metrics.json")}
@@ -60,6 +63,8 @@ for f,s in source.items():
 os.environ.update(OMP_NUM_THREADS="2", NCCL_P2P_DISABLE="1", NCCL_IB_DISABLE="1", PYTHONUNBUFFERED="1",
                   PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", PYTHONPATH=str(src))
 def run(*args):
+    if "scripts/run_central_backbones.py" in args:
+        args = (*args, "--seed", "{a.seed}")
     subprocess.run([str(v) for v in args], cwd=src, check=True)
 ''']
     if a.model == "mambacnn":

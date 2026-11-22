@@ -1,6 +1,35 @@
 # Continue — bàn giao sống, 01/11/2026 (giờ VN)
 
+## 22/11 — centralized three seeds prepared
+
+Owner requested centralized seeds41/43 for all six models. Runner now accepts --seed
+for initialization, epoch dropout and shuffle; config/resume checks include seed.
+Builder forwards seed to both probe and production, rejects a different parent seed.
+Plan now315 configurations:18 centralized +252 single FL +45 mixed. Existing seed42 IDs
+preserved. Twelve additional notebooks generated locally, owner hoangdang1711 is draft
+metadata only; select quota/owner at launch. Plan unit check and all12 notebook AST checks
+passed. No centralized launch or Git push in this change; GPU training remains unverified.
+
+## 22/11 — capacity wave active
+
+Owner requested two notebooks on each of28accounts, single FL priority,11.5h cap.
+scripts/launch_10k_next_wave.py now inventories saved accounts (excluding previously
+zero-GPU nguynlahhqun), then fills available slots with not-yet-submitted single FL.
+Reads both initial ledgers; writes runs/10k-capacity-wave.json and capacity-inventory.json.
+Launched process on22/11 owns these files; check process before restarting. No automatic
+retry of reserved/review rows. CANPerFL excluded until parent FedAvg R50 audit.
+API accepted/queued/running does not establish smoke health or completed training.
+
 ## 21/11 — 303-run preparation
+
+Launch update: owner prioritized 252 single-model runs. Six FedAvg seed42 notebooks
+submitted (runs/10k-first-wave.json), all QUEUED at latest API check. First-wave budget8h.
+Subsequent sessions have owner limit11.5h including setup/checkpoint time; new launcher
+scripts/launch_10k_next_wave.py uses push timeout41400 and budget11.5 with save margin.
+Next-wave launcher currently owns runs/10k-next-wave.json and notebook output folders;
+do not invoke it concurrently. It sends remaining FedAvg seeds41/43 for six models,
+checking account identity, quota, slot and exact published source. Reserved/review rows
+require reconciliation, never blind retry. Production health/rounds still unverified.
 
 Generated experiments/10k-experiment-plan.json: 6 centralized seed42, 252 single FL,
 45 mixed FL; 18 CANPerFL depend on matching model/seed FedAvg R50. Mixed V2X uses a2.

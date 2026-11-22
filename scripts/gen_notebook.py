@@ -5,7 +5,7 @@
         --metadata notebooks/fl2-fedavg/kernel-metadata.json
     python .claude/skills/kaggle-training-notebook/scripts/kaggle_as.py odixe0502 -- kaggle kernels push -p notebooks/fl2-fedavg
 
-The notebook embeds local source (hash-verified; --sha is a provenance label) from github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients at --sha (default: local HEAD, must be pushed), reads the v4
+The notebook embeds local source (hash-verified; --sha is a provenance label) from github.com/dangvanhoang1711/experiment_10k_clients at --sha (default: local HEAD, must be pushed), reads the v4
 dataset mount, resumes from a previous session's output when --resume-kernel is given, and writes everything under
 /kaggle/working/<run>. notebooks/ is gitignored: embedded notebooks hold a credential.
 """
@@ -22,7 +22,7 @@ import nbformat
 ROOT = str(Path(__file__).resolve().parents[1])
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
 DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
-REPO = "https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients.git"
+REPO = "https://github.com/dangvanhoang1711/experiment_10k_clients.git"
 WANDB_PROJECT = "fl-dagsnet-veremi-v2"
 
 

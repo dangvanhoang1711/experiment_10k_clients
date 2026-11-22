@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--micro", type=int)
     ap.add_argument("--max-hours", type=float, default=11)
@@ -73,7 +74,7 @@ def main():
         if x.shape != (len(y), 77):
             raise ValueError("invalid cache layout")
         return x, y
-    torch.manual_seed(42)
+    torch.manual_seed(a.seed)
     model = build_model(a.model).to(dev)
     code = hashlib.sha256()
     for fn in [Path(__file__), ROOT/"core/central_backbones.py",
@@ -85,7 +86,7 @@ def main():
         code.update((ROOT/"core/gru_attention.py").read_bytes())
     if a.model == "cnn-bigru-attention":
         code.update((ROOT/"core/cnn_bigru_attention.py").read_bytes())
-    cfg = dict(model=a.model, epochs=a.epochs, batch=a.batch, micro=micro, seed=42,
+    cfg = dict(model=a.model, epochs=a.epochs, batch=a.batch, micro=micro, seed=a.seed,
                world=world, device=dev.type, torch=str(torch.__version__), source=code.hexdigest(),
                data=json.loads((a.cache/"identity.json").read_text()),
                params=sum(p.numel() for p in model.parameters()), optimizer="AdamW", wd=1e-4,
@@ -128,8 +129,8 @@ def main():
     for ep in range(first, a.epochs + 1):
         tick = time.monotonic()
         # Epoch-local deterministic streams also recover dropout/shuffle after a process restart.
-        torch.manual_seed(42 + ep * world + rank)
-        gen = torch.Generator(device=dev).manual_seed(42 + ep)
+        torch.manual_seed(a.seed + ep * world + rank)
+        gen = torch.Generator(device=dev).manual_seed(a.seed + ep)
         perm = torch.randperm(n, device=dev, generator=gen)
         lr = 1e-5 + .5 * (1e-3-1e-5) * (1 + math.cos(math.pi*(ep-1)/max(1, a.epochs-1)))
         opt.param_groups[0]["lr"] = lr

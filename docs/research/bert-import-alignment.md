@@ -5,7 +5,7 @@ remove CNN-LSTM. No training launch in this step.
 
 Source: old `origin/main` = `1f696b8d1db453db4cee96bfb2ad1cbf2746877b`.
 Destination base: `8817a5145cd0ab8b9384927ecec8765a839217d0` in private
-`dangvanhoang1711/fl_dagsnet_veremi_10000clients`. Source snapshot only; old repository unchanged.
+`dangvanhoang1711/experiment_10k_clients`. Source snapshot only; old repository unchanged.
 
 ## Scope and common settings
 

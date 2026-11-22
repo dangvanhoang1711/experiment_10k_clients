@@ -1,5 +1,13 @@
 # Git / DVC backup record
 
+## 22/11 — experiment_10k_clients code/results push
+
+Scope: repository/local rename, 315-run plan including centralized seeds 41/42/43,
+10k launch/ETA/result-collection tooling, APFed compact state snapshot, and verified
+single-model result report available at backup time. Destination: private origin/main.
+Unit test, Python compile, secret scan and staged diff checks pass. No credentials,
+datasets, checkpoints, generated notebooks or ignored run artifacts included.
+
 ## 21/11 — 303-run preparation push
 
 Scope: contract-based mixed audit for all cases, six-model central builder, 303-run
@@ -18,7 +26,7 @@ No training, DVC upload or cleanup. Historical documentation still contains old 
 
 ## 21/11 — BERT import update
 
-Git destination remains private `dangvanhoang1711/fl_dagsnet_veremi_10000clients`, branch `main`.
+Git destination remains private `dangvanhoang1711/experiment_10k_clients`, branch `main`.
 Code/docs commit `8d297e1bbbc4503ebcd991ea7aa0363e7734ddf2` pushed successfully;
 remote `refs/heads/main` matched exactly. Old-main BERT FL suite plus alignment fixes;
 CNN-LSTM executable code removed. CPU checks: 75 BERT + 9 centralized passed,
@@ -29,7 +37,7 @@ artifact/archive/PDF targets; current audit navigation resolves.
 
 ## Initial private repository — 21/11/2026
 
-- GitHub: `https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients`;
+- GitHub: `https://github.com/dangvanhoang1711/experiment_10k_clients`;
   visibility `private`; default branch `main`.
 - Clean source/docs snapshot: 328 files; initial commit
   `8e1f131fcdc058338c70962453eaa5e5b3811180` verified against remote.

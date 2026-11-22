@@ -98,6 +98,17 @@ class Method(fedavg.Method):
         env = self.env
         return {"client": env.eval_clients(self.bank_p, self.bank_b), "global": env.eval_global(self.p, self.b)}
 
+    def small_state(self):
+        # Filter before CPU copies: full client banks are excluded from round snapshots.
+        state = super().state()
+        for name in ("bank_p", "bank_b"):
+            tensor = getattr(self, name)
+            if tensor.numel() < 10_000_000:
+                state[name] = tensor.cpu()
+        if self.theta.numel() < 10_000_000:
+            state["one_minus_theta"] = (1 - self.theta).half()
+        return state
+
     def state(self):
         # 1 − θ in fp16: θ stays near 1 for most coordinates, where fp16 of θ itself would round small moves away; halves
         # the checkpoint (the resumed θ differs by < 1e-3 relative to 1 − θ). Row blocks: a full fp32 1 − θ temporary
