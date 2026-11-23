@@ -1,5 +1,9 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 23/11 V2X-HtFL mixed 10k. Training seed 42 ở Case1 và Case3 qua smoke rồi vướng tỷ lệ optimizer skip của
+  CNN-BiGRU-Attention khi chạy production. Hai FLOP probe cũng vướng cùng health gate riêng backbone.
+  Kiểm cả smoke và production, giữ ngưỡng 1%. [Biên bản và số đo](docs/operations/continue.md#mixed-case-10003-client).
+
 - 21/11: dataset named10k contains10003 subclients, not10000 vehicles. Row totals equal old dataset;
   totals alone cannot identify partition. Verify split/client-table hashes and cache/checkpoint fingerprint.
 
