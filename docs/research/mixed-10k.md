@@ -16,6 +16,7 @@ Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 1
 
 Hai runner giữ batch 64, cosine 50 round (LR 1e-3 → 1e-5), AdamW weight decay 1e-4, clip 1 và packing train 8.192 dòng
 cho baseline hoặc 4.096 cho L4. Probe FLOP dùng packing 4.096. Ba case giữ tập backbone tương ứng.
+Đối chiếu config L4 Case2 seed 42 cho thấy 52 khóa HP chung khớp từng giá trị. Config 10k ghi thêm `eval_rows=32768`.
 Các lượt 10k ở đây gồm L4 đầy đủ và năm baseline dị thể. So với L4 đầy đủ cùng case/seed của experiment khi đánh giá thay đổi quy mô.
 A1–A4 ở experiment phục vụ phép so sánh ablation trong cùng phân hoạch.
 Các lượt V2X-HtFL lỗi health gate và các lượt dừng dưới R50 vắng trong bảng so sánh R50.
