@@ -24,7 +24,7 @@ def main():
     def save():
         temp=path.with_suffix('.tmp');temp.write_text(json.dumps(ledger,indent=2));temp.replace(path)
     previous=[]
-    for name in ('10k-first-wave.json','10k-next-wave.json'):
+    for name in ('10k-first-wave.json', '10k-next-wave.json', '10k-canperfl-wave.json'):
         p=ROOT/'runs'/name
         if p.exists():previous+=json.loads(p.read_text())
     known={r['slug'] for r in previous+ledger}

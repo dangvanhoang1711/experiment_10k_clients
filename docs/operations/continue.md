@@ -1,5 +1,239 @@
 # Continue — bàn giao sống, 01/11/2026 (giờ VN)
 
+## 24/11 — 241 finals; six account tokens inactive
+
+Checked 37 saved accounts. Added nine verified R50 results to
+`reports/10k-single-model-results.md` (223 R50 + 18 CANPerFL R10).
+The remaining 11 configs were already submitted, but their latest owners
+could not be inspected. Kaggle introspection returned the expected
+username and active=false for hnhnguynnguynhong, lnguy66858, minkichikichi,
+nguynduyyz, phcmnhcngng and vinhtranc. This includes all three APFed repair4
+jobs. Restore owner access and check immutable outputs before retrying.
+Last accessible rounds for the other eight: BERT FedTGP42 R47, NILM41 R31,
+NILM42 R30, PerFed-SKD41 R9; CNN-BiGRU NILM42 R21, pFedES43 R24;
+DAGSNet NILM42 R4, NILM43 R3.
+
+## 24/11 — APFed compressed R1 restarts submitted
+
+Seed41 v1 on minkichikichi, seed42 v1 on nguynduyyz and seed43 v1 on
+vinhtranc, each capped at 11.5h. Verified remote source for all three;
+at submission the first two were QUEUED and seed43 RUNNING. No periodic
+full checkpoints. Notebook probes save/resume at small scale, checks free
+space, and decodes all six sidecars plus both rank manifests before
+writing RUN_STATUS.json. Receipt in `runs/10k-error-repair-wave.json`.
+
+## 24/11 — APFed checkpoint compression implemented
+
+`methods/apfed.py` now writes bounded, reversible compressed blocks for
+both rank banks and the existing FP16 1−theta representation. Legacy raw
+sidecars remain readable. Five samples per seed from actual R50 rank0
+artifacts gave bank_p ratios 0.690–0.749 and theta 0.813–0.852, estimating
+18–19 GB for both ranks from ~23.8 GB before compression. This is a sample
+estimate, not a full run disk proof. CPU tests verified both rank roundtrips,
+exact decoded banks, legacy reads and rejection of a truncated block.
+
+No production job submitted in this change. Next use the updated source
+for APFed41/42/43 from R1 with no periodic full checkpoint overwrite on
+Kaggle. Verify both rank manifests and all six sidecars at R50.
+
+## 24/11 — two V2X final checkpoint repairs submitted
+
+DAGSNet V2X42 resumed from clean R44 on sonlebaodac (2.55h, QUEUED);
+DAGSNet V2X43 resumed from clean R41 on kinhongkhctrung (2.75h, RUNNING).
+Both v1 sources verified. V2X clones the Adam state to avoid retaining a
+CPU tensor backed by a deleted multi-GB checkpoint mapping. The runner
+checks mapping release and available disk before training. Notebook checks
+contiguous history, final CM and both finite rank checkpoints before
+writing RUN_STATUS.json. Two CPU V2X tests passed. Actual R50 saves pending.
+
+## 24/11 — five DAGSNet R50 metric audits passed after save errors
+
+Exact-version R50 confusion matrices were downloaded for APFed41/42/43
+and V2X-HtFL42/43. All have contiguous R1–R50, the matching dataset and
+seed, and each evaluation view reproduces all ten recorded metrics and
+accounts for 9,347,679 test rows. See `runs/10k-r50-save-error-audit.json`.
+All five lack a complete final rank-state pair. Keep the evidence separate
+from the COMPLETE-only table pending the owner's reporting decision.
+If a final weight checkpoint is required, V2X42/43 have earlier R44/R41
+parents, while no resumable production APFed parent was found.
+
+## 23/11 — three more single-model continuations
+
+Relocated the two failed zero-GPU NILM42 attempts: DAGSNet from R4 to
+vinhtranc (11.5h), BERT from R30 to lnguy66858 (8.4h). Also submitted BERT
+FedTGP41 from R47 to hngc31256 (1.65h). Status at source-confirmed submit:
+one RUNNING and two QUEUED. Receipts in `runs/10k-error-repair-wave.json`.
+
+## 23/11 — 222 verified single-model FL finals
+
+Checked all 35 saved accounts. Added BERT NILM43 (client 0.92632, proxy
+0.87356) and CNN-BiGRU-Attention pFedES42 (client 0.81514) with full R1–R50
+artifacts. Report now has 204 R50 + 18 CANPerFL R10. DAGSNet V2X42/43
+xresume logs reached R50 but the final torch.save failed with an iostream
+write error. Retain these as partial evidence, outside the strict final table.
+
+## 23/11 — 220 single-model finals and 15 checkpoint continuations
+
+DAGSNet V2X-HtFL seed41 reached R50, client macro F1 0.91659 and
+client_proto 0.91183. Results report now has 202 R50 + 18 CANPerFL R10.
+Three DAGSNet APFed attempts recorded R50 but failed during final checkpoint
+write (ENOSPC, missing rank1 manifest); strict final table excludes these.
+Both DAGSNet V2X seeds42/43 were resumed from clean R44/R41 checkpoints.
+
+Inventoried 35 accounts. Submitted 15 single-model FL continuations with
+verified-version parents and runtime checks on both rank states. Receipts
+in `runs/10k-error-repair-wave.json`, snapshot in `runs/10k-xresume-health.json`.
+Both phuccnguyenn attempts (DAGSNet NILM42 from R4 and BERT NILM42 from R30)
+were allocated zero GPUs. Do not retry there without successful hardware
+probe. Checked other high-quota accounts; all two-slot accounts were full.
+For the DAGSNet NILM and V2X restores, copy bank tensors into allocated
+destinations to avoid a second allocation. Three relevant CPU tests passed.
+
+## 23/11 — 219 verified single-model FL finals
+
+DAGSNet PerFed-SKD seed41 resume2 on voxuandatapply completed with contiguous
+R1–R50 history; client macro F1 at R50 was 0.92359. Collected v1 artifacts and
+refreshed `reports/10k-single-model-results.md`: 201 R50 + 18 CANPerFL R10.
+
+## 23/11 — owner narrowed launch scope to single-model FL
+
+Owner explicitly said not to run mixed-model or centralized. Keep all subsequent
+launches limited to single-model FL unless the owner changes scope. Before this
+correction, 10 centralized and one mixed notebook were submitted (ledger
+`runs/10k-fresh-wave.json`). Live check showed five RUNNING and six QUEUED.
+These Kaggle sessions require UI cancellation under their owning accounts.
+Do not retry any of these 11. Single-model FL jobs remain in scope.
+
+## 23/11 — voxuandatapply PerFed-SKD continuation patched
+
+DAGSNet PerFed-SKD seed41 resume1 hit a 7.37 GiB CUDA allocation during
+checkpoint restore. The prior R18 parent passed both-rank round validation.
+PerFed-SKD now copies tensors into the already allocated destination after
+checking shape and dtype, avoiding a second client bank allocation. The CPU
+state/round test passed. Submitted resume2 on the same account, 5.1h cap,
+confirmed v1 RUNNING. Full GPU restore remains to be verified.
+
+## 23/11 — refreshed 31 accounts and 208 final single-model results
+
+All 31 saved accounts inventoried; 22 active GPU sessions, 21 in the 10k matrix
+(15 running, 6 queued). Reconciled all 10k refs against the result collector.
+Four additional CANPerFL R10 histories verified and written to the report:
+TabM42, SAE41/43, MLP42. Total 208/252 = 199 R50 + 9 CANPerFL R10.
+No fresh failed configurations needing a new submission. Historical APFed
+and V2X failures have six running replacements; NILM replacements stopped
+cleanly with checkpoints at R9/R4/R3. onphct continuations remained queued.
+Snapshots: `runs/10k-quota-latest.json`, `runs/10k-collected-results.json`.
+
+## 23/11 — onphct pFedES continuations
+
+The owner requested two long runs on onphct (45h initially, two empty slots).
+Submitted private BERT pFedES s43 from R27 and s42 from R25, 11.5h each.
+Both v1 sources were confirmed and QUEUED at submission. Exact-version
+production checkpoints transfer at notebook startup; preflight checks round,
+dataset, hyperparameters and seed before copying the contiguous parent history.
+Receipts in `runs/10k-error-repair-wave.json`. Restore and R50 are pending.
+
+## 23/11 — all CANPerFL submitted; three partial runs resumed
+
+`lnguy66858` and `phcmnhcngng` still had two active GPU slots each. Submitted
+the other 13 CANPerFL jobs on free accounts, bringing CANPerFL to 18/18
+submitted. Every child uses the audited same-model/seed FedAvg R50 checkpoint
+with a notebook-side byte hash and metadata check. BERT source cells were
+compressed after upload failures. DAGSNet stages larger checkpoint bytes as
+private input datasets instead of embedding them in the notebook. Reconciled
+ambiguous pushes against the remote account listing before retrying.
+
+Three same-owner continuations were submitted: DAGSNet PerFed-SKD41 from R18
+on voxuandatapply, BERT PerFed-SKD42 from R44 on iamabighotdog and BERT pFedES41
+from R25 on minhgia2026. The pFedES time cap supports only partial progress.
+Receipts in `runs/10k-canperfl-wave.json` and `runs/10k-error-repair-wave.json`.
+All 16 new refs were source-confirmed by Kaggle. Training remains to be verified.
+
+## 23/11 — six DAGSNet retries submitted
+
+APFed seeds41/42/43 had SIGKILL during R10 checkpoint; only smoke states were
+published. APFed now streams bank and theta sidecars in bounded chunks and
+restores them by mapped read. CPU roundtrip matched the former serialized values.
+V2X41/43 failed GPU OOM; V2X42 failed disk ENOSPC during R20 checkpoint.
+All V2X retries use group_rows=2048, a setting that can change RNG order relative
+to 8192. Production retries save once at budget stop or R50. V2X42 starts over
+because the surviving older checkpoint pair was not validated as a resume parent.
+
+Six repair3 refs verified against remote source, two RUNNING and four QUEUED
+at last check. Running refs passed source unpack; full-scale checkpoint writes
+remain unverified. Receipts: `runs/10k-error-repair-wave.json` and
+`runs/10k-repair3-health.json`. NILM41/42/43 have clean budget stops and
+production checkpoint pairs at R9/R4/R3, so they were not part of this error wave.
+
+## 23/11 — 204/252 single-model FL final results
+
+Refreshed exact-version Kaggle artifacts in `runs/collected-10k/` and
+`reports/10k-single-model-results.md`. Verified each displayed Macro F1 against its
+downloaded round history. 199 R50 + 5 CANPerFL R10, up 32 from the previous local
+table. Per backbone (out of 42): DAGSNet 29, BERT 17, CNN-BiGRU-Attention 36,
+MLP 41, TabM 41, SAE 40.
+
+Of nine repairs, DAGSNet AFPHA43 and CNN-BiGRU TinyProto42 verified R50.
+APFed41–43 ended ERROR with history through R10, V2X42 ERROR through R20.
+NILM41/42/43 ended below target (R9/R4/R3). These seven do not fill final cells.
+Source: refreshed `runs/10k-collected-results.json`.
+
+## 22/11 — nine ERROR repairs
+
+Owner authorized repair and rerun of nine failed jobs. Exact-version output listings
+contain no resume state for these nine; replacements restart and retain originals.
+Receipts: `runs/10k-error-repair-wave.json`; latest checks: `runs/10k-repair-health.json`.
+Collector includes the replacement ledger; never merge old/replacement round histories.
+
+- DAGSNet AFPHA43: uncorrectable GPU ECC; retry on another account unchanged.
+- CNN-BiGRU TinyProto42: log ends at R34 without traceback; cause unproven.
+- DAGSNet APFed41/42: SIGKILL at R1; prior small_state fix included. APFed43 v2
+  reached R50 then SIGKILL at save. Host-memory pressure suspected, not OS-confirmed.
+  `run_fl.save` now serializes ranks one at a time, releasing payload before next rank.
+- DAGSNet NILM41/42/43 and V2X42: confirmed CUDA OOM. Retry group_rows=2048
+  instead of8192; same batch/LR/loss/data/horizon, but RNG consumption may differ.
+  These are explicitly new attempts, not bit-exact continuations.
+- Replacements use save-every10, two-round smoke/resume gate, private2xT4,
+  <=11.5h and account-specific quota caps. Exclude ttalgies/phamquang0606.
+
+CPU method checks:4 passed (APFed/NILM/V2X); AFPHA local test blocked by missing
+10003-client dataset. GPU health and full-size checkpoint success require live evidence.
+
+Repair packaging itself initially failed: missing Path import (v1) and smoke inserted
+before source unpack (v2). Both fixed; use ledger version, not original repair1 version.
+Five broken pre-training versions remained QUEUED and were relocated under repair2
+on different accounts; `superseded_by` records this. They deterministically fail before
+training; do not promote their artifacts or automatically retry them. No sessions were
+cancelled, and their lingering queue entries may still count against account slots.
+Nine active replacement records have state=submitted; inspect latest health receipt.
+Short caps down to1.54h were used on limited-quota accounts; expect checkpointed
+partial runs, not a promise of R50. CNN-BiGRU passed model/resume tests and both-GPU
+compile gates; corrected AFPHA/V2X passed source unpack/cache. No final repair results yet.
+
+## 22/11 — 168 verified R50; all 234 direct single-model runs submitted
+
+Collected exact-version small artifacts for 228 submitted runs and regenerated
+`reports/10k-single-model-results.md`. 168 runs have contiguous R1–R50 histories
+with all ten metrics and are shown in the headline tables. Terminal partial evidence
+is kept separate: DAGSNet AFPHA s43 R38, DAGSNet APFed s41/s42 R1, and
+CNN-BiGRU-Attention NILM s42 R21; partial rows never fill an R50 result cell.
+Three other DAGSNet NILM errors and CNN-BiGRU TinyProto s42 had no round history.
+Collector now downloads small artifacts from ERROR versions and labels partial runs.
+
+After collection, 13 remaining direct V2X-HtFL runs were submitted with per-account
+caps derived from live quota. The final direct job was BERT V2X-HtFL s43 on
+`nguynkhacao`, v1 QUEUED at submission. Direct matrix is now 234/234 submitted
+(13 non-CAN methods × 6 models × 3 seeds). The 18 CANPerFL children remain gated on
+matching FedAvg parent artifact/state audit; do not launch them from status alone.
+Next: collect newly terminal runs, inspect/resume partial/error runs from committed
+artifacts, and perform the CANPerFL parent gate before generating children.
+
+First CANPerFL child launched after the gate: FedAvg SAE seed42 parent
+`buidinh0303/sae-10k-fl-fedavg-s42/1` passed completion/manifest/state checks;
+`buidinh0303/sae-10k-fl-canperfl-s42/1` was source-confirmed and QUEUED.
+Receipt: `runs/10k-canperfl-wave.json`. Other free accounts did not own a matching
+private FedAvg parent, so no cross-account child was guessed or launched.
+
 ## 22/11 — centralized three seeds prepared
 
 Owner requested centralized seeds41/43 for all six models. Runner now accepts --seed

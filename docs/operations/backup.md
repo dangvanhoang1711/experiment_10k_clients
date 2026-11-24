@@ -1,5 +1,13 @@
 # Git / DVC backup record
 
+## 24/11 — 10k single-model FL snapshot
+
+Private GitHub `main` snapshot includes checkpoint handling fixes, collection
+code, the report with 241 verified finals (223 R50 and 18 CANPerFL R10),
+and `reports/10k-result-artifacts.zip`. The archive holds locally collected
+round histories, available configs and R50 confusion matrices. Eleven
+configurations remain unverified. GPU checkpoints remain outside Git.
+
 ## 22/11 — experiment_10k_clients code/results push
 
 Scope: repository/local rename, 315-run plan including centralized seeds 41/42/43,

@@ -16,6 +16,7 @@ import importlib
 import json
 import math
 import os
+import shutil
 import sys
 import time
 
@@ -94,17 +95,26 @@ def main():
     my_state = state_p if env.rank == 0 else os.path.join(a.out, f"state_rank{env.rank}.pt")
     start = 1
     if os.path.exists(state_p):
-        s = torch.load(state_p, map_location="cpu", weights_only=True)
+        check_v2x_space = a.method == "v2x_htfl" and env.dev.type == "cuda" and sys.platform == "linux"
+        if check_v2x_space:
+            state_paths = [state_p] + [os.path.join(a.out, f"state_rank{rank}.pt")
+                                       for rank in range(1, env.world)]
+            state_bytes = sum(os.path.getsize(path) for path in state_paths)
+        s = torch.load(state_p, map_location="cpu", weights_only=True, mmap=env.dev.type == "cuda")
         assert s.get("dataset_sha256") == data.CONTRACT_SHA256, "resume dataset changed"
         expected_cfg = width(widths[0]) if widths else cfg
         assert s["cfg"] == expected_cfg and s["method"] == a.method and s["hp"] == hp, "resume with a different config"
         if env.rank:
-            mine = torch.load(my_state, map_location="cpu", weights_only=True)
+            mine = torch.load(my_state, map_location="cpu", weights_only=True, mmap=env.dev.type == "cuda")
             assert mine["round"] == s["round"], f"rank {env.rank} state is round {mine['round']}, rank 0 {s['round']}"
             s["method_state"] = mine["method_state"]
             s["torch_rng"] = mine.get("torch_rng")
             s["cuda_rng"] = mine.get("cuda_rng")
-        M.load_state(s["method_state"])
+        sidecars = []
+        if "external_tensors" in s["method_state"]:
+            sidecars = M.read_checkpoint_state(s["method_state"], my_state)
+        else:
+            M.load_state(s["method_state"])
         env.gen.set_state(s["gen"][env.rank])
         if s.get("torch_rng") is not None:
             torch.set_rng_state(s["torch_rng"])
@@ -114,9 +124,25 @@ def main():
             print("legacy checkpoint: global RNG absent; resume is not exact", flush=True)
         start = s["round"] + 1
         del s
+        if env.rank:
+            del mine
         if env.world > 1:
             torch.distributed.barrier()                              # every rank has loaded before any file goes
         os.remove(my_state)
+        for sidecar in sidecars:
+            os.remove(sidecar)
+        if check_v2x_space:
+            with open("/proc/self/maps") as maps:
+                mapped = maps.read()
+            assert not any(os.path.abspath(path) + " (deleted)" in mapped for path in state_paths), (
+                "Restored V2X checkpoint is still mapped after unlink")
+            if env.world > 1:
+                torch.distributed.barrier()
+            free = shutil.disk_usage(a.out).free
+            assert free >= state_bytes + (512 << 20), (
+                f"Not enough disk for both V2X rank checkpoints: free={free}, prior={state_bytes}")
+            if main_rank:
+                print(f"V2X SAVE SPACE PASS free={free} previous_pair_bytes={state_bytes}", flush=True)
     run = None
     if a.wandb and main_rank:
         import wandb
@@ -153,15 +179,21 @@ def main():
             torch.distributed.all_gather_object(gens, g)
         else:
             gens = [g]
-        body = {"round": r, "method_state": M.state(), "torch_rng": torch.get_rng_state(),
-                "cuda_rng": torch.cuda.get_rng_state(env.dev) if env.dev.type == "cuda" else None}
-        if main_rank:
-            body.update(cfg=cfg, hp=hp, method=a.method, gen=gens, dataset_sha256=data.CONTRACT_SHA256)
-        tmp = my_state + ".tmp"
-        torch.save(body, tmp)
-        os.replace(tmp, my_state)
-        if env.world > 1:
-            torch.distributed.barrier()
+        # Serialize ranks in turn so large CPU checkpoint copies do not coexist.
+        for writer in range(env.world):
+            if env.rank == writer:
+                method_state = (M.write_checkpoint_state(my_state)
+                                if hasattr(M, "write_checkpoint_state") else M.state())
+                body = {"round": r, "method_state": method_state, "torch_rng": torch.get_rng_state(),
+                        "cuda_rng": torch.cuda.get_rng_state(env.dev) if env.dev.type == "cuda" else None}
+                if main_rank:
+                    body.update(cfg=cfg, hp=hp, method=a.method, gen=gens, dataset_sha256=data.CONTRACT_SHA256)
+                tmp = my_state + ".tmp"
+                torch.save(body, tmp)
+                os.replace(tmp, my_state)
+                del body
+            if env.world > 1:
+                torch.distributed.barrier()
 
     worst, saved, r_done, stopped = 0.0, start - 1, start - 1, False
     for r in range(start, hp["rounds"] + 1):

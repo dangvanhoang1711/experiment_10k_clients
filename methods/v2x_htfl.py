@@ -23,6 +23,7 @@ The paper prints no s, m, γ, τ, μ: s = 64, m = 0.5 (CurricularFace's defaults
 server Adam lr 0.01 and S = 100 epochs (paper: Adam, 0.01; FedTGP: 100); server batch = ceil(#prototypes / 20) (FedTGP
 deviation, methods/fedtgp.py). DAGSNet's own classifier head.5 is kept in the layout but unused (zero gradient).
 """
+import copy
 import math
 
 import torch
@@ -247,8 +248,14 @@ class Method:
 
     def load_state(self, s):
         dev = self.env.dev
-        self.bank_p, self.bank_b = s["bank_p"].to(dev), s["bank_b"].to(dev)
-        self.gp.load_state_dict(s["gp"]); self.opt.load_state_dict(s["opt"])
+        for k in ("bank_p", "bank_b"):
+            target = getattr(self, k)
+            assert target.shape == s[k].shape and target.dtype == s[k].dtype, k
+            target.copy_(s[k])
+        self.gp.load_state_dict(s["gp"])
+        # Adam may keep its step counter on CPU. Detach it from the checkpoint
+        # mapping so unlinking the resumed file releases its disk blocks.
+        self.opt.load_state_dict(copy.deepcopy(s["opt"]))
         self.proto = None if s["proto"] is None else s["proto"].to(dev)
         if s["has"] is not None:
             self.has = s["has"].to(dev)

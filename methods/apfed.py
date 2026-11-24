@@ -14,12 +14,46 @@ Deviations: DAGSNet instead of LDwCBN (protocol); sample-weighted FedAvg (paper 
 memory and is moved per group (with W̃ on the GPU it would not fit beside the data at W = 1); checkpointed as fp16 1 − θ.
 Evaluation: W̃_i after local training on client i's test ("client", headline); W^g on the full test ("global").
 """
+from pathlib import Path
+import struct
+import zlib
+
+import numpy as np
 import torch
 
 from core import local
 from methods import fedavg
 
 ALPHA = 1.0
+_CHECKPOINT_ROWS = 4
+_CHECKPOINT_CODEC = "apfed-shuffle-zlib-v1"
+
+
+def _pack_rows(rows, across_clients):
+    """Reorder bytes before lossless compression; never modify floating-point values."""
+    width = rows.dtype.itemsize
+    if across_clients:
+        words = rows.view(np.dtype(f"<u{width}"))
+        delta = words.copy()
+        delta[1:] = words[1:] ^ words[:-1]
+        rows = delta
+    planes = rows.view(np.uint8).reshape(*rows.shape, width)
+    axes = (2, 1, 0) if across_clients else (2, 0, 1)
+    return zlib.compress(planes.transpose(axes).tobytes(), level=1)
+
+
+def _unpack_rows(compressed, shape, dtype, across_clients):
+    width = dtype.itemsize
+    raw = zlib.decompress(compressed)
+    if len(raw) != shape[0] * shape[1] * width:
+        raise ValueError("APFed checkpoint block size mismatch")
+    if across_clients:
+        planes = np.frombuffer(raw, dtype=np.uint8).reshape(width, shape[1], shape[0])
+        words = planes.transpose(2, 1, 0).copy().view(np.dtype(f"<u{width}")).reshape(shape)
+        np.bitwise_xor.accumulate(words, axis=0, out=words)
+        return words.view(dtype)
+    planes = np.frombuffer(raw, dtype=np.uint8).reshape(width, *shape)
+    return planes.transpose(1, 2, 0).copy().view(dtype).reshape(shape)
 
 
 class _Theta:
@@ -122,4 +156,61 @@ class Method(fedavg.Method):
     def load_state(self, s):
         super().load_state(s)
         self.bank_p, self.bank_b = s["bank_p"].to(self.env.dev), s["bank_b"].to(self.env.dev)
-        self.theta.copy_(1 - s["one_minus_theta"].float()); self.fused = s["fused"]
+        for i in range(0, len(self.theta), 256):
+            self.theta[i:i + 256].copy_(1 - s["one_minus_theta"][i:i + 256].float())
+        self.fused = s["fused"]
+
+    def write_checkpoint_state(self, path):
+        # Stream bounded chunks directly to disk. Full CPU copies of both banks
+        # and theta can exceed host RAM with 10k clients.
+        state = {**super().state(), "fused": self.fused, "external_tensors": {},
+                 "external_codec": _CHECKPOINT_CODEC}
+        for name, tensor in (("bank_p", self.bank_p), ("bank_b", self.bank_b),
+                             ("one_minus_theta", self.theta)):
+            sidecar = Path(f"{path}.{name}")
+            tmp = sidecar.with_suffix(sidecar.suffix + ".tmp")
+            dtype = torch.float16 if name == "one_minus_theta" else tensor.dtype
+            with tmp.open("wb") as handle:
+                for chunk in tensor.split(_CHECKPOINT_ROWS):
+                    data = (1 - chunk).to(dtype) if name == "one_minus_theta" else chunk.cpu()
+                    encoded = _pack_rows(data.contiguous().numpy(), name == "bank_p")
+                    handle.write(struct.pack("<I", len(encoded)))
+                    handle.write(encoded)
+            tmp.replace(sidecar)
+            state["external_tensors"][name] = (tuple(tensor.shape), str(dtype).split(".")[-1])
+            print(f"APFed checkpoint {sidecar.name}: {sidecar.stat().st_size} bytes", flush=True)
+        return state
+
+    def read_checkpoint_state(self, state, path):
+        external = state["external_tensors"]
+        codec = state.get("external_codec")
+        if codec not in (None, _CHECKPOINT_CODEC):
+            raise ValueError(f"Unknown APFed checkpoint codec: {codec}")
+        super().load_state(state)
+        for name, (shape, dtype) in external.items():
+            target = self.theta if name == "one_minus_theta" else getattr(self, name)
+            if tuple(target.shape) != tuple(shape):
+                raise ValueError(f"APFed checkpoint shape mismatch: {name}")
+            sidecar = f"{path}.{name}"
+            if codec is None:
+                source = torch.from_file(sidecar, size=target.numel(),
+                                         dtype=getattr(torch, dtype)).view(shape)
+                for dst, src in zip(target.split(256), source.split(256)):
+                    dst.copy_(1 - src.float() if name == "one_minus_theta" else src)
+                continue
+            with open(sidecar, "rb") as handle:
+                for dst in target.split(_CHECKPOINT_ROWS):
+                    header = handle.read(4)
+                    if len(header) != 4:
+                        raise EOFError(f"Truncated APFed checkpoint header: {name}")
+                    (length,) = struct.unpack("<I", header)
+                    encoded = handle.read(length)
+                    if len(encoded) != length:
+                        raise EOFError(f"Truncated APFed checkpoint block: {name}")
+                    src = torch.from_numpy(_unpack_rows(encoded, tuple(dst.shape), np.dtype(dtype),
+                                                        name == "bank_p"))
+                    dst.copy_(1 - src.float() if name == "one_minus_theta" else src)
+                if handle.read(1):
+                    raise ValueError(f"Trailing data in APFed checkpoint: {name}")
+        self.fused = state["fused"]
+        return [f"{path}.{name}" for name in external]

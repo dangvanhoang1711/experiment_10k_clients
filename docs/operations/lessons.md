@@ -1,5 +1,14 @@
 # Bài học vận hành MobiHet
 
+- 22/11 repair notebook: inserting a provenance cell before the source-unpack cell
+  caused NameError(Path) although AST validation passed. Metadata cells must import
+  their own json/Path dependencies; execute such cells in an isolated namespace before
+  push. Confirm early session logs, not just accepted/RUNNING. Preserve failed version
+  receipt and wait for terminal status before repushing the same kernel.
+  The embedded source cell contains strings from all scripts: substring searches for
+  `budget =` can match the embed cell instead of the train cell. Match cell structure
+  and assert embed < cache < smoke < production; AST checks alone do not verify order.
+
 - 21/11 private-repo import: old BERT notebook cloned its former standalone repo. Embed exact
   local source with SHA-256 manifest instead; test unpacked files, not only cell syntax. Windows
   snapshot names must use POSIX separators. Dataset is explicit; old account launchers stay historical.

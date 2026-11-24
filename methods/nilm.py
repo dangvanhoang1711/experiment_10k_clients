@@ -78,4 +78,6 @@ class Method:
 
     def load_state(self, s):
         for k in ("priv_p", "priv_b", "g_p", "g_b"):
-            setattr(self, k, s[k].to(self.env.dev))
+            target = getattr(self, k)
+            assert target.shape == s[k].shape and target.dtype == s[k].dtype, k
+            target.copy_(s[k])

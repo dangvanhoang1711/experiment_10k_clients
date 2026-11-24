@@ -95,5 +95,7 @@ class Method:
 
     def load_state(self, s):
         for k in ("g_p", "g_b", "bank_p", "bank_b", "acc"):
-            setattr(self, k, s[k].to(self.env.dev))
+            target = getattr(self, k)
+            assert target.shape == s[k].shape and target.dtype == s[k].dtype, k
+            target.copy_(s[k])
         self.has_teacher = s["has_teacher"]

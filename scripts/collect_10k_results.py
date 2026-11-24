@@ -21,7 +21,7 @@ def collect(job):
     result = dict(job)
     try:
         result['remote_status'] = d.read_call(lambda: api.kernels_status(ref)).status.name
-        if result['remote_status'] != 'COMPLETE':
+        if result['remote_status'] not in {'COMPLETE', 'ERROR'}:
             return result
         version = d.kernel_metadata(api, ref).current_version_number
         assert version, 'Missing immutable version'
@@ -69,13 +69,16 @@ def collect(job):
 
 def main():
     jobs = []
-    for name in ['10k-first-wave.json','10k-next-wave.json','10k-capacity-wave.json']:
-        jobs.extend(json.loads((ROOT/'runs'/name).read_text()))
+    for name in ['10k-first-wave.json', '10k-next-wave.json', '10k-capacity-wave.json',
+                 '10k-canperfl-wave.json', '10k-error-repair-wave.json']:
+        path = ROOT / 'runs' / name
+        if path.exists():
+            jobs.extend(json.loads(path.read_text()))
     jobs = list({j['ref']:j for j in jobs}.values())
     if '--local' in sys.argv:
         results = json.loads((ROOT/'runs/10k-collected-results.json').read_text())
         for result in results:
-            if result.get('remote_status') != 'COMPLETE': continue
+            if result.get('remote_status') not in {'COMPLETE', 'ERROR'}: continue
             owner, slug = result['ref'].split('/')
             dest = ROOT/'runs/collected-10k'/owner/slug/f"v{result['version']}"
             histories = [p for p in dest.rglob('rounds.jsonl') if 'smoke' not in p.relative_to(dest).parts]
@@ -94,8 +97,11 @@ def main():
              'Snapshot UTC: '+datetime.now(timezone.utc).isoformat(), '',
              'Nguồn: artifact Kaggle theo version. COMPLETE chỉ là phiên kết thúc; chỉ lịch sử đủ R1–R50 được ghi đủ 50 round. Các run còn chạy chưa có kết quả cuối.', '',
              'Số liệu 5 chữ số thập phân. Best test là quan sát hậu nghiệm, không dùng chọn checkpoint. accuracy = precision_micro = recall_micro = recall_weighted = f1_micro trong phân loại đơn nhãn.', '',
-             'Mỗi ô: Macro F1 ở round cuối; nhãn view phân biệt cách đánh giá. Ô trống: chưa có kết quả xác minh.']
-    valid = [r for r in results if r.get('rows') and not r.get('collection_error')]
+             'Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. Nhãn view phân biệt cách đánh giá. Ô trống: chưa đủ điều kiện kết quả cuối. Kiểm tra hiện tại: lịch sử liên tục và miền giá trị metrics; chưa audit độc lập checkpoint/CM cho mọi run.']
+    valid = [r for r in results
+             if r.get('remote_status') == 'COMPLETE'
+             and r.get('rows') and r['rows'][-1]['round'] == (10 if r['method'] == 'canperfl' else 50)
+             and not r.get('collection_error')]
     valid.sort(key=lambda r:(r['model'],r['method'],r['seed']))
     lookup = {(r['model'], r['method'], r['seed']): r for r in valid}
     methods = ['fedavg', 'fedprox', 'afpha', 'fd_ids', 'apfed', 'lwfednids',
@@ -115,7 +121,12 @@ def main():
     lines += ['', '## Trạng thái chưa có kết quả xác minh', '', '| Run | Kaggle | Lý do |', '|---|---|---|']
     for result in results:
         if result not in valid:
-            lines.append(f"| {result['ref']} | {result.get('remote_status','UNKNOWN')} | {result.get('collection_error','Chưa có artifact COMPLETE')} |")
+            if result.get('rows'):
+                target_round = 10 if result['method'] == 'canperfl' else 50
+                reason = f"Có lịch sử R1–R{result['rows'][-1]['round']}/{target_round}; chưa công nhận kết quả cuối ({result.get('remote_status', 'UNKNOWN')})"
+            else:
+                reason = result.get('collection_error', 'Chưa có artifact COMPLETE')
+            lines.append(f"| {result['ref']} | {result.get('remote_status','UNKNOWN')} | {reason} |")
     for result in valid:
         lines += ['', '## '+result['ref'], '', f"Version: {result['version']}; nguồn: [{result['history']}](../{result['history']}).", '']
         for view in result['views']:
@@ -125,6 +136,7 @@ def main():
     target = ROOT/'reports/10k-single-model-results.md'
     target.parent.mkdir(exist_ok=True)
     target.write_text('\n'.join(lines)+'\n', encoding='utf-8')
-    print('REPORT',target,'VERIFIED',len(valid),'R50',sum(r['rows'][-1]['round']==50 for r in valid), flush=True)
+    partial = sum(bool(r.get('rows')) and r not in valid for r in results)
+    print('REPORT',target,'HISTORY_CHECKED_FINAL',len(valid),'R50',sum(r['method']!='canperfl' for r in valid),'CAN_R10',sum(r['method']=='canperfl' for r in valid),'PARTIAL',partial, flush=True)
 
 if __name__ == '__main__': main()
