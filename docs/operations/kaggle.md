@@ -28,10 +28,10 @@ Dùng env `nckh` và `kaggle_as.py <owner> -- …` để giữ credential trong 
 Credential và snapshot nằm dưới `~/.kaggle/accounts/`. Giữ token và email trong kho cục bộ.
 Xác minh quyền truy cập cho đúng owner và đúng version trước khi tải output riêng tư.
 
-Ngày 23/11/2026, owner yêu cầu chỉ pull và audit. Giữ nguyên các phiên của 11 owner tạm mất truy cập.
-Danh sách vận hành nằm ở `exclude_accounts` trong scheduler VRepair trên máy này.
-`sampanh` và `noopthinh` đã có snapshot cục bộ, chưa dùng trong lượt thu này.
-Xem [bàn giao](continue.md) để chạy collector theo exact version.
+Ngày 24/11/2026, owner xác nhận đã khôi phục quyền truy cập các tài khoản lỗi hôm trước,
+còn 5 tài khoản lỗi. Danh sách `exclude_accounts` 11 mục của scheduler VRepair là snapshot cũ.
+Kiểm quyền đọc theo owner và exact version. Kiểm quota, slot và quyền đọc dataset riêng khi cần nối phiên.
+[Bàn giao](continue.md) lưu phạm vi và kết quả xác minh từng đợt.
 
 ## Quy tắc
 

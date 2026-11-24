@@ -1,6 +1,8 @@
 """Build a private Kaggle notebook for one mixed training session or FLOP probe."""
 import argparse
 import ast
+import base64
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -18,12 +20,17 @@ IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5
 
 
 def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="a3", *,
-          count=False, parent=None, session=1):
+          count=False, parent=None, session=1, parent_urls=None, frozen_source=None,
+          cnn_loss_scale=None, stop_after=50):
     mapping = load_assignment(ASSIGNMENTS, case)
     if pilot and count or (parent is None) != (session == 1) or parent and (pilot or count):
         raise ValueError("Choose one notebook role and pass a parent only for a training continuation")
-    if parent and parent["ref"].split("/")[0] != owner:
-        raise ValueError("The continuation must mount its private checkpoint under the parent owner")
+    if parent_urls is not None and (not parent or parent_urls.keys() != parent["files"].keys()):
+        raise ValueError("Checkpoint download must cover every audited parent file")
+    if parent and parent["ref"].split("/")[0] != owner and parent_urls is None:
+        raise ValueError("Cross-account continuation requires exact-version checkpoint downloads")
+    if cnn_loss_scale is not None and (method != "v2x_htfl" or case == "case2"):
+        raise ValueError("CNN loss scaling requires V2X-HtFL Case1 or Case3")
     stem = f"mix128-10k-{case}-{method.replace('_', '-')}-s{seed}"
     slug = f"{stem}-{revision}" + ("-probe" if pilot else "-flops" if count else f"-h{session}" if session > 1 else "")
     paths = {
@@ -33,7 +40,8 @@ def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="
                                            "mixed_10k_communication.py")),
         *ROOT.glob("scripts/compute/*.py"),
     }
-    source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in sorted(paths)}
+    source = (frozen_source if frozen_source is not None else
+              {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in sorted(paths)})
     hashes = {name: hashlib.sha256(body.encode()).hexdigest() for name, body in source.items()}
     runner_hash = hashlib.sha256()
     for name, body in source.items():
@@ -47,6 +55,8 @@ def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="
                     role="probe" if pilot else "flops" if count else "training", session=session,
                     assignment_sha256=hashes[f"experiments/mixed-model-10k-v1/{case}.csv"],
                     source_hashes=hashes, source_sha256=runner_hash.hexdigest(), parent=parent)
+    if cnn_loss_scale is not None:
+        manifest["cnn_loss_scale"] = cnn_loss_scale
     if parent and parent["source_hashes"] != hashes:
         raise ValueError("Continuation requires the exact parent source")
 
@@ -62,7 +72,9 @@ print(torch.__version__, [torch.cuda.get_device_name(i) for i in range(2)], flus
 root = Path("/kaggle/temp/src")
 work = Path("/kaggle/working")
 '''
-    embed = f'''source = {source!r}
+    payload = base64.b64encode(gzip.compress(json.dumps(source, ensure_ascii=False).encode("utf-8"), mtime=0)).decode("ascii")
+    embed = f'''import base64, gzip
+source = json.loads(gzip.decompress(base64.b64decode({payload!r})))
 manifest = {manifest!r}
 for name, body in source.items():
     assert hashlib.sha256(body.encode()).hexdigest() == manifest["source_hashes"][name]
@@ -81,10 +93,40 @@ D.build_npy(dataset, "/kaggle/temp/10k-npy", splits=("train", "test"))
 os.environ["V4_NPY"] = "/kaggle/temp/10k-npy"
 '''
     cli = ["scripts/run_mixed_fl.py", "--case", case, "--method", method, "--seed", str(seed), "--compile"]
+    if cnn_loss_scale is not None:
+        cli += ["--cnn-loss-scale", str(cnn_loss_scale)]
     base = ["torchrun", "--standalone", "--nproc_per_node=2", *cli]
     cells = [setup, embed]
     if parent:
-        cells.append('''parent = manifest["parent"]
+        if parent_urls is not None:
+            helper = ROOT/".agents/skills/kaggle-training-notebook/scripts/pull_kernel_output.py"
+            helper_text = helper.read_text(encoding="utf-8")
+            fetch = next(node for node in ast.parse(helper_text).body
+                         if isinstance(node, ast.FunctionDef) and node.name == "fetch")
+            cells.append(f'''import re
+from concurrent.futures import ThreadPoolExecutor
+import requests
+{ast.get_source_segment(helper_text, fetch)}
+urls = {parent_urls!r}
+
+def restore(name):
+    for attempt in range(4):
+        try:
+            with requests.Session() as session:
+                fetch(session, urls[name], out/name, 120)
+            return
+        except (requests.RequestException, OSError) as error:
+            print("Checkpoint transfer retry", name, type(error).__name__, flush=True)
+            if attempt == 3:
+                raise RuntimeError(f"Checkpoint transfer failed: {{name}}") from None
+            time.sleep(2**attempt)
+
+out = work/"training"
+with ThreadPoolExecutor(max_workers=8) as pool:
+    list(pool.map(restore, urls))
+''')
+        else:
+            cells.append('''parent = manifest["parent"]
 matches = []
 for p in Path("/kaggle/input").rglob("config.json"):
     receipt = p.with_name("checkpoint.json")
@@ -93,11 +135,16 @@ for p in Path("/kaggle/input").rglob("config.json"):
 assert len(matches) == 1, f"Expected one matching audited parent checkpoint, got {len(matches)}"
 out = work/"training"
 out.mkdir()
-for name, expected in parent["files"].items():
+for name in parent["files"]:
     src = matches[0]/name
     dst = out/name
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
+''')
+        cells.append('''parent = manifest["parent"]
+assert json.loads((out/"checkpoint.json").read_text()) == parent["checkpoint"]
+for name, expected in parent["files"].items():
+    dst = out/name
     with dst.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == expected, name
 print("Verified parent round", parent["checkpoint"]["round"], flush=True)
@@ -147,7 +194,7 @@ print("MIXED GPU SMOKE PASS", flush=True)
         cells.append(f'''remaining = {session_hours!r} - (time.monotonic()-T0)/3600 - .5
 assert remaining > .5, "Insufficient session budget after setup"
 out = work/"training"
-cmd = {base!r} + ["--out", str(out), "--max-hours", str(remaining)] + {["--require-resume"] if parent else []!r}
+cmd = {base!r} + ["--out", str(out), "--max-hours", str(remaining)] + {["--require-resume"] if parent else []!r} + {["--stop-after", str(stop_after)] if stop_after != 50 else []!r}
 subprocess.run(cmd, cwd=root, check=True)
 print((out/"RUN_STATUS.json").read_text(), flush=True)
 ''')
@@ -159,18 +206,21 @@ print((out/"RUN_STATUS.json").read_text(), flush=True)
     notebook.metadata.update(
         kernelspec=dict(name="python3", display_name="Python 3", language="python"),
         language_info=dict(name="python", version="3.12"),
-        kaggle=dict(accelerator="nvidiaTeslaT4", isGpuEnabled=True, isInternetEnabled=False,
+        kaggle=dict(accelerator="nvidiaTeslaT4", isGpuEnabled=True, isInternetEnabled=parent_urls is not None,
                     language="python", sourceType="notebook"),
     )
     folder = ROOT/"notebooks"/slug
     folder.mkdir(parents=True, exist_ok=True)
     nbformat.validate(notebook)
     path = folder/f"{slug}.ipynb"
+    if parent_urls is not None:
+        path.touch(mode=0o600, exist_ok=True)
+        path.chmod(0o600)
     nbformat.write(notebook, path)
     metadata = dict(id=f"{owner}/{slug}", title=slug, code_file=path.name, language="python",
-                    kernel_type="notebook", is_private=True, enable_gpu=True, enable_internet=False,
+                    kernel_type="notebook", is_private=True, enable_gpu=True, enable_internet=parent_urls is not None,
                     machine_shape="NvidiaTeslaT4", docker_image=IMAGE, dataset_sources=[DATASET],
-                    kernel_sources=[parent["ref"]] if parent else [], competition_sources=[])
+                    kernel_sources=[parent["ref"]] if parent and parent_urls is None else [], competition_sources=[])
     (folder/"kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return {**manifest, "owner": owner, "slug": slug, "directory": str(folder),
             "notebook_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}

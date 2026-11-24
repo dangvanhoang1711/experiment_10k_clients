@@ -1,5 +1,19 @@
 # Git và DVC — VeReMi 10k
 
+## Snapshot 24/11/2026, 15:12 +07
+
+- GitHub private `dangvanhoang1711/experiment_10k_clients`, nhánh `mixedcase`.
+  Git bundle `experiment_10k_clients.bundle` nằm cạnh `dvc-storage` trên OneDrive.
+- DVC delta [24/11](../../artifacts/mixed-10k-audit-delta-2026-11-24.zip.dvc) gồm 2.779 file,
+  cập nhật bằng chứng cho 74 exact version cùng ledger, bảng kết quả và preflight đã lọc.
+  Kích thước 2.083.827.018 byte, MD5 `9a987357ccaff0b105e438aadfd64a77`,
+  SHA-256 `9e0b03edacd2ef5f7d735248e317c29b091c4332384dbe64419ed1bdbc94aef0`.
+  Đã xác minh SHA-256 từng mục từ ZIP. Phạm vi năm baseline đạt 38/45 R50 và 15/15 probe FLOP.
+- `dvc push` báo `1 file pushed` vào mount `onedrive`. Khi cần phục hồi từ máy khác,
+  kiểm OneDrive đã upload đủ 2.083.827.018 byte.
+- Khôi phục bằng `dvc pull artifacts/mixed-10k-audit-2026-11-23.zip.dvc artifacts/mixed-10k-audit-delta-2026-11-24.zip.dvc`.
+  Giải nén bản 23/11 trước, chồng delta 24/11 sau. Tensor checkpoint giữ tại Kaggle.
+
 ## Mixed case audit — 23/11/2026
 
 - GitHub private `dangvanhoang1711/experiment_10k_clients`, nhánh `mixedcase`.

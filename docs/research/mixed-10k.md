@@ -12,6 +12,15 @@ Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 1
 | 2 | TabM 3.001, SAE 3.001, MLP 4.001 |
 | 3 | DAGSNet 2.001, BERT 2.001, CNN-BiGRU-Attention 2.001, TabM 2.000, SAE 2.000 |
 
+## Hồ sơ từng case
+
+- [Case1](mixed-10k/case1/README.md)
+- [Case2](mixed-10k/case2/README.md)
+- [Case3](mixed-10k/case3/README.md)
+
+Mỗi case có năm thư mục phương pháp với cùng các mục cấu hình, phiên Kaggle và kết quả.
+MobiHet L4 tạm dừng. Ma trận nghiên cứu vẫn lưu thiết kế L4.
+
 ## Đối chiếu với experiment
 
 Hai runner giữ batch 64, cosine 50 round (LR 1e-3 → 1e-5), AdamW weight decay 1e-4, clip 1 và packing train 8.192 dòng
@@ -20,6 +29,9 @@ cho baseline hoặc 4.096 cho L4. Probe FLOP dùng packing 4.096. Ba case giữ 
 Các lượt 10k ở đây gồm L4 đầy đủ và năm baseline dị thể. So với L4 đầy đủ cùng case/seed của experiment khi đánh giá thay đổi quy mô.
 A1–A4 ở experiment phục vụ phép so sánh ablation trong cùng phân hoạch.
 Các lượt V2X-HtFL lỗi health gate và các lượt dừng dưới R50 vắng trong bảng so sánh R50.
+V2X-HtFL a4 ở Case1/3 dùng AMP loss scale 1024 cho CNN-BiGRU-Attention. Revision a3 10k và a2
+5k dùng 4096. Khi so V2X-HtFL giữa hai quy mô, ghi rõ khác biệt này và chỉ diễn giải hiệu ứng
+phân hoạch riêng khi hai bên dùng cùng precision policy.
 
 ## Kaggle
 

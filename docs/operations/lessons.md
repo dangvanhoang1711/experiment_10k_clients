@@ -1,5 +1,13 @@
 # Bài học vận hành MobiHet
 
+- 24/11 mixed 10k. Sau reboot, state local có thể còn ghi `running` dù PID worker và supervisor đã mất.
+  Kiểm boot time, PID và mtime ledger/log. Thu lại theo exact version và dùng lại receipt đã audit trước khi khôi phục dispatch.
+  Kernel Kaggle tiếp tục chạy qua reboot máy local.
+
+- 23/11 mixed 10k. Hai notebook nối chéo có 48/53 URL checkpoint làm source gửi qua SDK vượt 1 MiB, trả HTTP 400.
+  Xác minh slug chưa có version, nén bundle source bằng gzip, kiểm SHA-256 từng file sau giải nén rồi push lại lên v1.
+  Source runner và fingerprint giữ nguyên. URL output đúng version chỉ nằm trong notebook private/local `0600`.
+
 - 21/11 private-repo import: old BERT notebook cloned its former standalone repo. Embed exact
   local source with SHA-256 manifest instead; test unpacked files, not only cell syntax. Windows
   snapshot names must use POSIX separators. Dataset is explicit; old account launchers stay historical.

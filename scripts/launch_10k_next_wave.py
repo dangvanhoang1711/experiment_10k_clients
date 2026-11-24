@@ -79,7 +79,7 @@ def main():
                        session_hours=session_hours,sha256=hashlib.sha256(notebook.read_bytes()).hexdigest())
             ledger.append(entry);save()
             try:
-                api=snap['api'];reply=api.kernels_push(str(folder),timeout=str(int(session_hours*3600)))
+                api=snap['api'];reply=d.guarded_push(owner, api, str(folder),timeout=str(int(session_hours*3600)))
                 assert d.accepted(reply,ref)
                 entry.update(state='submitted',version=d.confirm_submission(api,ref,folder))
                 entry['status']=d.read_call(lambda:api.kernels_status(ref)).status.name

@@ -6,7 +6,9 @@ from datetime import timezone
 import fcntl
 import json
 import math
+import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import time
@@ -15,7 +17,7 @@ import requests
 from kaggle.api.kaggle_api_extended import KaggleApi
 
 from audit_mixed_10k import audit, read, COMM
-from build_mixed_fl import build
+from build_mixed_fl import DATASET, build
 from build_10k_plan import build_plan, CASES, MIXED_METHODS
 from cloud_dispatch import dispatcher
 
@@ -44,11 +46,40 @@ def identity(owner):
     return api
 
 
+def parent_downloads(parent):
+    owner = parent["ref"].split("/")[0]
+    ref = f"{parent['ref']}/{parent['version']}"
+    files = json.loads(call(owner, "output-urls", ref))
+    urls = {f: files[f"training/{f}"] for f in parent["files"]}
+    for name, url in urls.items():
+        if name == "checkpoint.json" or name.endswith(".pt"):
+            headers = {"Range": "bytes=0-0"} if name.endswith(".pt") else {}
+            with requests.get(url, stream=True, timeout=(10, 30), headers=headers) as reply:
+                if reply.status_code not in (200, 206):
+                    raise RuntimeError(f"Checkpoint object unavailable: {name}")
+                if name == "checkpoint.json" and reply.json() != parent["checkpoint"]:
+                    raise RuntimeError("Checkpoint receipt changed")
+    return urls
+
+
+def push_deadline(signum, frame):
+    raise TimeoutError("Kaggle push worker exceeded its deadline")
+
+
 def child(args):
     api = identity(args.owner)
     if args.op == "status":
         ref = args.value
         print(dispatcher.read_call(lambda: api.kernels_status(ref)).status.name)
+    elif args.op == "output-urls":
+        assert args.value.startswith(args.owner + "/") and args.value.count("/") == 2
+        sys.path.insert(0, str(SKILL))
+        from pull_kernel_output import listing
+        print(json.dumps(dispatcher.read_call(lambda: listing(args.value))[1]))
+    elif args.op == "dataset-access":
+        files = dispatcher.read_call(lambda: api.dataset_list_files(DATASET, page_size=100))
+        assert files.files, "Dataset listing is empty"
+        print("OK")
     elif args.op == "capacity":
         listed = api.kernels_list_with_response(mine=True, page_size=100)
         recent = []
@@ -78,19 +109,40 @@ def child(args):
         ref = metadata["id"]
         assert ref.startswith(args.owner+"/") and metadata["is_private"]
         if args.op == "push":
-            reply = api.kernels_push(str(folder), timeout=str(round(args.hours*3600)))
-            if not dispatcher.accepted(reply, ref):
-                print(json.dumps({"state": "rejected"}))
+            try:
+                # Start the worker deadline after waiting for the shared slot.
+                with dispatcher.push_slot(args.owner):
+                    signal.signal(signal.SIGALRM, push_deadline)
+                    signal.alarm(int(os.environ.get("KAGGLE_PUSH_WORKER_DEADLINE", "180")))
+                    reply = api.kernels_push(str(folder), timeout=str(round(args.hours*3600)))
+            except requests.HTTPError as error:
+                body = error.response.text.lower()
+                tags = [tag for tag in ("quota", "phone", "verification", "internet", "session count",
+                                        "timeout", "duration", "minimum", "maximum", "available", "session")
+                        if tag in body]
+                print(json.dumps({"state": "review", "reason": f"push_http_{error.response.status_code}",
+                                  "diagnostics": tags}))
                 return
-        version = dispatcher.confirm_submission(api, ref, folder)
+            if not dispatcher.accepted(reply, ref):
+                invalid_inputs = any(getattr(reply, f"invalid_{kind}_sources")
+                                     for kind in ("kernel", "dataset", "competition", "model"))
+                print(json.dumps({"state": "review" if invalid_inputs else "rejected",
+                                  "reason": "invalid_inputs" if invalid_inputs else "kaggle_rejected"}))
+                return
+        try:
+            version = dispatcher.confirm_submission(api, ref, folder)
+        except requests.HTTPError as error:
+            print(json.dumps({"state": "review", "reason": f"confirm_http_{error.response.status_code}"}))
+            return
         status = dispatcher.read_call(lambda: api.kernels_status(f"{ref}/{version}")).status.name
         print(json.dumps({"state": "submitted", "version": version, "remote_status": status}))
 
 
 def call(owner, op, value="", hours=0, timeout=120):
+    env = {**os.environ, "KAGGLE_PUSH_WORKER_DEADLINE": str(timeout)}
     out = subprocess.run([*AS, owner, "--", sys.executable, str(Path(__file__).resolve()),
                           "child", owner, op, value, str(hours)], text=True, capture_output=True,
-                         cwd=ROOT, timeout=timeout, check=True)
+                         cwd=ROOT, env=env, timeout=None if op == "push" else timeout, check=True)
     return out.stdout.strip().splitlines()[-1]
 
 
@@ -174,9 +226,9 @@ def refresh_capacity(owner):
         return None
 
 
-def launch(goal, owner, hours, ledger, path, parent=None, session=1):
+def launch(goal, owner, hours, ledger, path, parent=None, session=1, parent_urls=None):
     notebook = build(goal["case"], goal["method"], goal["seed"], owner, session_hours=hours,
-                     count=goal["role"] == "flops", parent=parent, session=session)
+                     count=goal["role"] == "flops", parent=parent, session=session, parent_urls=parent_urls)
     job = {**notebook, "ref": f"{owner}/{notebook['slug']}", "hours": hours, "state": "reserved"}
     ledger.append(job)
     write(path, ledger)
@@ -200,6 +252,7 @@ def worker(args):
         selected = [goal for goal in selected if goal["seed"] in args.seed]
     known = {key(job): job for job in ledger if job["state"] != "rejected"}
     owners = set(args.owners)
+    refs = set(args.collect_refs or ())
     while True:
         for job in ledger:
             if job["owner"] not in owners or job["state"] not in {"reserved", "review"}:
@@ -209,9 +262,10 @@ def worker(args):
                 job.update(result)
                 write(ledger_file, ledger)
         pending = [job for job in ledger if job["owner"] in owners and job.get("version")
+                   and (not refs or exact(job) in refs)
                    and collection.get(exact(job), {}).get("status")
                    not in {"PASS", "NEEDS_CONTINUATION", "AUDIT_FAILED", "CANCEL_ACKNOWLEDGED"}]
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             for job, result in zip(pending, pool.map(attempt_collect, pending)):
                 ref = exact(job)
                 if result != collection.get(ref):
@@ -285,7 +339,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     child_parser = sub.add_parser("child")
     child_parser.add_argument("owner")
-    child_parser.add_argument("op", choices=("status", "capacity", "push", "confirm"))
+    child_parser.add_argument("op", choices=("status", "capacity", "push", "confirm", "output-urls", "dataset-access"))
     child_parser.add_argument("value")
     child_parser.add_argument("hours", type=float)
     run_parser = sub.add_parser("run")
@@ -298,6 +352,7 @@ def main():
     run_parser.add_argument("--once", action="store_true")
     run_parser.add_argument("--collect-only", action="store_true",
                             help="Collect one pass for the listed owners without checking capacity or submitting")
+    run_parser.add_argument("--collect-refs", nargs="+", help="Limit collection to these exact kernel versions")
     args = parser.parse_args()
     if args.command == "child":
         try:

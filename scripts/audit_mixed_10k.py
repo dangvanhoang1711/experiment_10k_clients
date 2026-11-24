@@ -45,6 +45,9 @@ def config_identity(config, manifest):
         ASSIGNMENTS/f"{config['case']}.csv")
     assert config["backend"] == "compiled"
     assert config["source_sha256"] == manifest["source_sha256"]
+    if "cnn_loss_scale" in manifest:
+        cnn = config["groups"]["cnn-bigru-attention"]
+        assert cnn["train_amp"] and cnn["loss_scale"] == manifest["cnn_loss_scale"]
 
 
 def audit_rounds(out, config, assignment, test_sizes, last):
@@ -122,6 +125,7 @@ def audit(dest, job):
     manifest = read(dest/"experiment_manifest.json")
     for key in ("case", "method", "seed", "role", "session", "source_hashes", "source_sha256", "assignment_sha256"):
         assert manifest[key] == job[key], key
+    assert manifest.get("cnn_loss_scale") == job.get("cnn_loss_scale")
     assert read(dest/"source_manifest.json") == manifest["source_hashes"]
     assert manifest["clients"] == data.N_CLIENTS
     assignment = load_assignment(ASSIGNMENTS, manifest["case"])

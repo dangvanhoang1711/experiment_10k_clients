@@ -68,10 +68,15 @@ def main():
     ap.add_argument("--save-every", type=int, default=5)
     ap.add_argument("--require-resume", action="store_true")
     ap.add_argument("--compile", action="store_true")
+    ap.add_argument("--cnn-loss-scale", type=float, choices=(512, 1024))
     args = ap.parse_args()
     started = time.monotonic()
     mapping = load_assignment(args.assignment_dir, args.case)
     models = list(dict(CASES[args.case]))
+    if args.cnn_loss_scale is not None and (
+        args.method != "v2x_htfl" or "cnn-bigru-attention" not in models
+    ):
+        ap.error("--cnn-loss-scale requires a V2X-HtFL case with CNN-BiGRU-Attention")
     clients = None
     is_l4 = args.method == "mobihet_l4"
     if is_l4:
@@ -127,6 +132,9 @@ def main():
         assert int(env.allreduce(ntest)) == data.CONTRACT["split_rows"]["test"]
     support = support_counts(env, args.method, mapping, models)
     method = MobiHetL4(env, mapping, models) if is_l4 else Baseline(env, args.method, mapping, models)
+    if args.cnn_loss_scale is not None:
+        cnn = next(group for group in method.groups if group.name == "cnn-bigru-attention")
+        cnn.hp["loss_scale"] = args.cnn_loss_scale
     backend = "eager"
     if args.compile:
         grouped.compile_all()
@@ -162,6 +170,8 @@ def main():
                       name: dict(cfg=g.cfg, stored_parameters=g.lay.P, buffers=g.lay.B,
                                  train_amp=g.hp.get("amp", True), group_rows=g.hp["group_rows"])
                       for name, g in groups.items()})
+    if args.cnn_loss_scale is not None:
+        config["groups"]["cnn-bigru-attention"]["loss_scale"] = cnn.hp["loss_scale"]
     config_hash = sha256(json.dumps(config, sort_keys=True).encode())
     cp = args.out/"checkpoint.json"
     begin = 1
