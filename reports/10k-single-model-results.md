@@ -1,5 +1,7 @@
 # Kết quả FL đơn model — 10.000 client
 
+[Artifact bổ sung theo model, gồm confusion matrix đã kiểm](10k-final-artifacts/README.md).
+
 [Tải lịch sử round và cấu hình](10k-result-artifacts.zip). Các đường dẫn nguồn bên dưới nằm trong file ZIP.
 
 Snapshot UTC: 2026-11-24T07:44:48.626470+00:00

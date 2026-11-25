@@ -1,5 +1,9 @@
 # Git / DVC backup record
 
+## 25/11 — Audited 10k single-model artifact supplement
+
+[Six model archives and per-run checksums](../../reports/10k-final-artifacts/README.md) for private GitHub `main`. All 241 configs and histories, 217 R50 and 14 CANPerFL R10 confusion matrices. The remaining ten matrices are inaccessible on Kaggle (HTTP 403). No checkpoints or mixed-model results in this supplement.
+
 ## 24/11 — 10k single-model FL snapshot
 
 Private GitHub `main` snapshot includes checkpoint handling fixes, collection
