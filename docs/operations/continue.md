@@ -1,10 +1,68 @@
-# Bàn giao VeReMi 10k — 24/11/2026 (+07)
+# Bàn giao VeReMi 10k — 27/11/2026 (+07)
 
 Mục tiêu đợt hiện tại trên `mixedcase` là hoàn tất FedProto, FedTGP, TinyProto, V2X-HtFL và pFedES
 qua ba case, seed 41/42/43. Tạm dừng MobiHet L4. Hồ sơ dùng cùng cấu trúc cho năm phương pháp trong
 [Case1](../research/mixed-10k/case1/README.md), [Case2](../research/mixed-10k/case2/README.md) và [Case3](../research/mixed-10k/case3/README.md).
 
-## Chốt phiên — 15:12 +07
+## Đợt phục hồi — 27/11 18:00 +07
+
+Owner cấp 20 account mới (token KGAT, `~/.kaggle/accounts/<user>.mcp-token`) và yêu cầu push chéo, không đợi quota reset.
+Đã push 5 endpoint còn thiếu, mỗi account một kernel:
+
+| Endpoint | Exact version mới | Nguồn |
+|---|---|---|
+| Case1 FedTGP s43 | `nlphk252/mix128-10k-case1-fedtgp-s43-a3-recover1125/1` | bản 25/11 từ R0, 11.5 h |
+| Case1 V2X-HtFL s41 | `ohkazu/mix128-10k-case1-v2x-htfl-s41-a4-recover1125/1` | bản 25/11 từ R0, 11.5 h |
+| Case1 V2X-HtFL s43 | `sunny0703/mix128-10k-case1-v2x-htfl-s43-a4-recover1125/1` | bản 25/11 từ R0, 11.5 h |
+| Case1 V2X-HtFL s42 | `sunny070306/mix128-10k-case1-v2x-htfl-s42-a4-h3/1` | nối chéo từ R46 (`trietbackup/…-move1219-h2/1`, pull lại 27/11 thành công), 2,1 h |
+| Case3 V2X-HtFL s42 | `tuntrnhvminh/mix128-10k-case3-v2x-htfl-s42-a4-h3/1` | nối chéo từ R29 (`emtrangtri/…-move1215-h2/1`), 5,3 h |
+
+Hai phiên nối tải checkpoint cha qua URL ký theo exact version, nhúng trong notebook. Nếu kernel nằm QUEUED đến khi URL hết hạn,
+bước restore sẽ lỗi, khi đó build lại bằng `runs/mixed-10k/recovery-20261127/cross.py <parent exact ref> <owner>`.
+Ba run từ R0 có thể cần phiên nối, dùng cùng script với exact ref vừa audit làm parent.
+Script: `runs/mixed-10k/recovery-20261127/{push,cross}.py`. Ledger `submissions.json` đã ghi cả 5 job, kèm `supersedes`.
+Collector `recovery-20261127/collect-loop.sh` chạy `--collect-only` mỗi 20 phút (pid trong `collect-loop.pid`, log `collect-loop.log`).
+Từ 18:44, collect-loop gọi `recovery-20261127/auto_continue.py`. Run nào `NEEDS_CONTINUATION` và COMPLETE đủ 15 phút thì được
+nối bằng `cross.py` trên cùng owner. Nếu owner chưa có slot, lượt sau thử lại.
+Token của 20 account mới chỉ dùng trong repo này và repo experiment: `~/.kaggle/accounts-veremi/`. 6 account không có GPU đã bị xóa.
+Kaggle MCP: skill `kaggle-mcp`.
+
+## Phục hồi tài khoản — 25/11
+
+Chốt lúc 10:12 +07. Nhánh `mixedcase` ở commit `72d5795`. Tài liệu, thay đổi
+đường dẫn collector và pointer DVC mới còn local. Job backup tiếp tục chạy nền.
+
+Đã audit **40/45 R50** và **15/15 probe FLOP** theo ledger đầu ngày. Case3 V2X-HtFL
+seed 41 và 43 đã PASS. Loại 15 tài khoản mất quyền khỏi polling và dispatch bằng
+`runs/mixed-10k/held-owners-20261124.json`. Endpoint đã pull và audit vẫn dùng được.
+
+Danh sách hold gồm `abbafan`, `aligatorr`, `anhtruong1909`, `chiencosieuhang`,
+`gaming3`, `goilaaiudi`, `hoangdang20t`, `keocaosu`, `lelovo`, `nguyetquedo`,
+`noopthinh`, `novahihi`, `odixeuit`, `soundcore50i` và `truantfu`.
+
+| Endpoint còn thiếu | Biên và bản chuẩn bị |
+|---|---|
+| Case1 FedTGP seed 43 | `gaming3` có audit R27, lần tải shard trước trả 403. Phiên nối `lelovo` chưa audit. Ưu tiên R27 nếu phục hồi được đủ hai shard. Bản dự phòng a3 từ R0 đã build. |
+| Case1 V2X-HtFL seed 41 và 43 | `novahihi` và `keocaosu` chưa có checkpoint full-data đã audit. Đã build hai bản a4 từ R0, CNN loss scale 1024. |
+| Case1 V2X-HtFL seed 42 | Phiên đã chuyển sang `trietbackup/mix128-10k-case1-v2x-htfl-s42-a4-move1219-h2/1` báo COMPLETE. Hai lượt pull gặp timeout ở API xác thực Kaggle. Ưu tiên pull lại phiên này. Đã build bản dự phòng nối R2 cùng owner `nocknnock`. |
+| Case3 V2X-HtFL seed 42 | Audit đến R29 ở `emtrangtri/mix128-10k-case3-v2x-htfl-s42-a4-move1215-h2/1`. Đã đọc thử hai shard và chuẩn bị phiên nối cùng owner, budget 5,3 giờ. |
+
+Năm bản chuẩn bị và hash notebook nằm trong `runs/mixed-10k/recovery-drafts-20261125.json`.
+Ba bản từ R0 có placeholder owner. Chọn account còn quyền khi có đợt push, kiểm quota,
+slot và quyền đọc input tại thời điểm đó. Khi đổi owner phiên nối, chuẩn bị input
+checkpoint theo exact version với đủ SHA-256. Chưa gửi kernel.
+
+Hai shard R29 đã tải về thư mục Case3, khớp SHA-256 với receipt và đồng bộ DVC.
+Job `mixed10k-checkpoint-backup-20261125` tiếp tục theo danh sách đã kiểm kê.
+Khi mở lại phiên, đọc `backup.json` và trạng thái job trước khi retry lỗi.
+Handoff cho đợt training kế tiếp là thử pull lại bản COMPLETE của Case1 seed 42,
+rồi chọn biên tương thích còn đọc được cho các endpoint thiếu. [Sổ backup](backup.md)
+
+Đã chuyển 93 exact version theo [cấu trúc kịch bản và checkpoint](run-layout.md).
+SHA-256 của 4.152 file khớp trước và sau khi chuyển. Đường dẫn `pulls/` là liên kết tương thích.
+Danh mục exact version sau khi chuyển nằm trong `runs/mixed-10k/run-layout-20261125.json`.
+
+## Chốt phiên 24/11 — 15:12 +07
 
 Đã audit **38/45 R50** và **15/15 probe FLOP**. Case1 11/15, Case2 15/15, Case3 12/15.
 Hai endpoint mới là TinyProto Case1 s41 `noopthinh/mix128-10k-case1-tinyproto-s41-a3-move0826-h2/1`
@@ -95,20 +153,20 @@ Hai checkpoint đủ điều kiện để nối. Các lượt a3 training và FL
 Tổng năm baseline là **36/45 R50** và **15/15 probe FLOP**.
 
 Ledger `runs/mixed-10k/submissions.json` lưu exact version. `runs/mixed-10k/collection.json` lưu kết luận audit,
-health, biên checkpoint và receipt. Output ở `runs/mixed-10k/pulls/<owner>/<slug>/v<version>/`.
+health, biên checkpoint và receipt. Output nằm trong [thư mục kịch bản](run-layout.md).
 Audit xác minh source manifest, config, lịch sử, số mẫu test và metric từ confusion matrix từng client.
 Kiểm hash nội dung hai shard checkpoint lúc notebook con nhập phiên cha.
 
-## Worker hiện hành
+## Worker ngày 24/11
 
 Máy reboot lúc 06:03 +07. Hai dispatcher cũ và collector 23/11 đã mất PID dù state còn ghi `running`.
 Hai worker đợt 12:15 mất tiến trình sau lần reboot tiếp theo. Khởi động lại lúc 15:09 bằng
 `codex-long-jobs` với vòng 20 phút, khóa ledger chung, queue báo kết thúc và chờ 15 phút sau COMPLETE.
-Worker baseline đã audit pFedES và còn FedTGP đang hold.
+Worker baseline đã audit pFedES rồi dừng lúc 15:29 +07 với exit 1 vì mục duy nhất còn lại là FedTGP s43 đang hold.
+Đã đối chiếu 57 checksum artifact pFedES và chuỗi đủ 50 round với snapshot backup.
 
 | Job | Phạm vi | Log trong `runs/mixed-10k/` |
 |---|---|---|
-| `mixed10k-baselines-20261124-afternoon` | 38/39 R50 đã audit, FedTGP s43 đang hold | `finish-baselines-20261124-afternoon.log` |
 | `mixed10k-v2x-20261124-afternoon` | V2X-HtFL a4 Case1/3, 2 probe đã audit và 4 phiên GPU đang chạy | `finish-v2x-20261124-afternoon.log` |
 
 Một lượt push dùng quota, số slot và quyền đọc dataset vừa xác minh. Phiên nối giữ source và LR cosine R50.

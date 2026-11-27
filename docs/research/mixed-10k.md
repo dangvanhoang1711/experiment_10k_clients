@@ -20,6 +20,8 @@ Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 1
 
 Mỗi case có năm thư mục phương pháp với cùng các mục cấu hình, phiên Kaggle và kết quả.
 MobiHet L4 tạm dừng. Ma trận nghiên cứu vẫn lưu thiết kế L4.
+L4 ở repo này có logit adjustment (`la_shift` luôn bật), khác MobiHet chính thức ở `experiment` (L4 bỏ LA, owner chốt 24/11).
+Vì vậy số liệu `mobihet_l4` trong `reports/` không phải MobiHet. Checkpoint case2 seed 43 đã xóa ngày 27/11 ([backup](../operations/backup.md)).
 
 ## Đối chiếu với experiment
 

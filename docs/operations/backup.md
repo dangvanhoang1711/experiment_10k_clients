@@ -1,5 +1,33 @@
 # Git và DVC — VeReMi 10k
 
+Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
+exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
+
+## Xóa checkpoint MobiHet L4 có LA — 27/11/2026
+
+- `methods/mobihet_l4_base.py` luôn cộng `la_shift = log π_k − log π_g` (logit adjustment). MobiHet chính thức ở `experiment` là L4 bỏ LA (owner chốt 24/11), nên run 10k này không phải MobiHet.
+- Owner yêu cầu xóa. Đã gỡ pointer `artifacts/mixed-10k-checkpoints/case2/mobihet_l4/seed-43/catbaochau--mix128-10k-case2-mobihet-l4-s43-a3--v1.dvc`.
+  Đã xóa 67 object (~0,8 GB) chỉ thuộc pointer này khỏi remote `onedrive` (vào thùng rác OneDrive) và khỏi `.dvc/cache`. 3 object dùng chung với run khác được giữ.
+- Hậu tố `-aN` trong tên run 10k là số lần chạy, không phải ablation.
+- Quét lại sau khi xóa: 5 pointer, 178 object, thiếu 0 trên remote.
+- Số liệu `mobihet_l4` trong `reports/` và `runs/mixed-10k/case2/mobihet_l4/` (không có checkpoint) giữ làm tham khảo.
+
+## Checkpoint mixed 10k — 25/11/2026, 10:12 +07
+
+- Kiểm kê hoàn tất 80 exact version training. Liệt kê được output của 35 phiên.
+  Có 17 phiên gặp lỗi xác thực hoặc timeout và 28 phiên thuộc 15 tài khoản hold.
+  Phạm vi backup gồm cả checkpoint smoke đủ hai shard. [Bàn giao](continue.md#phục-hồi-tài-khoản--2511)
+- Job `mixed10k-checkpoint-backup-20261125` đang chạy. Đã xác minh **5 checkpoint
+  của 3 phiên** trên DVC OneDrive. Case3 V2X-HtFL seed 42 R29 khớp cả hai SHA-256
+  và đã đồng bộ. Case2 FedTGP seed 41 và 42 đã đồng bộ smoke R2 và training R50.
+  Ghi nhận 5 phiên gặp lỗi khi tải hoặc xác minh trước thời điểm chốt.
+- Xem `runs/mixed-10k/checkpoint-backup/inventory.json` cho kết quả kiểm kê,
+  `backup.json` cho exact version đã backup và lỗi theo phiên, `backup.log` cho tiến độ.
+  Khi job kết thúc, dùng các file này để chốt số lượng và xác định phiên cần thử lại.
+- Pointer của từng chuỗi xuất hiện dưới `artifacts/mixed-10k-checkpoints/` sau khi
+  DVC xác nhận đồng bộ với OneDrive. Transfer ghi đối tượng DVC trực tiếp bằng
+  rclone để tránh giữ toàn bộ checkpoint trong cache mount của ổ local.
+
 ## Snapshot 24/11/2026, 15:12 +07
 
 - GitHub private `dangvanhoang1711/experiment_10k_clients`, nhánh `mixedcase`.

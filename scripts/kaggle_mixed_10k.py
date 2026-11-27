@@ -146,12 +146,33 @@ def call(owner, op, value="", hours=0, timeout=120):
     return out.stdout.strip().splitlines()[-1]
 
 
+def run_directory(job):
+    return (RUN/job["case"]/job["method"]/f"seed-{job['seed']}"/job["role"]
+            /job["ref"]/f"v{job['version']}")
+
+
+def pull_directory(job):
+    dest = run_directory(job)
+    legacy = RUN/"pulls"/job["ref"]/f"v{job['version']}"
+    if legacy.is_symlink():
+        if legacy.resolve() != dest.resolve():
+            raise RuntimeError(f"Unexpected run link: {legacy}")
+    elif legacy.exists():
+        if dest.exists():
+            raise RuntimeError(f"Two output directories for {exact(job)}")
+        return legacy
+    else:
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.symlink_to(os.path.relpath(dest, legacy.parent), target_is_directory=True)
+    return dest
+
+
 def collect(job):
     ref = f"{job['ref']}/{job['version']}"
     status = call(job["owner"], "status", ref)
     if status not in {"COMPLETE", "ERROR"}:
         return {"status": status}
-    dest = RUN/"pulls"/job["ref"]/f"v{job['version']}"
+    dest = pull_directory(job)
     cmd = [*AS, job["owner"], "--", sys.executable, str(SKILL/"pull_kernel_output.py"), ref,
            "-p", str(dest), "-j", "64", "--pattern", FILTER, "--passes", "2"]
     with (RUN/"collect.log").open("a") as log:
