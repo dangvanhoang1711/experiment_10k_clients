@@ -28,7 +28,7 @@ kết quả; ô single-model còn thiếu bổ sung sau.
   (SHA = receipt, zstd). 18:50: 22 `LOCAL_COPY`, 4 `BACKED_UP` (DVC), 4 lỗi xác thực (account chết/hold), 3 không có cặp shard.
   MobiHet case1 h2 đang train: chạy lại wrapper khi PASS. ORICO còn 51 GB: chuỗi `NO_SPACE` chạy lại sau khi có chỗ.
   `auto_continue.py` (recovery) đã sửa để không nối lại run đã có phiên nối kiểu `parent` ([bài học](lessons.md)).
-- **Mixed (54 run):** 51/54 R50 đã audit (MobiHet case3 đủ 3 seed: s41 `lcsinh`, s42 `sunny070306`, s43 `levanloc1806` PASS 12:06–13:1x; byte case3 = trung bình 3 seed; còn MobiHet case1 s41/s42/s43 và FLOP case3); 5 baseline đủ 45/45 (`ohkazu/…-case1-v2x-htfl-s41-a4-h2/1` và `sunny0703/…-case1-v2x-htfl-s43-a4-h2/1` PASS 28/11, reports đã sync). Còn chạy (không lỗi, Case1 ~10–11 h, Case3 ~8 h): MobiHet Case1 s41/s42/s43
+- **Mixed (54 run):** 52/54 R50 đã audit (MobiHet case1 s43 `fuocs2k6/…-case1-mobihet-s43-a3-h2/1` PASS 19:xx; MobiHet case3 đủ 3 seed: s41 `lcsinh`, s42 `sunny070306`, s43 `levanloc1806` PASS 12:06–13:1x; byte case3 = trung bình 3 seed; còn MobiHet case1 s41/s42/s43 và FLOP case3); 5 baseline đủ 45/45 (`ohkazu/…-case1-v2x-htfl-s41-a4-h2/1` và `sunny0703/…-case1-v2x-htfl-s43-a4-h2/1` PASS 28/11, reports đã sync). Còn chạy (không lỗi, Case1 ~10–11 h, Case3 ~8 h): MobiHet Case1 s41/s42/s43
   (`sunny070306`, `gialut`, `fuocs2k6`), Case3 s41/s42/s43 (`lcsinh`, `sunny070306`, `levanloc1806`), push 03:52–04:41. Case1 sát giới hạn phiên nên có thể cần nối ngắn
   (loop tự nối cùng owner sau ≥ 15 phút).
 - **FLOP mixed (seed 42, 18 ô):** 17/18. Còn MobiHet Case3: probe lần 1 `levanloc1806/…-case3-mobihet-s42-a3-flops/1` fail health
