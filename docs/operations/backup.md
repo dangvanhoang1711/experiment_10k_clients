@@ -3,6 +3,15 @@
 Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
 exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
 
+## Snapshot 28/11/2026, 08:05 +07
+
+- Git: `mixedcase` push `72d5795..a0b5edc` (MobiHet chính thức thay `mobihet_l4`, reports 46 endpoint mixed). Bundle
+  `experiment_10k_clients.bundle` (266 MB, `git bundle verify` đạt) đã làm lại cạnh `dvc-storage`.
+- DVC: 5 pointer trong Git đều có object trên remote `onedrive`; 3 manifest checkpoint (69, 69, 39 mục) thiếu 0 object.
+  Kiểm bằng sự tồn tại file trong `files/md5/` vì `dvc status -c` quá 900 s trên mount OneDrive. Không có pointer mới.
+- Chưa backup: checkpoint R50 của ~40 endpoint mixed mới (27–28/11) chỉ nằm trên Kaggle/local pulls. OneDrive còn 153 GB;
+  owner cần chốt phạm vi trước khi đẩy.
+
 ## Xóa checkpoint MobiHet L4 có LA — 27/11/2026
 
 - `methods/mobihet_l4_base.py` luôn cộng `la_shift = log π_k − log π_g` (logit adjustment). MobiHet chính thức ở `experiment` là L4 bỏ LA (owner chốt 24/11), nên run 10k này không phải MobiHet.
