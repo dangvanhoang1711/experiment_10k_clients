@@ -7,7 +7,7 @@ DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 
 ## Trạng thái — 28/11/2026, 08:00 (+07)
 
-Nhánh `mixedcase` đã audit **47/54 R50** mixed (5 baseline 44/45, MobiHet 3/9) và **17/18 probe FLOP**. MobiHet L4 còn LA đã xóa (28/11); MobiHet chính thức (L4 bỏ LA, như `experiment`) đang chạy, Case2 đủ 3 seed. Owner 28/11: bỏ centralized 10k;
+Nhánh `mixedcase` đã audit **48/54 R50** mixed (5 baseline 45/45, MobiHet 3/9) và **17/18 probe FLOP**. MobiHet L4 còn LA đã xóa (28/11); MobiHet chính thức (L4 bỏ LA, như `experiment`) đang chạy, Case2 đủ 3 seed. Owner 28/11: bỏ centralized 10k;
 hoàn tất FLOP + byte mixed trước, rồi tới single-model đã có kết quả.
 Ngày 27/11 đã push 5 endpoint còn thiếu lên 5 account mới có 2×T4: 3 run từ R0 và 2 phiên nối chéo từ R46 và R29.
 Collect-loop pull và audit mỗi 20 phút. Run nào cần nối thì tự push sau 15 phút. Token của các account này chỉ dùng trong repo này và
