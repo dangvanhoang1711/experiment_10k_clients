@@ -145,3 +145,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   trùng trước lần refresh tiếp theo.
 - MLP + V2X-HtFL không qua smoke telemetry ở cả seed 41/42/43: `skipped_frac` r1 khoảng 39,7–40,8%,
   r2 khoảng 16,3–23,3%, vượt gate 1%. Đây là lỗi số học có lặp lại, không phải lỗi slot; không retry nguyên trạng.
+- **28/11/2026 — `runs/mixed-10k/recovery-20261127/auto_continue.py` chỉ coi run đã nối khi ledger có `supersedes`; worker MobiHet
+  (`kaggle_mixed_10k.py run --method mobihet`) ghi phiên nối bằng `parent`.** Run MobiHet của owner trong danh sách recovery
+  (`sunny070306`) bị auto_continue thử nối lại mỗi lượt loop (chỉ hỏng vì lỗi xác thực) → nguy cơ push phiên nối trùng.
+  Đã sửa: run nào là `parent` của job khác cũng tính là đã nối. Hai công cụ nối cùng chạy trong một loop phải dùng chung một dấu hiệu.
