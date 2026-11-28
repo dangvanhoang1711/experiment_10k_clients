@@ -3,6 +3,23 @@
 Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
 exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
 
+## Checkpoint R50 mixed 10k — 28/11/2026, 13:05 +07 (đang chờ 5k)
+
+- Owner 28/11: ưu tiên OneDrive cho 5k; 10k lên OneDrive khi còn chỗ, không đủ thì kéo về local (ORICO), không giữ bản local
+  của ref đã lên OneDrive. Kích thước R50 trên Kaggle (`endpoint-sizes-20261128.json`, Range request): 28 endpoint liệt kê được,
+  138 GB thô (case1 8,5–9,1 GB/run, case3 5,6–6,3, case2 0,3–1,4); 21 endpoint không liệt kê được (account chết/hold/không credential).
+- `runs/mixed-10k/checkpoint-backup/backup_endpoints_20261128.py REF…`: chỉ ref R50 endpoint (không stage phiên cha), dùng lại
+  `backup.py` (pull Kaggle → SHA receipt → zstd → `dvc add` repo tạm → `rclone copy` thẳng lên cloud → `dvc status -c` → pointer
+  theo gốc chuỗi). OneDrive phải còn ref + 8 GiB (+ `RESERVE_GIB` cho baseline). Không đủ: `LOCAL_CHECKPOINTS` → kéo + kiểm SHA về
+  `/run/media/odixe/ORICO/experiment-data/experiment_10k_clients/mixed-10k-checkpoints/<case>/<method>/seed-<s>/<owner>/<slug>/v<n>/`
+  (trạng thái `LOCAL_COPY` trong `backup.json`).
+- Đã lên DVC: `gialut/mix128-10k-case2-mobihet-s41-a3/1` (pointer `artifacts/mixed-10k-checkpoints/case2/mobihet/seed-41/…`, 69/69 object).
+- `run-endpoints-20261128.sh` (nền, log `endpoints-20261128.log`) chờ `experiment/runs/ablation-mh/checkpoint-backup-20261125/5k-backup-done`
+  rồi chạy theo `endpoint-order-20261128.txt` (MobiHet → case2 → case3 → case1), `RESERVE_GIB=34` cho MobiHet còn train.
+  MobiHet mới PASS sau 13:00 (case1 s41/s42/s43, case3 s43) chưa có trong danh sách: đo kích thước rồi chạy wrapper riêng.
+- Xóa local (owner): cặp R29 V2X case3 s42 `emtrangtri` (6,3 GB; SHA = receipt, đã trên DVC) và stage dở 25/11 `dvc-stage-t2p74ou4`
+  (R48 `.part` của `accanniez` đã chết; endpoint `dinhan20t` R50 đủ). Log `local-purge-20261128.log`. `.dvc/cache` (6 object) đều có trên remote.
+
 ## Snapshot 28/11/2026, 08:05 +07
 
 - Git: `mixedcase` push `72d5795..a0b5edc` (MobiHet chính thức thay `mobihet_l4`, reports 46 endpoint mixed). Bundle
