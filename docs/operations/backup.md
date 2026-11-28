@@ -13,6 +13,12 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
   theo gốc chuỗi). OneDrive phải còn ref + 8 GiB (+ `RESERVE_GIB` cho baseline). Không đủ: `LOCAL_CHECKPOINTS` → kéo + kiểm SHA về
   `/run/media/odixe/ORICO/experiment-data/experiment_10k_clients/mixed-10k-checkpoints/<case>/<method>/seed-<s>/<owner>/<slug>/v<n>/`
   (trạng thái `LOCAL_COPY` trong `backup.json`).
+- **15:00 owner: lưu nhiều checkpoint nhất có thể, gồm phiên trung gian.** Runner chỉ giữ checkpoint commit cuối mỗi phiên, nên "giữa chừng"
+  = checkpoint cuối của từng phiên cha (28 phiên trong chuỗi endpoint; 10 phiên training ngoài chuỗi). `backup_lineages_20261128.py`
+  (thay `backup_endpoints_…`): theo từng chuỗi, kéo mọi phiên có cặp shard đủ (smoke + training cuối), đo kích thước thật rồi lên OneDrive
+  (pointer gốc chuỗi, kéo pointer cũ trước) hoặc dời về ORICO (`LOCAL_COPY`). Chuỗi endpoint trước theo `endpoint-order-20261128.txt`
+  (MobiHet case2 → case3 → case1 → baseline case2 → case3 → case1), rồi các chuỗi còn lại. `run-lineages-20261128.sh` chờ `5k-backup-done`.
+  MobiHet case1 đang train: chạy lại wrapper sau khi phiên nối PASS (bỏ qua phiên đã `BACKED_UP`/`LOCAL_COPY`).
 - Đã lên DVC: `gialut/mix128-10k-case2-mobihet-s41-a3/1` (pointer `artifacts/mixed-10k-checkpoints/case2/mobihet/seed-41/…`, 69/69 object).
 - `run-endpoints-20261128.sh` (nền, log `endpoints-20261128.log`) chờ `experiment/runs/ablation-mh/checkpoint-backup-20261125/5k-backup-done`
   rồi chạy theo `endpoint-order-20261128.txt` (MobiHet → case2 → case3 → case1), `RESERVE_GIB=34` cho MobiHet còn train.
