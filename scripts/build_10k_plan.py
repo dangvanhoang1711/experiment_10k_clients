@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("dagsnet", "bert", "cnn-bigru-attention", "mlp", "tabm", "sae")
 METHODS = ("fedavg", "fedprox", "afpha", "fd_ids", "apfed", "lwfednids", "canperfl",
            "tinyproto", "pfedes", "nilm", "fedtgp", "perfedskd", "fedproto", "v2x_htfl")
-MIXED_METHODS = ("fedproto", "fedtgp", "tinyproto", "v2x_htfl", "pfedes", "mobihet_l4")
+MIXED_METHODS = ("fedproto", "fedtgp", "tinyproto", "v2x_htfl", "pfedes", "mobihet")
 CASES = ("case1", "case2", "case3")
 SEEDS = (41, 42, 43)
 

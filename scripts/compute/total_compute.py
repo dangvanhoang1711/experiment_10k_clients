@@ -279,7 +279,7 @@ def import_module(name, *a, **k):
 importlib.import_module = import_module
 
 
-target = "methods.mobihet_mixed_l4" if method == "mobihet_l4" else "methods.mixed"
+target = "methods.mobihet_mixed_l4" if method == "mobihet" else "methods.mixed"
 import_module(target)
 sys.argv = script_argv
 status = "error"

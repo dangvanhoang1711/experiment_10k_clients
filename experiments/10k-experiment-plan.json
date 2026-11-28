@@ -3172,10 +3172,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-mobihet-l4-s41-a3",
+      "id": "mix128-10k-case1-mobihet-s41-a3",
       "kind": "mixed",
       "case": "case1",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 41,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3184,10 +3184,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-mobihet-l4-s42-a3",
+      "id": "mix128-10k-case1-mobihet-s42-a3",
       "kind": "mixed",
       "case": "case1",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 42,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3196,10 +3196,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-mobihet-l4-s43-a3",
+      "id": "mix128-10k-case1-mobihet-s43-a3",
       "kind": "mixed",
       "case": "case1",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 43,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3388,10 +3388,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-mobihet-l4-s41-a3",
+      "id": "mix128-10k-case2-mobihet-s41-a3",
       "kind": "mixed",
       "case": "case2",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 41,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3400,10 +3400,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-mobihet-l4-s42-a3",
+      "id": "mix128-10k-case2-mobihet-s42-a3",
       "kind": "mixed",
       "case": "case2",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 42,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3412,10 +3412,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-mobihet-l4-s43-a3",
+      "id": "mix128-10k-case2-mobihet-s43-a3",
       "kind": "mixed",
       "case": "case2",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 43,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3604,10 +3604,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-mobihet-l4-s41-a3",
+      "id": "mix128-10k-case3-mobihet-s41-a3",
       "kind": "mixed",
       "case": "case3",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 41,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3616,10 +3616,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-mobihet-l4-s42-a3",
+      "id": "mix128-10k-case3-mobihet-s42-a3",
       "kind": "mixed",
       "case": "case3",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 42,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
@@ -3628,10 +3628,10 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-mobihet-l4-s43-a3",
+      "id": "mix128-10k-case3-mobihet-s43-a3",
       "kind": "mixed",
       "case": "case3",
-      "method": "mobihet_l4",
+      "method": "mobihet",
       "seed": 43,
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",

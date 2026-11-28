@@ -1,10 +1,47 @@
-# Bàn giao VeReMi 10k — 27/11/2026 (+07)
+# Bàn giao VeReMi 10k — 28/11/2026 (+07)
+
+## MobiHet chính thức — 28/11
+
+- `mobihet_l4` của repo này luôn bật LA (`la_shift = log π_k − log π_g`), không phải MobiHet. Theo owner, đã xóa toàn bộ
+  mục của 12 exact version L4: 5 dòng R50 và 3 dòng FLOP trong `reports/`, confusion npz, `runs/mixed-10k/case*/mobihet_l4`,
+  notebook, ledger `submissions.json`/`collection.json`, `run-layout-20261125.json`. Giữ lịch sử Git và kernel Kaggle.
+  [Log xóa](../../runs/mixed-10k/purge-mobihet-l4-20261128.log). Checkpoint DVC duy nhất đã xóa 27/11 ([backup](backup.md)).
+- Code: `methods/mobihet_budget.py` lấy bản `experiment` (thêm `la_mode`); `MOBIHET_HP = [*L4_HP, "la_mode=off"]`;
+  method key `mobihet` (không còn `mobihet_l4`). Audit kiểm đủ `MOBIHET_HP` và `la_mode == "off"`.
+  `tests/test_mobihet_official.py` khóa trùng byte/HP với `experiment`. Assignment giống baseline từng case.
+- Owner chốt: push sau khi queue 5k (`../experiment/runs/ablation-mh/rerun-pending.txt` + `rerun-continue.txt`) cạn.
+  Gate: test local + smoke 2 round trong notebook. Cần 9 training (Case1 ~10–11 h, Case3 ~8 h, Case2 ~1 h) + 3 probe FLOP s42.
+- Loop duy nhất (giữ `worker.lock`): `runs/mixed-10k/mobihet-20261128/loop.sh`, log `loop.log`, chạy nền trong phiên Claude.
+  Mỗi 20 phút: collect 13 owner → `auto_continue.py` (baseline) → nếu queue 5k rỗng, `kaggle_mixed_10k.py run --method mobihet --once`.
+  Worker chỉ nối phiên khi COMPLETE đã thấy ≥ 15 phút (`continue-seen.json`). Collect-loop 27/11 đã dừng, thay bằng loop này.
+- Baseline: Case1 V2X-HtFL s42 (`sunny070306/…-h4/1`) và Case3 V2X-HtFL s42 (`tuntrnhvminh/…-h3/1`) đã PASS R50.
+  Còn 3 run từ R0 đang chạy: `nlphk252` FedTGP c1 s43, `ohkazu` V2X-HtFL c1 s41, `sunny0703` V2X-HtFL c1 s43.
+
+## Phạm vi và kiểm repo — 28/11 08:00
+
+**Owner 28/11:** bỏ centralized 10k. Làm xong FLOP + byte của mixed case trước, sau đó FLOP + byte cho các run single-model đã có
+kết quả; ô single-model còn thiếu bổ sung sau.
+
+- **Mixed (54 run):** 46/54 R50 đã audit. Còn chạy (không lỗi, Case1 ~10–11 h, Case3 ~8 h): MobiHet Case1 s41/s42/s43
+  (`sunny070306`, `gialut`, `fuocs2k6`), Case3 s41/s42/s43 (`lcsinh`, `sunny070306`, `levanloc1806`), push 03:52–04:41;
+  V2X-HtFL Case1 s41/s43 phiên nối (`ohkazu/…-h2/1`, `sunny0703/…-h2/1`). Case1 sát giới hạn phiên nên có thể cần nối ngắn
+  (loop tự nối cùng owner sau ≥ 15 phút).
+- **FLOP mixed (seed 42, 18 ô):** 17/18. Còn MobiHet Case3: probe lần 1 `levanloc1806/…-case3-mobihet-s42-a3-flops/1` fail health
+  gate (BERT AMP skip 3,99% ở round 1, eager count); owner chọn chạy lại y nguyên `datle211206/mix128-10k-case3-mobihet-s42-a3-flops/1`.
+- **Byte mixed:** 5 baseline = ngân sách tính (15/15 ô case × method, theo backbone). MobiHet đo mỗi round trên mọi xe: từng seed ở
+  cột `comm_*` của `reports/mixed-10k-results.csv`; `reports/mixed-10k-communication.csv` có một dòng `mobihet,all` mỗi case
+  (trung bình seed đã audit, `total_B_R50` gồm bootstrap). Hiện Case2 (3 seed); Case1/Case3 khi run xong.
+- `reports/` đồng bộ bằng `python scripts/sync_mixed_10k_reports.py --write` sau mỗi lượt PASS: copy results/compute PASS,
+  confusion R50 + `sources.csv`, dòng byte MobiHet; dừng nếu file đã công bố lệch run. 28/11: 46 endpoint, 46 npz, compute 17 dòng.
+- **Single-model (để sau):** `reports/10k-single-model-results.md` (snapshot 22/11) có 129/252 ô: DAGSNet 17/42, BERT 10/42,
+  CNN-BiGRU 16/42, MLP 28/42, TabM 29/42, SAE 29/42. Chưa có FLOP/byte riêng cho 10k. 53 ref còn mở thuộc 27 owner không còn credential.
+
+## Đợt phục hồi — 27/11 18:00 +07 (cũ)
 
 Mục tiêu đợt hiện tại trên `mixedcase` là hoàn tất FedProto, FedTGP, TinyProto, V2X-HtFL và pFedES
 qua ba case, seed 41/42/43. Tạm dừng MobiHet L4. Hồ sơ dùng cùng cấu trúc cho năm phương pháp trong
 [Case1](../research/mixed-10k/case1/README.md), [Case2](../research/mixed-10k/case2/README.md) và [Case3](../research/mixed-10k/case3/README.md).
 
-## Đợt phục hồi — 27/11 18:00 +07
 
 Owner cấp 20 account mới (token KGAT, `~/.kaggle/accounts/<user>.mcp-token`) và yêu cầu push chéo, không đợi quota reset.
 Đã push 5 endpoint còn thiếu, mỗi account một kernel:

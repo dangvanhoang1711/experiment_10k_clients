@@ -18,7 +18,7 @@ from core import data, fl, local, grouped, metrics
 from core.dagsnet import width
 from core.model_assignment import CASES, load_assignment, sha256
 from methods.mixed import Method as Baseline
-from methods.mobihet_mixed_l4 import Method as MobiHetL4
+from methods.mobihet_mixed_l4 import Method as MobiHet
 from scripts.build_10k_plan import MIXED_METHODS
 from scripts.mixed_10k_communication import communication, support_counts
 
@@ -34,6 +34,7 @@ L4_HP = [
     "synth_tier_min=[4096,16384]", "synth_late_from=25", "cop_kmeans_lite=0", "km_bytes=false", "km2=true", "cop_kmeans=6",
     "cop_bins=64", "km2_frac=0.25", "km2_tau=16", "km2_bits=6", "synth_tier_rows=[[64,64],[16,16],[16,16]]",
     "real_tier_rows=[64,37,37]", "real_select=top", "compact=true"]
+MOBIHET_HP = [*L4_HP, "la_mode=off"]   # MobiHet = L4 without logit adjustment (owner 24/11, as ../experiment)
 
 
 def atomic_json(path, value):
@@ -78,8 +79,8 @@ def main():
     ):
         ap.error("--cnn-loss-scale requires a V2X-HtFL case with CNN-BiGRU-Attention")
     clients = None
-    is_l4 = args.method == "mobihet_l4"
-    if is_l4:
+    is_mobihet = args.method == "mobihet"
+    if is_mobihet:
         os.environ.setdefault("MOBIHET_RECOVERY_DIR", str(args.out/"recovery"))
     if args.clients:
         clients = sorted(int(c) for c in args.clients.split(","))
@@ -99,20 +100,20 @@ def main():
         ap.error("The panel must include at least two clients per backbone")
     hp = dict(rounds=50, seed=args.seed, batch=64, lr_max=1e-3, lr_min=1e-5,
               weight_decay=1e-4, clip=1., group_rows=8192, eval_rows=32768, amp=True)
-    if is_l4:
-        for item in L4_HP:
+    if is_mobihet:
+        for item in MOBIHET_HP:
             key, value = item.split("=", 1)
             try:
                 hp[key] = json.loads(value)
             except json.JSONDecodeError:
                 hp[key] = value
     if args.group_rows:
-        if clients is None or is_l4:
+        if clients is None or is_mobihet:
             ap.error("--group-rows is a baseline panel option")
         hp["group_rows"] = args.group_rows
     env = fl.Env(width(1), hp, clients=clients, cache=None)
     if args.smoke_rows:
-        if clients is None or is_l4 or args.smoke_rows < 1:
+        if clients is None or is_mobihet or args.smoke_rows < 1:
             raise ValueError("Row cap requires an explicit diagnostic client subset")
         from core.data import Split
         def capped(split):
@@ -131,7 +132,7 @@ def main():
         ntest = torch.tensor(len(env.test.Y), dtype=torch.int64, device=env.dev)
         assert int(env.allreduce(ntest)) == data.CONTRACT["split_rows"]["test"]
     support = support_counts(env, args.method, mapping, models)
-    method = MobiHetL4(env, mapping, models) if is_l4 else Baseline(env, args.method, mapping, models)
+    method = MobiHet(env, mapping, models) if is_mobihet else Baseline(env, args.method, mapping, models)
     if args.cnn_loss_scale is not None:
         cnn = next(group for group in method.groups if group.name == "cnn-bigru-attention")
         cnn.hp["loss_scale"] = args.cnn_loss_scale
@@ -143,7 +144,7 @@ def main():
         cuda_rng = torch.cuda.get_rng_state(env.dev) if env.dev.type == "cuda" else None
         compile_groups = (
             [(g.model, g.cfg, g.lay, g.hp, g.train, min(4, g.K) * hp["batch"]) for g in method.envs]
-            if is_l4 else
+            if is_mobihet else
             [(g.name, g.cfg, g.lay, g.hp, env.train, 256) for g in method.groups if len(g.indices)]
         )
         for name, cfg, layout, group_hp, train, gate_rows in compile_groups:
@@ -160,7 +161,7 @@ def main():
         if cuda_rng is not None: torch.cuda.set_rng_state(cuda_rng, env.dev)
         backend = "compiled"
     args.out.mkdir(parents=True, exist_ok=True)
-    groups = (dict((g.model, g) for g in method.envs) if is_l4 else
+    groups = (dict((g.model, g) for g in method.envs) if is_mobihet else
               dict((g.name, g) for g in method.groups))
     config = dict(dataset=data.CONTRACT["dataset"], dataset_sha256=data.CONTRACT_SHA256, method=args.method, case=args.case, hp=hp, world=env.world,
                   clients=env.all_ids.tolist(), smoke_rows=args.smoke_rows,
@@ -246,7 +247,7 @@ def main():
             raise RuntimeError(f"Training health gate failed: {unhealthy} {info}")
         info.update(communication(config, info, r))
         train_seconds = time.monotonic()-t
-        views = method.evaluate() if is_l4 else method.evaluate(args.out/"predictions"/f"r{r:03d}")
+        views = method.evaluate() if is_mobihet else method.evaluate(args.out/"predictions"/f"r{r:03d}")
         row = dict(round=r, lr=lr, t_train=train_seconds, t_eval=time.monotonic()-t-train_seconds, **info)
         for view, cms in views.items():
             stat = metrics.summary(cms)

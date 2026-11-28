@@ -45,6 +45,16 @@ def config_identity(config, manifest):
         ASSIGNMENTS/f"{config['case']}.csv")
     assert config["backend"] == "compiled"
     assert config["source_sha256"] == manifest["source_sha256"]
+    if config["method"] == "mobihet":                    # MobiHet = L4 without logit adjustment, as ../experiment
+        from scripts.run_mixed_fl import MOBIHET_HP
+        for item in MOBIHET_HP:
+            key, value = item.split("=", 1)
+            try:
+                value = json.loads(value)
+            except json.JSONDecodeError:
+                pass
+            assert config["hp"][key] == value, key
+        assert config["hp"]["la_mode"] == "off"
     if "cnn_loss_scale" in manifest:
         cnn = config["groups"]["cnn-bigru-attention"]
         assert cnn["train_amp"] and cnn["loss_scale"] == manifest["cnn_loss_scale"]
@@ -57,13 +67,13 @@ def audit_rounds(out, config, assignment, test_sizes, last):
     rows = [json.loads(line) for line in (out/"rounds.jsonl").read_text().splitlines()]
     rows = [row for row in rows if row["round"] <= last]
     assert [row["round"] for row in rows] == list(range(1, last + 1))
-    views = {"client"} if config["method"] in ("mobihet_l4", "pfedes") else {"client", "client_proto"}
+    views = {"client"} if config["method"] in ("mobihet", "pfedes") else {"client", "client_proto"}
     for row in rows:
         r = row["round"]
         assert row["applied_steps"] > 0 and 0 <= row["skipped_frac"] < .01 and np.isfinite(row["train_loss"])
         for model in groups:
             assert row[f"health/{model}/applied_steps"] > 0 and 0 <= row[f"health/{model}/skipped_frac"] < .01
-            if config["method"] == "mobihet_l4":
+            if config["method"] == "mobihet":
                 assert row[f"health/{model}/finite"]
         for key, value in communication(config, row, r).items():
             assert row[key] == value >= 0
@@ -144,7 +154,7 @@ def audit(dest, job):
     assert 1 <= last <= 50
     if manifest["role"] == "probe":
         assert last == 2 and (dest/"SMOKE_PASS.json").is_file()
-        assert len(config["clients"]) == (200 if manifest["method"] == "mobihet_l4" else 30)
+        assert len(config["clients"]) == (200 if manifest["method"] == "mobihet" else 30)
         if config["smoke_rows"]:
             test_sizes = test_sizes.clip(max=config["smoke_rows"])
     else:

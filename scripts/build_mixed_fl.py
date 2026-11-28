@@ -168,7 +168,7 @@ out = Path("/kaggle/temp/count-run")
 cmd = [sys.executable, "scripts/compute/total_compute.py", "count", str(work/"flops.json"),
        "--repo", str(root), "--", *{cli!r}, "--out", str(out), "--stop-after", "2", "--max-hours", "0",
        "--clients", ",".join(str(c) for c in sorted(panel))]
-if manifest["method"] != "mobihet_l4":
+if manifest["method"] != "mobihet":
     cmd += ["--group-rows", "4096"]
 subprocess.run(cmd, cwd=root, check=True)
 status = json.loads((out/"RUN_STATUS.json").read_text())
@@ -178,7 +178,7 @@ shutil.copyfile(out/"config.json", work/"flops_config.json")
     elif not parent:
         cells.append(f'''base = {base!r}
 out = work/"smoke"
-panel = ["--smoke-clients", "200"] if manifest["method"] == "mobihet_l4" else [
+panel = ["--smoke-clients", "200"] if manifest["method"] == "mobihet" else [
     "--smoke-clients", "30", "--smoke-rows", "128"]
 for stop in (1, 2):
     subprocess.run(base + ["--out", str(out), *panel, "--stop-after", str(stop), "--max-hours", "0"],

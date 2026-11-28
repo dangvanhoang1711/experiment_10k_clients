@@ -28,7 +28,7 @@ def communication(config, row, round_number):
     clients = len(config["clients"])
     payload = config["payload_bytes"]
     down_bootstrap = up_bootstrap = 0
-    if method == "mobihet_l4":
+    if method == "mobihet":
         up = round(row["bytes_up"] * clients)
         down = round(row["bytes_down"] * clients)
         if round_number == 1:

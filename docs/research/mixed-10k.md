@@ -2,7 +2,7 @@
 
 Ba case dùng phân hoạch dữ liệu 10k đã khóa và bảng [client → backbone](../../experiments/mixed-model-10k-v1/manifest.json).
 Mỗi case dùng cùng một bảng cho cả sáu phương pháp, cả ba seed 41/42/43, cả hai rank và mọi round.
-FedProto, FedTGP, TinyProto, V2X-HtFL, pFedES và MobiHet L4 chạy 50 round theo [ma trận](../../experiments/10k-experiment-plan.json).
+FedProto, FedTGP, TinyProto, V2X-HtFL, pFedES và MobiHet chạy 50 round theo [ma trận](../../experiments/10k-experiment-plan.json).
 Mỗi client train trên fold train + val và được chấm trên dữ liệu test của chính client đó.
 Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 10 metric.
 
@@ -19,9 +19,11 @@ Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 1
 - [Case3](mixed-10k/case3/README.md)
 
 Mỗi case có năm thư mục phương pháp với cùng các mục cấu hình, phiên Kaggle và kết quả.
-MobiHet L4 tạm dừng. Ma trận nghiên cứu vẫn lưu thiết kế L4.
-L4 ở repo này có logit adjustment (`la_shift` luôn bật), khác MobiHet chính thức ở `experiment` (L4 bỏ LA, owner chốt 24/11).
-Vì vậy số liệu `mobihet_l4` trong `reports/` không phải MobiHet. Checkpoint case2 seed 43 đã xóa ngày 27/11 ([backup](../operations/backup.md)).
+MobiHet ở repo này là MobiHet chính thức của `experiment`: L4 bỏ logit adjustment (`la_mode=off`, owner chốt 24/11).
+`methods/mobihet_budget.py`, `mobihet_l4_base.py`, `mobihet_l4.py`, `mobihet_mixed_l4.py` trùng byte với `experiment`, và
+`MOBIHET_HP` trong `scripts/run_mixed_fl.py` trùng `experiment` (`tests/test_mobihet_official.py`). Method key là `mobihet`.
+Mỗi client dùng đúng backbone của assignment `experiments/mixed-model-10k-v1/<case>.csv`, giống năm baseline.
+Bản L4 còn LA (`mobihet_l4`) đã bị xóa khỏi `reports/`, `runs/` và ledger ngày 28/11 (`runs/mixed-10k/purge-mobihet-l4-20261128.log`).
 
 ## Đối chiếu với experiment
 
@@ -62,6 +64,9 @@ pFedES đếm 1.404 byte của proxy FP32 mỗi chiều trên mỗi client mỗi
 [CSV chi phí truyền thông của năm baseline](../../reports/mixed-10k-communication.csv) chứa toàn bộ ba case,
 gộp theo case và theo backbone. Script [tính lại từ dataset Kaggle](../../scripts/communication_budget_10k.py)
 kiểm hash bốn sidecar và đối chiếu số mẫu train, val của từng client trước khi ghi bảng.
-MobiHet L4 đọc độ dài packet đã mã hóa ở bootstrap và từng round. Kết quả loại chi phí chấm điểm, checkpoint, Kaggle và W&B.
+MobiHet không tính trước được: byte đo mỗi round trên mọi xe (`bytes_up`, `bytes_down`), cộng bootstrap một lần.
+CSV có một dòng `mobihet,all` mỗi case (trung bình các seed đã audit; `total_B_R50` gồm bootstrap), sinh bằng
+`scripts/sync_mixed_10k_reports.py`; số từng seed ở cột `comm_*` của [kết quả R50](../../reports/mixed-10k-results.csv).
+MobiHet đọc độ dài packet đã mã hóa ở bootstrap và từng round. Kết quả loại chi phí chấm điểm, checkpoint, Kaggle và W&B.
 
 [Tiến độ và kết quả](../operations/continue.md#mixed-case-10003-client)

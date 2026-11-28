@@ -205,7 +205,7 @@ def goals():
     counts = [{"case": case, "method": method, "seed": 42, "role": "flops"}
               for case in CASES for method in MIXED_METHODS]
     return sorted(training + counts, key=lambda j: (
-        j["seed"] != 42, j["role"] != "training", j["method"] != "mobihet_l4",
+        j["seed"] != 42, j["role"] != "training", j["method"] != "mobihet",
         j["method"], j["case"], j["seed"],
     ))
 
@@ -304,7 +304,12 @@ def worker(args):
             if job and job.get("version"):
                 result = collection.get(exact(job), {})
                 if result.get("status") == "NEEDS_CONTINUATION" and result.get("remote_status") == "COMPLETE":
-                    continuations.append((goal, job, result["parent"]))
+                    seen_file = RUN/"continue-seen.json"           # owner rule: continue >= 15 min after COMPLETE
+                    seen = read(seen_file) if seen_file.exists() else {}
+                    first = seen.setdefault(exact(job), time.time())
+                    write(seen_file, seen)
+                    if time.time() - first >= 900:
+                        continuations.append((goal, job, result["parent"]))
         if waiting or continuations:
             with ThreadPoolExecutor(max_workers=6) as pool:
                 capacity = dict(zip(args.owners, pool.map(refresh_capacity, args.owners)))
