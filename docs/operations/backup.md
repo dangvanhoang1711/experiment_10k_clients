@@ -16,7 +16,8 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 - Đã lên DVC: `gialut/mix128-10k-case2-mobihet-s41-a3/1` (pointer `artifacts/mixed-10k-checkpoints/case2/mobihet/seed-41/…`, 69/69 object).
 - `run-endpoints-20261128.sh` (nền, log `endpoints-20261128.log`) chờ `experiment/runs/ablation-mh/checkpoint-backup-20261125/5k-backup-done`
   rồi chạy theo `endpoint-order-20261128.txt` (MobiHet → case2 → case3 → case1), `RESERVE_GIB=34` cho MobiHet còn train.
-  MobiHet mới PASS sau 13:00 (case1 s41/s42/s43, case3 s43) chưa có trong danh sách: đo kích thước rồi chạy wrapper riêng.
+  Case3 s41/s43 đã thêm vào danh sách. MobiHet case1 s41/s42/s43 (đang train): khi PASS, đo kích thước, thêm vào
+  `endpoint-sizes`/`endpoint-order` trước khi chuỗi bắt đầu, hoặc chạy wrapper riêng sau.
 - Xóa local (owner): cặp R29 V2X case3 s42 `emtrangtri` (6,3 GB; SHA = receipt, đã trên DVC) và stage dở 25/11 `dvc-stage-t2p74ou4`
   (R48 `.part` của `accanniez` đã chết; endpoint `dinhan20t` R50 đủ). Log `local-purge-20261128.log`. `.dvc/cache` (6 object) đều có trên remote.
 
