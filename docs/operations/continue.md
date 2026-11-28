@@ -22,7 +22,12 @@
 **Owner 28/11:** bỏ centralized 10k. Làm xong FLOP + byte của mixed case trước, sau đó FLOP + byte cho các run single-model đã có
 kết quả; ô single-model còn thiếu bổ sung sau.
 
-- **Backup checkpoint R50 (28/11):** chuỗi nền chờ backup 5k xong rồi đẩy lên OneDrive/ORICO — [backup.md](backup.md#checkpoint-r50-mixed-10k--28112026-1305-0700-đang-chờ-5k).
+- **Backup checkpoint (28/11 18:50):** owner: giữ nhiều checkpoint nhất có thể (cả phiên trung gian). `run-lineages-20261128.sh` →
+  `runs/mixed-10k/checkpoint-backup/backup_lineages_20261128.py` (pid 189692, log `endpoints-20261128.log`, trạng thái `backup.json`):
+  OneDrive đầy nên kéo về ORICO `experiment-data/experiment_10k_clients/mixed-10k-checkpoints/<case>/<method>/seed-<s>/<owner>/<slug>/v<n>`
+  (SHA = receipt, zstd). 18:50: 22 `LOCAL_COPY`, 4 `BACKED_UP` (DVC), 4 lỗi xác thực (account chết/hold), 3 không có cặp shard.
+  MobiHet case1 h2 đang train: chạy lại wrapper khi PASS. ORICO còn 51 GB: chuỗi `NO_SPACE` chạy lại sau khi có chỗ.
+  `auto_continue.py` (recovery) đã sửa để không nối lại run đã có phiên nối kiểu `parent` ([bài học](lessons.md)).
 - **Mixed (54 run):** 51/54 R50 đã audit (MobiHet case3 đủ 3 seed: s41 `lcsinh`, s42 `sunny070306`, s43 `levanloc1806` PASS 12:06–13:1x; byte case3 = trung bình 3 seed; còn MobiHet case1 s41/s42/s43 và FLOP case3); 5 baseline đủ 45/45 (`ohkazu/…-case1-v2x-htfl-s41-a4-h2/1` và `sunny0703/…-case1-v2x-htfl-s43-a4-h2/1` PASS 28/11, reports đã sync). Còn chạy (không lỗi, Case1 ~10–11 h, Case3 ~8 h): MobiHet Case1 s41/s42/s43
   (`sunny070306`, `gialut`, `fuocs2k6`), Case3 s41/s42/s43 (`lcsinh`, `sunny070306`, `levanloc1806`), push 03:52–04:41. Case1 sát giới hạn phiên nên có thể cần nối ngắn
   (loop tự nối cùng owner sau ≥ 15 phút).
