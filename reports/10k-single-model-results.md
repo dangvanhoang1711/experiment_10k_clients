@@ -8,6 +8,8 @@
 
 Snapshot UTC: 2026-11-24T07:44:48.626470+00:00
 
+Cập nhật 29/11/2026: **249/252** cấu hình có kết quả cuối (231 R50 và 18 CANPerFL R10). Mới xác minh DAGSNet APFed seed 41–43 và CNN-BiGRU NILM seed 42. [Tải confusion matrix R50, cấu hình, lịch sử và kết quả đối chiếu](10k-final-artifacts-249-supplement.zip).
+
 Cập nhật 28/11/2026: **245/252** cấu hình có kết quả cuối (227 R50 và 18 CANPerFL R10). BERT FedTGP seed 42 đã đối chiếu đủ 10 metric trên hai view từ confusion matrix R50.
 
 Cập nhật 28/11/2026: **244/252** cấu hình có kết quả cuối (226 R50 và 18 CANPerFL R10). DAGSNet NILM seed 43 đã đối chiếu đủ 10 metric trên hai view từ confusion matrix R50.
@@ -28,7 +30,8 @@ Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. 
 | fedprox | global | 0.87941 | 0.87901 | 0.87922 |
 | afpha | global | 0.87824 | 0.87735 | 0.87802 |
 | fd_ids | global | 0.85928 | 0.85348 | 0.85822 |
-| apfed |  |  |  |  |
+| apfed | client | 0.91788 | 0.91674 | 0.91853 |
+| apfed | global | 0.88338 | 0.88257 | 0.88470 |
 | lwfednids | global | 0.85981 | 0.85722 | 0.86052 |
 | canperfl | client | 0.94232 | 0.94226 | 0.94288 |
 | canperfl | global | 0.88487 | 0.88260 | 0.88469 |
@@ -87,8 +90,8 @@ Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. 
 | tinyproto | client | 0.85938 | 0.85978 | 0.85918 |
 | tinyproto | client_proto | 0.83248 | 0.83350 | 0.83382 |
 | pfedes | client | 0.81486 | 0.81514 |  |
-| nilm | client | 0.84902 |  | 0.84721 |
-| nilm | proxy | 0.74635 |  | 0.73761 |
+| nilm | client | 0.84902 | 0.84918 | 0.84721 |
+| nilm | proxy | 0.74635 | 0.74711 | 0.73761 |
 | fedtgp | client | 0.84700 | 0.84722 | 0.84694 |
 | fedtgp | client_proto | 0.81224 | 0.81255 | 0.81204 |
 | perfedskd | client | 0.85085 | 0.84790 | 0.84943 |
@@ -175,7 +178,22 @@ Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. 
 | v2x_htfl | client | 0.88168 | 0.88142 | 0.88246 |
 | v2x_htfl | client_proto | 0.74647 | 0.64505 | 0.56665 |
 
+## Bổ sung kết quả R50 ngày 29/11/2026
+
+| Cấu hình | Seed | View | Macro F1 | Phiên Kaggle |
+|---|---:|---|---:|---|
+| cnn-bigru-attention nilm | 42 | client | 0.84918 | [minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount v2](https://www.kaggle.com/code/minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount/versions/2) |
+| cnn-bigru-attention nilm | 42 | proxy | 0.74711 | [minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount v2](https://www.kaggle.com/code/minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount/versions/2) |
+| dagsnet apfed | 41 | client | 0.91788 | [hoanghien269/dagsnet-10k-fl-apfed-s41-repair4 v1](https://www.kaggle.com/code/hoanghien269/dagsnet-10k-fl-apfed-s41-repair4/versions/1) |
+| dagsnet apfed | 41 | global | 0.88338 | [hoanghien269/dagsnet-10k-fl-apfed-s41-repair4 v1](https://www.kaggle.com/code/hoanghien269/dagsnet-10k-fl-apfed-s41-repair4/versions/1) |
+| dagsnet apfed | 42 | client | 0.91674 | [hngc31256/dagsnet-10k-fl-apfed-s42-repair4 v1](https://www.kaggle.com/code/hngc31256/dagsnet-10k-fl-apfed-s42-repair4/versions/1) |
+| dagsnet apfed | 42 | global | 0.88257 | [hngc31256/dagsnet-10k-fl-apfed-s42-repair4 v1](https://www.kaggle.com/code/hngc31256/dagsnet-10k-fl-apfed-s42-repair4/versions/1) |
+| dagsnet apfed | 43 | client | 0.91853 | [phamquang0606/dagsnet-10k-fl-apfed-s43-repair4 v1](https://www.kaggle.com/code/phamquang0606/dagsnet-10k-fl-apfed-s43-repair4/versions/1) |
+| dagsnet apfed | 43 | global | 0.88470 | [phamquang0606/dagsnet-10k-fl-apfed-s43-repair4 v1](https://www.kaggle.com/code/phamquang0606/dagsnet-10k-fl-apfed-s43-repair4/versions/1) |
+
 ## Trạng thái chưa có kết quả xác minh
+
+Ba cấu hình còn thiếu ở lần cập nhật 29/11: BERT PerFed-SKD seed 41 (R49), DAGSNet NILM seed 42 (R47) và CNN-BiGRU pFedES seed 43 (R24). Bảng dưới lưu trạng thái các phiên trước đó.
 
 | Run | Kaggle | Lý do |
 |---|---|---|
