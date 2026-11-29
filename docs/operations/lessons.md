@@ -1,5 +1,10 @@
 # Bài học vận hành MobiHet
 
+- 28/11 máy local. `SSLError: CERTIFICATE_VERIFY_FAILED self-signed certificate` lẻ tẻ trên mọi owner (status/pull UNKNOWN,
+  hook token báo DEAD/API FAILED giả) = nhà mạng VNPT chèn trang gia hạn cước vào ~50% kết nối HTTPS (issuer `CN=my.vnpt.com.vn`,
+  `curl http://neverssl.com` → 302 `giahan.vnpt.com.vn`). Kiểm `openssl s_client -connect api.kaggle.com:443 | openssl x509 -noout -issuer`
+  vài lần trước khi nghi token/account. Không tắt verify TLS; owner gia hạn/đổi mạng rồi collect lại. Kernel Kaggle vẫn chạy bình thường.
+
 - 24/11 mixed 10k. Sau reboot, state local có thể còn ghi `running` dù PID worker và supervisor đã mất.
   Kiểm boot time, PID và mtime ledger/log. Thu lại theo exact version và dùng lại receipt đã audit trước khi khôi phục dispatch.
   Kernel Kaggle tiếp tục chạy qua reboot máy local.

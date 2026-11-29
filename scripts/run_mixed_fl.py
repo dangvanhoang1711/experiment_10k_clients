@@ -237,14 +237,20 @@ def main():
         local.begin_round()
         info = method.round(r, lr)
         info.update(local.finish_round(env))
+        # Owner 28/11: the eager FLOP count (total_compute.py count) exempts only the AMP skip-fraction rule;
+        # skipped steps still run forward/backward. Finite loss and applied steps stay enforced.
+        count_mode = os.environ.get("TOTAL_COMPUTE_COUNT") == "1"
         unhealthy = [m for m in models if not (
             info.get(f"health/{m}/finite", True)
-            and info.get(f"health/{m}/skipped_frac", 0) < .01
+            and (count_mode or info.get(f"health/{m}/skipped_frac", 0) < .01)
             and info.get(f"health/{m}/applied_steps", 1) > 0
         )]
-        if (not math.isfinite(info["train_loss"]) or info["skipped_frac"] >= .01
+        if (not math.isfinite(info["train_loss"]) or (not count_mode and info["skipped_frac"] >= .01)
                 or info["applied_steps"] <= 0 or unhealthy):
             raise RuntimeError(f"Training health gate failed: {unhealthy} {info}")
+        if count_mode and (info["skipped_frac"] >= .01 or any(
+                info.get(f"health/{m}/skipped_frac", 0) >= .01 for m in models)):
+            print("COUNT_MODE_SKIP_GATE_EXEMPT", r, {m: info.get(f"health/{m}/skipped_frac") for m in models}, flush=True)
         info.update(communication(config, info, r))
         train_seconds = time.monotonic()-t
         views = method.evaluate() if is_mobihet else method.evaluate(args.out/"predictions"/f"r{r:03d}")

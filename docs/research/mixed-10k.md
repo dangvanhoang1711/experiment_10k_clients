@@ -50,6 +50,8 @@ bảng gán, nguồn và biên checkpoint trước khi ghi kết quả R50.
 Mỗi case × phương pháp có một notebook đếm seed 42, tổng 18 notebook.
 Mỗi case chọn cùng 200 client cho cả sáu phương pháp, theo backbone và 10 tầng kích thước train.
 Dùng ATen eager như repo experiment để đếm hai round trên train + val, giữ lịch cosine 50 round.
+Count mode miễn riêng ngưỡng AMP skip < 1% (owner 28/11; finite loss và applied steps vẫn kiểm): bước bị skip vẫn chạy
+forward/backward. Chỉ MobiHet Case3 chạm ngưỡng (BERT 3,99% ở R2 trên panel 200); training full-data giữ nguyên gate.
 Bảng lưu FLOP theo công thức, ước lượng phép tính số học và thao tác phần tử ở các cột riêng. Evaluation được ghi riêng.
 Tổng panel R50 = bootstrap + R1 + 49 × R2. Bảng dùng số nguyên Python khi nhân tỷ lệ quy mô để tránh tràn int64. Ước lượng cho 10.003 client nhân thêm tỷ lệ số dòng train + val của toàn bộ
 dataset trên panel. Padding, phần việc server cố định và chính sách synthetic theo giai đoạn của L4 ảnh hưởng sai số

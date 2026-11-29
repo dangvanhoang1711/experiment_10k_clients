@@ -5,10 +5,10 @@ Mỗi client học trên train + val và được chấm trên test của chính
 DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 [Hợp đồng dữ liệu](knowledge/dataset-10k.md) · [Ma trận thí nghiệm](experiments/10k-experiment-plan.json).
 
-## Trạng thái — 28/11/2026, 08:00 (+07)
+## Trạng thái — 29/11/2026, 07:20 (+07)
 
-Nhánh `mixedcase` đã audit **52/54 R50** mixed (5 baseline 45/45, MobiHet 7/9: case2 + case3 đủ, case1 s43 PASS, s41/s42 phiên nối đang chạy) và **17/18 probe FLOP**. MobiHet L4 còn LA đã xóa (28/11); MobiHet chính thức (L4 bỏ LA, như `experiment`) đang chạy, Case2 đủ 3 seed. Owner 28/11: bỏ centralized 10k;
-hoàn tất FLOP + byte mixed trước, rồi tới single-model đã có kết quả.
+Nhánh `mixedcase` đã audit đủ **54/54 R50** mixed (5 baseline 45/45, MobiHet 9/9) và **18/18 probe FLOP** (MobiHet Case3 dùng miễn
+skip-gate count-mode, owner 28/11). `reports/` đã sync. Owner 28/11: bỏ centralized 10k; việc kế là FLOP + byte cho single-model đã có kết quả.
 Ngày 27/11 đã push 5 endpoint còn thiếu lên 5 account mới có 2×T4: 3 run từ R0 và 2 phiên nối chéo từ R46 và R29.
 Collect-loop pull và audit mỗi 20 phút. Run nào cần nối thì tự push sau 15 phút. Token của các account này chỉ dùng trong repo này và
 repo experiment (`~/.kaggle/accounts-veremi/`). Kaggle MCP: skill `kaggle-mcp`.

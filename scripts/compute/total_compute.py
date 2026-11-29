@@ -23,6 +23,8 @@ repo = Path(opts[opts.index("--repo") + 1]).resolve()
 panel = len(script_argv[script_argv.index("--clients") + 1].split(",")) if "--clients" in script_argv else 0
 method = script_argv[script_argv.index("--method") + 1]
 assert mode in ("count", "time")
+if mode == "count":                       # owner 28/11: eager count exempts the AMP skip-fraction gate (run_mixed_fl.py)
+    os.environ["TOTAL_COMPUTE_COUNT"] = "1"
 os.chdir(repo)
 sys.path.insert(0, str(repo))
 sys.path.insert(1, str(HERE))                                        # op_counter only (no repo package shadowing)

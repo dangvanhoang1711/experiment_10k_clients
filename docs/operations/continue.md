@@ -1,4 +1,17 @@
-# Bàn giao VeReMi 10k — 28/11/2026 (+07)
+# Bàn giao VeReMi 10k — 29/11/2026 (+07)
+
+## Mixed 10k hoàn tất — 29/11 07:20 (+07)
+
+- **54/54 R50 + 18/18 FLOP mixed đã audit**, `reports/` sync (54 dòng kết quả, 18 dòng compute, byte MobiHet mỗi case = trung bình 3 seed).
+- MobiHet Case1 s41 `sunny070306/mix128-10k-case1-mobihet-s41-a3-h2/1` và s42 `gialut/mix128-10k-case1-mobihet-s42-a3-h2/1` PASS R50.
+- FLOP MobiHet Case3 s42 `ohkazu/mix128-10k-case3-mobihet-s42-a3-flops/1` PASS. Hai lượt trước (`levanloc1806`, `datle211206`)
+  ERROR tất định: BERT AMP skip 100/2509 = 3,99% ở R2 panel 200. **Owner 28/11:** count-mode miễn riêng tiêu chí skip-fraction
+  (finite + applied steps vẫn kiểm): `TOTAL_COMPUTE_COUNT=1` do `scripts/compute/total_compute.py count` đặt, `scripts/run_mixed_fl.py`
+  in `COUNT_MODE_SKIP_GATE_EXEMPT` (chỉ R2, BERT 0,0399). mm_flops/other_ops bootstrap, R1, R2 train/other trùng từng phase với
+  lượt `datle211206`; lượt mới chỉ thêm `r2.eval`. Training không đổi (cờ chỉ bật trong count mode).
+- 28/11 22:05 và 29/11 07:08 máy reboot; mạng VNPT chặn TLS đêm 28/11 ([bài học](lessons.md)). Loop MobiHet không cần chạy lại (12/12).
+- Backup lineage chạy lại 07:14 (`checkpoint-backup/run-lineages-20261128.sh`, python pid 4394, log `endpoints-20261128.log`).
+- Việc kế: FLOP + byte cho single-model đã có kết quả (owner 28/11). Thay đổi 28–29/11 chưa commit.
 
 ## MobiHet chính thức — 28/11
 
