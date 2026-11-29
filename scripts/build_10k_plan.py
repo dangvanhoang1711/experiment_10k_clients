@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("dagsnet", "bert", "cnn-bigru-attention", "mlp", "tabm", "sae")
 METHODS = ("fedavg", "fedprox", "afpha", "fd_ids", "apfed", "lwfednids", "canperfl",
            "tinyproto", "pfedes", "nilm", "fedtgp", "perfedskd", "fedproto", "v2x_htfl")
-MIXED_METHODS = ("fedproto", "fedtgp", "tinyproto", "v2x_htfl", "pfedes")
+MIXED_METHODS = ("fedproto", "fedtgp", "tinyproto", "v2x_htfl", "pfedes", "mobihet")
 CASES = ("case1", "case2", "case3")
 SEEDS = (41, 42, 43)
 
@@ -35,7 +35,7 @@ def build_plan():
     for case in CASES:
         for method in MIXED_METHODS:
             for seed in SEEDS:
-                revision = "a2" if method == "v2x_htfl" else "a1"
+                revision = "a3"
                 run_id = f"mix128-10k-{case}-{method.replace('_', '-')}-s{seed}-{revision}"
                 rows.append({"id": run_id, "kind": "mixed", "case": case, "method": method,
                              "seed": seed, "rounds": 50, "builder": "scripts/build_mixed_fl.py",
@@ -45,10 +45,10 @@ def build_plan():
 
 def validate(rows):
     ids = [row["id"] for row in rows]
-    assert len(rows) == 315 and len(set(ids)) == 315
+    assert len(rows) == 324 and len(set(ids)) == 324
     assert sum(row["kind"] == "centralized" for row in rows) == 18
     assert sum(row["kind"] == "single" for row in rows) == 252
-    assert sum(row["kind"] == "mixed" for row in rows) == 45
+    assert sum(row["kind"] == "mixed" for row in rows) == 54
     known = set(ids)
     for row in rows:
         assert set(row["depends_on"]) <= known
@@ -63,7 +63,7 @@ def main():
                                "client_count": 10003, "total_runs": len(rows), "runs": rows},
                               indent=2) + "\n", encoding="utf-8")
     print(out)
-    print("centralized=18 single=252 mixed=45 total=315")
+    print("centralized=18 single=252 mixed=54 total=324")
 
 
 if __name__ == "__main__":

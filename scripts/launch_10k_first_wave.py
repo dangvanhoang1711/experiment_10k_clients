@@ -52,7 +52,7 @@ def main():
         ledger.append(entry);save()
         try:
             api=snap['api']
-            reply=api.kernels_push(str(folder),timeout='32400')
+            reply=d.guarded_push(owner, api, str(folder),timeout='32400')
             assert d.accepted(reply,ref)
             entry.update(version=d.confirm_submission(api,ref,folder),state='submitted')
             entry['status']=d.read_call(lambda:api.kernels_status(ref)).status.name

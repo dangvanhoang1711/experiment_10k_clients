@@ -11,6 +11,7 @@ import math
 import torch
 import torch.nn.functional as F
 
+from core import cost_scope
 from core import grouped
 from core.optim import GroupAdamW
 
@@ -123,6 +124,11 @@ def local_epoch(lay, flat, bufs, data, clients, cfg, hp, lr, gen, loss_fn=None, 
     b = slot(n.max().item(), hp["batch"])
     floor = hp.get("synthetic_step_floor", 0)
     steps = max(int(math.ceil(n.max().item() / b)), floor)
+    # MobiHet (methods/mobihet_*, port of ../mobihet core/local.py 20/11/2026): a client with fewer than `mh_floor` real steps
+    # takes extra steps on its synthetic rows only; BN buffers and the logged loss come from steps with a real row only.
+    mh = "synth_step_floor" in hp
+    mh_floor = hp.get("synth_step_floor", 0)
+    steps = max(steps, mh_floor)
     ctx = Ctx()
     ctx.G, ctx.Gfix = G, group_size(off, clients, hp)
     clients_p = ctx.pad(clients)
@@ -148,41 +154,47 @@ def local_epoch(lay, flat, bufs, data, clients, cfg, hp, lr, gen, loss_fn=None, 
         # contiguous: a slice of the (G, steps*b) schedule has a group-dependent stride, and a stride change is a
         # recompile of the static-shape graph (8 recompiles -> silent eager fallback, Kaggle probe 29/10)
         rows, mask = pos[:, sl].contiguous(), valid[:, sl].contiguous()
-        active = mask.any(1)
+        has_real = mask.any(1)
+        active = has_real
         if s < floor:
             active = n_p > 0
+        if mh_floor:
+            active = has_real | ((s < mh_floor) & (n_p > 0))
         ctx.active = active
         ctx.P, ctx.B, ctx.flat = (leaves[0], bviews[0], flat_p) if one else (leaves, bviews, flat_p)
         ctx.x, ctx.y, ctx.mask, ctx.rows, ctx.step = X[rows], Y[rows].long(), mask, rows, s
-        with torch.autocast("cuda", dtype=torch.float16, enabled=hp.get("amp", True) and X.is_cuda):
-            if loss_fn is None:
-                if cfg.get("model") == "sae":
-                    logits, hidden, newB = grouped.TRAIN(ctx.P, ctx.B, ctx.x, cfg, mask=mask, train=True, hidden=True)
-                    loss = supervised_loss(ctx.P, ctx.x, logits, hidden, ctx.y, mask, cfg)
+        with cost_scope.scope("forward"):
+            with torch.autocast("cuda", dtype=torch.float16, enabled=hp.get("amp", True) and X.is_cuda):
+                if loss_fn is None:
+                    if cfg.get("model") == "sae":
+                        logits, hidden, newB = grouped.TRAIN(ctx.P, ctx.B, ctx.x, cfg, mask=mask, train=True, hidden=True)
+                        loss = supervised_loss(ctx.P, ctx.x, logits, hidden, ctx.y, mask, cfg)
+                    else:
+                        logits, newB = grouped.TRAIN(ctx.P, ctx.B, ctx.x, cfg, mask=mask, train=True)
+                        loss = ce_loss(logits, ctx.y, mask)
                 else:
-                    logits, newB = grouped.TRAIN(ctx.P, ctx.B, ctx.x, cfg, mask=mask, train=True)
-                    loss = ce_loss(logits, ctx.y, mask)
-            else:
-                loss, newB = loss_fn(ctx)
-        loss = torch.where(active, loss, torch.zeros_like(loss))
-        (loss.sum() * scale).backward()
-        grad = torch.cat([lv[k].grad.reshape(ctx.Gfix, -1) for lv in leaves for k, _ in lay.p], dim=1) / scale
-        for lv in leaves:
-            for v in lv.values():
-                v.grad = None
-        if grad_fn is not None:
-            grad_fn(ctx, grad)
-        _, ok = opt.step(flat_p, grad, lr, active)
+                    loss, newB = loss_fn(ctx)
+            loss = torch.where(active, loss, torch.zeros_like(loss))
+        with cost_scope.scope("backward"):
+            (loss.sum() * scale).backward()
+            grad = torch.cat([lv[k].grad.reshape(ctx.Gfix, -1) for lv in leaves for k, _ in lay.p], dim=1) / scale
+            for lv in leaves:
+                for v in lv.values():
+                    v.grad = None
+            if grad_fn is not None:
+                grad_fn(ctx, grad)
+        with cost_scope.scope("optimizer"):
+            _, ok = opt.step(flat_p, grad, lr, active)
         if Bn:
             nb = lay.flat_bufs(newB) if one else torch.cat([lay.flat_bufs(d) for d in newB], dim=1)
-            bufs_p.copy_(torch.where(ok[:, None], nb, bufs_p))
-        loss_sum += torch.where(ok, loss.detach(), torch.zeros_like(loss))
+            bufs_p.copy_(torch.where(((ok & has_real) if mh else ok)[:, None], nb, bufs_p))
+        loss_sum += loss.detach() * (ok & has_real) if mh else torch.where(ok, loss.detach(), torch.zeros_like(loss))
         skipped += (active & ~ok).float()
         applied += ok.float()
     flat.copy_(flat_p[:G]); bufs.copy_(bufs_p[:G])
     if _round_steps is not None:
         _round_steps.append(torch.stack((applied[:G].double().sum(), skipped[:G].double().sum())))
-    return {"loss": loss_sum[:G] / applied[:G].clamp_min(1), "skipped": skipped[:G], "applied": applied[:G],
+    return {"loss": loss_sum[:G] / (torch.ceil(n.float() / b) if mh else applied[:G].clamp_min(1)), "skipped": skipped[:G], "applied": applied[:G],
             "steps": steps}
 
 

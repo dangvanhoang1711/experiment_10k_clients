@@ -1,4 +1,91 @@
-# Git / DVC backup record
+# Git và DVC — VeReMi 10k
+
+Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
+exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
+
+## Checkpoint R50 mixed 10k — 28/11/2026, 13:05 +07 (đang chờ 5k)
+
+- Owner 28/11: ưu tiên OneDrive cho 5k; 10k lên OneDrive khi còn chỗ, không đủ thì kéo về local (ORICO), không giữ bản local
+  của ref đã lên OneDrive. Kích thước R50 trên Kaggle (`endpoint-sizes-20261128.json`, Range request): 28 endpoint liệt kê được,
+  138 GB thô (case1 8,5–9,1 GB/run, case3 5,6–6,3, case2 0,3–1,4); 21 endpoint không liệt kê được (account chết/hold/không credential).
+- `runs/mixed-10k/checkpoint-backup/backup_endpoints_20261128.py REF…`: chỉ ref R50 endpoint (không stage phiên cha), dùng lại
+  `backup.py` (pull Kaggle → SHA receipt → zstd → `dvc add` repo tạm → `rclone copy` thẳng lên cloud → `dvc status -c` → pointer
+  theo gốc chuỗi). OneDrive phải còn ref + 8 GiB (+ `RESERVE_GIB` cho baseline). Không đủ: `LOCAL_CHECKPOINTS` → kéo + kiểm SHA về
+  `/run/media/odixe/ORICO/experiment-data/experiment_10k_clients/mixed-10k-checkpoints/<case>/<method>/seed-<s>/<owner>/<slug>/v<n>/`
+  (trạng thái `LOCAL_COPY` trong `backup.json`).
+- **15:00 owner: lưu nhiều checkpoint nhất có thể, gồm phiên trung gian.** Runner chỉ giữ checkpoint commit cuối mỗi phiên, nên "giữa chừng"
+  = checkpoint cuối của từng phiên cha (28 phiên trong chuỗi endpoint; 10 phiên training ngoài chuỗi). `backup_lineages_20261128.py`
+  (thay `backup_endpoints_…`): theo từng chuỗi, kéo mọi phiên có cặp shard đủ (smoke + training cuối), đo kích thước thật rồi lên OneDrive
+  (pointer gốc chuỗi, kéo pointer cũ trước) hoặc dời về ORICO (`LOCAL_COPY`). Chuỗi endpoint trước theo `endpoint-order-20261128.txt`
+  (MobiHet case2 → case3 → case1 → baseline case2 → case3 → case1), rồi các chuỗi còn lại. `run-lineages-20261128.sh` chờ `5k-backup-done`.
+  MobiHet case1 đang train: chạy lại wrapper sau khi phiên nối PASS (bỏ qua phiên đã `BACKED_UP`/`LOCAL_COPY`).
+- Đã lên DVC: `gialut/mix128-10k-case2-mobihet-s41-a3/1` (pointer `artifacts/mixed-10k-checkpoints/case2/mobihet/seed-41/…`, 69/69 object).
+- `run-endpoints-20261128.sh` (nền, log `endpoints-20261128.log`) chờ `experiment/runs/ablation-mh/checkpoint-backup-20261125/5k-backup-done`
+  rồi chạy theo `endpoint-order-20261128.txt` (MobiHet → case2 → case3 → case1), `RESERVE_GIB=34` cho MobiHet còn train.
+  Case3 s41/s43 đã thêm vào danh sách. MobiHet case1 s41/s42/s43 (đang train): khi PASS, đo kích thước, thêm vào
+  `endpoint-sizes`/`endpoint-order` trước khi chuỗi bắt đầu, hoặc chạy wrapper riêng sau.
+- Xóa local (owner): cặp R29 V2X case3 s42 `emtrangtri` (6,3 GB; SHA = receipt, đã trên DVC) và stage dở 25/11 `dvc-stage-t2p74ou4`
+  (R48 `.part` của `accanniez` đã chết; endpoint `dinhan20t` R50 đủ). Log `local-purge-20261128.log`. `.dvc/cache` (6 object) đều có trên remote.
+
+## Snapshot 28/11/2026, 08:05 +07
+
+- Git: `mixedcase` push `72d5795..a0b5edc` (MobiHet chính thức thay `mobihet_l4`, reports 46 endpoint mixed). Bundle
+  `experiment_10k_clients.bundle` (266 MB, `git bundle verify` đạt) đã làm lại cạnh `dvc-storage`.
+- DVC: 5 pointer trong Git đều có object trên remote `onedrive`; 3 manifest checkpoint (69, 69, 39 mục) thiếu 0 object.
+  Kiểm bằng sự tồn tại file trong `files/md5/` vì `dvc status -c` quá 900 s trên mount OneDrive. Không có pointer mới.
+- Chưa backup: checkpoint R50 của ~40 endpoint mixed mới (27–28/11) chỉ nằm trên Kaggle/local pulls. OneDrive còn 153 GB;
+  owner cần chốt phạm vi trước khi đẩy.
+
+## Xóa checkpoint MobiHet L4 có LA — 27/11/2026
+
+- `methods/mobihet_l4_base.py` luôn cộng `la_shift = log π_k − log π_g` (logit adjustment). MobiHet chính thức ở `experiment` là L4 bỏ LA (owner chốt 24/11), nên run 10k này không phải MobiHet.
+- Owner yêu cầu xóa. Đã gỡ pointer `artifacts/mixed-10k-checkpoints/case2/mobihet_l4/seed-43/catbaochau--mix128-10k-case2-mobihet-l4-s43-a3--v1.dvc`.
+  Đã xóa 67 object (~0,8 GB) chỉ thuộc pointer này khỏi remote `onedrive` (vào thùng rác OneDrive) và khỏi `.dvc/cache`. 3 object dùng chung với run khác được giữ.
+- Hậu tố `-aN` trong tên run 10k là số lần chạy, không phải ablation.
+- Quét lại sau khi xóa: 5 pointer, 178 object, thiếu 0 trên remote.
+- Số liệu `mobihet_l4` trong `reports/` và `runs/mixed-10k/case2/mobihet_l4/` (không có checkpoint) giữ làm tham khảo.
+
+## Checkpoint mixed 10k — 25/11/2026, 10:12 +07
+
+- Kiểm kê hoàn tất 80 exact version training. Liệt kê được output của 35 phiên.
+  Có 17 phiên gặp lỗi xác thực hoặc timeout và 28 phiên thuộc 15 tài khoản hold.
+  Phạm vi backup gồm cả checkpoint smoke đủ hai shard. [Bàn giao](continue.md#phục-hồi-tài-khoản--2511)
+- Job `mixed10k-checkpoint-backup-20261125` đang chạy. Đã xác minh **5 checkpoint
+  của 3 phiên** trên DVC OneDrive. Case3 V2X-HtFL seed 42 R29 khớp cả hai SHA-256
+  và đã đồng bộ. Case2 FedTGP seed 41 và 42 đã đồng bộ smoke R2 và training R50.
+  Ghi nhận 5 phiên gặp lỗi khi tải hoặc xác minh trước thời điểm chốt.
+- Xem `runs/mixed-10k/checkpoint-backup/inventory.json` cho kết quả kiểm kê,
+  `backup.json` cho exact version đã backup và lỗi theo phiên, `backup.log` cho tiến độ.
+  Khi job kết thúc, dùng các file này để chốt số lượng và xác định phiên cần thử lại.
+- Pointer của từng chuỗi xuất hiện dưới `artifacts/mixed-10k-checkpoints/` sau khi
+  DVC xác nhận đồng bộ với OneDrive. Transfer ghi đối tượng DVC trực tiếp bằng
+  rclone để tránh giữ toàn bộ checkpoint trong cache mount của ổ local.
+
+## Snapshot 24/11/2026, 15:12 +07
+
+- GitHub private `dangvanhoang1711/experiment_10k_clients`, nhánh `mixedcase`.
+  Git bundle `experiment_10k_clients.bundle` nằm cạnh `dvc-storage` trên OneDrive.
+- DVC delta [24/11](../../artifacts/mixed-10k-audit-delta-2026-11-24.zip.dvc) gồm 2.779 file,
+  cập nhật bằng chứng cho 74 exact version cùng ledger, bảng kết quả và preflight đã lọc.
+  Kích thước 2.083.827.018 byte, MD5 `9a987357ccaff0b105e438aadfd64a77`,
+  SHA-256 `9e0b03edacd2ef5f7d735248e317c29b091c4332384dbe64419ed1bdbc94aef0`.
+  Đã xác minh SHA-256 từng mục từ ZIP. Phạm vi năm baseline đạt 38/45 R50 và 15/15 probe FLOP.
+- `dvc push` báo `1 file pushed` vào mount `onedrive`. Khi cần phục hồi từ máy khác,
+  kiểm OneDrive đã upload đủ 2.083.827.018 byte.
+- Khôi phục bằng `dvc pull artifacts/mixed-10k-audit-2026-11-23.zip.dvc artifacts/mixed-10k-audit-delta-2026-11-24.zip.dvc`.
+  Giải nén bản 23/11 trước, chồng delta 24/11 sau. Tensor checkpoint giữ tại Kaggle.
+
+## Mixed case audit — 23/11/2026
+
+- GitHub private `dangvanhoang1711/experiment_10k_clients`, nhánh `mixedcase`.
+- DVC remote `onedrive` ở `NCKH/veremi_build/experiment_10k_clients/dvc-storage` trên OneDrive.
+  [DVC pointer](../../artifacts/mixed-10k-audit-2026-11-23.zip.dvc).
+- ZIP SHA-256 `81bd761d2421a942efce756be30899035bf691c32eb380b2ce69d9c925b0429b`.
+  1.134 file gồm manifest, receipt, history, CM, trace FLOP, bảng kết quả và log lỗi theo exact version.
+  Phạm vi gồm 14 endpoint R50, 7 biên dưới R50 và 16 lượt đếm FLOP.
+  Tensor checkpoint giữ tại output Kaggle. Dữ liệu gốc giữ tại dataset đã khóa.
+- `dvc push artifacts/mixed-10k-audit-2026-11-23.zip.dvc` tải một object. `dvc status -c` báo đồng bộ với `onedrive`.
+  Khôi phục bằng `dvc pull artifacts/mixed-10k-audit-2026-11-23.zip.dvc`. ZIP có manifest SHA-256 từng file.
 
 ## 25/11 — Audited 10k single-model artifact supplement
 
@@ -59,135 +146,3 @@ artifact/archive/PDF targets; current audit navigation resolves.
   staged diff check PASS. Link scan still reports pre-existing broken links in archived handoff
   and links to local copyrighted PDFs; no new 10.000-client link is broken.
 - DVC not configured. No 10.000-client dataset or experiment artifact exists yet.
-
-## GitHub centralized CNN-LSTM-feature supplement — 20/11/2026
-
-- Remote: `origin` → `https://github.com/odixe06/experiment.git`; branch:
-  `codex/mobihet-v4-relkd`; artifact commit:
-  `8b1a3d4a360e5431d2be1a426040ad10c4f4d0fc`.
-- Git LFS object: `artifacts/central-cnn-lstm-feature-supplement-2026-11-20.zip`,
-  77.224.724 bytes; SHA-256
-  `1bca385fd7ed168fc630781d2e6674deb19bf54c07ce40370fdae0e1b29562b5`.
-- Scope: all 258 safe non-checkpoint files / 478.011.181 source bytes from exact
-  `qwerasdf3004/veremi-central-cnn-lstm-feature-e50` v1 output.
-- Checks: config identifies CNN-LSTM-feature seed42/50 epochs; epochs1–50 contiguous;
-  every CM is 16×16 with 9.347.679 rows; every prediction reconstructs its CM exactly;
-  all ten metrics match each CM; ZIP integrity and credential scan PASS.
-- Full backup audit after merge: single-model FL 168/168, mixed-model 45/45, and all
-  recorded centralized epochs PASS. No checkpoints included; no cleanup performed.
-
-## GitHub mixed-model history supplement — 20/11/2026
-
-- Remote: `origin` → `https://github.com/odixe06/experiment.git`; branch:
-  `codex/mobihet-v4-relkd`; artifact commit:
-  `7585df08fef18c53bb5eafd8aaf07bd1acca25de`.
-- Git LFS object: `artifacts/mixed-history-supplement-2026-11-20.zip`, 1.195.696 bytes;
-  SHA-256 `df8032085ba6c0465ae5a85333f0d094ee49ed29b34c4e5c1d38ae676c15e3ba`.
-- Scope: complete R1–R50 `rounds.jsonl` for Case2 V2X-HtFL seeds41/42/43 and
-  Case3 FedTGP seed41 / TinyProto seeds41/43; CSV contains 300 round rows.
-- Checks: exact final kernel/version, non-smoke history, contiguous unique rounds1–50,
-  both client/client_proto macro-F1 each round, all ten R50 metrics match final-CM audits,
-  ZIP integrity and credential scan PASS; LFS upload 100%.
-- No checkpoints included; no local cleanup requested or performed.
-
-## GitHub single-model artifact supplement — 20/11/2026
-
-- Remote: `origin` → `https://github.com/odixe06/experiment.git`; branch:
-  `codex/mobihet-v4-relkd`; artifact commit:
-  `0af58af785ba24eb2709999d6773880657bb3ff9`.
-- Git LFS object: `artifacts/single-fl-final-artifacts-supplement-2026-11-20.zip`,
-  88.537.309 bytes; SHA-256
-  `46f4ef982fcee7f42ca8d8a8a196396acee252f4534e0f843170336c6c773051`.
-- Scope: 390 missing non-checkpoint files / 97.685.945 source bytes from 132 exact final
-  runs in the 4-backbone × 14-method × 3-seed matrix.
-- Combined with `runs-no-checkpoints-2026-11-20.zip`: 504/504 required files present
-  (one final CM, `config.json`, and `rounds.jsonl` for each of 168 runs).
-- Checks: 132/132 configs match model/method/seed; round histories contiguous; every CM has
-  5.343 clients × 16 × 16, 9.347.679 test rows per view, and all ten final metrics match;
-  ZIP integrity PASS; credential/signed-URL scan PASS; LFS upload 100%.
-- No checkpoints included; no local cleanup requested or performed.
-
-## GitHub mixed-model results — 20/11/2026
-
-- Remote: `origin` → `https://github.com/odixe06/experiment.git`; branch:
-  `codex/mobihet-v4-relkd`.
-- Results commit: `5d2648b100e0cb09b1de3ea463553d827acb8663`.
-- Scope: `docs/research/mixed128-all-results.md`, its CSV, and
-  `scripts/report_mixed_matrix.py`; no unrelated working-tree changes included.
-- Checks: merged final-CM audits cover 45/45 unique case/method/seed tuples; all headline
-  views contain ten metrics; generated report and CSV contain no missing configuration.
-- No local cleanup requested or performed.
-
-## GitHub run artifacts — 20/11/2026
-
-- Canonical remote: `origin` → `https://github.com/odixe06/experiment.git` (GitHub redirected the old
-  `fl_dagsnet_veremi_v2` URL during push).
-- Branch: `codex/mobihet-v4-relkd`; artifact commit:
-  `de5904a5facd2ba5f7d9966242808a76ded91016`.
-- Git LFS object: `artifacts/runs-no-checkpoints-2026-11-20.zip`, 903.962.154 bytes;
-  SHA-256 `9e5d8eb4573785f418ff710c38de0af0b238cdac0bcfd31714a871ee42f2c012`.
-- Archive contains 5.176 files / 1.112.281.698 source bytes from `runs/`. Excluded: 1.036
-  `.pt`/`.pth`/`.ckpt` checkpoints and 95 files matching signed-URL/credential gates.
-- Manifest: `artifacts/runs-no-checkpoints-2026-11-20.manifest.json`; packaging helper:
-  `scripts/package_runs_without_checkpoints.py`.
-- Checks: ZIP integrity PASS; Git LFS upload 100% (904 MB); no local cleanup requested or performed.
-- DVC remains unconfigured; this selected artifact was explicitly stored in GitHub LFS.
-
-## GitHub code + docs — 20/11/2026
-
-- Remote: `origin` → `https://github.com/odixe06/fl_dagsnet_veremi_v2.git`.
-- Branch: `codex/mobihet-v4-relkd`.
-- Source commit: `c398d5693cbad7df9762748d122740a6d6e59d4f`; `git push` thành công và
-  `git -c http.sslBackend=schannel ls-remote` trả đúng SHA.
-- Scope: 177 file code, tests, experiment assignment và tài liệu; 41.619 dòng thêm.
-- Loại khỏi Git: `docs/paper/`, `tmp/`, `output/`, credentials, signed URLs, checkpoints và run artifacts.
-- Checks: secret scan PASS (chỉ token giả trong unit test), `compileall` PASS,
-  `git diff --cached --check` PASS, 3 test assignment PASS.
-- Giới hạn test local: full suite chưa chạy vì Python host thiếu `torch`/`pytest` và không tìm thấy env `nckh`;
-  không cài dependency mới trong phiên backup.
-- DVC: không cấu hình, không được yêu cầu; không upload artifact và không cleanup.
-
-## Deployment riêng — 15/11/2026
-
-Owner yêu cầu hourly cloud dispatcher; đã tạo private repo
-https://github.com/dangvanhoang1711/kaggle-fl-dispatcher . Source commit triển khai
-`cba65ac42971c2fdc62fcf8581269e61ede5881f`,65files (58training source frozen + tooling).
-Ledger queue có commit riêng ban đầu; workflow sẽ ghi tiếp trạng thái. Secrets mã hóa ngoài source.
-Credential scan so với toàn bộ saved Kaggle tokens PASS;13tests local PASS; dry-run cloud SUCCESS43619921537.
-Không backup toàn repo nghiên cứu, không đổi Git HEAD/index gốc, không DVC hoặc cleanup.
-Chi tiết vận hành: [cloud dispatcher](cloud-dispatcher.md); current status: [continue](continue.md).
-
-## Backup lịch sử
-
-Updated: 2026-10-31, Asia/Bangkok — pushed MobiHet v4/RelKD source snapshot to new GitHub branch.
-Procedure: repository `repo-backup` skill.
-
-## 1. Destinations
-
-- Git: `origin` → `codex/mobihet-v4-relkd`; source commit `9257cec2c0b4b0886cd30e5f7aff591d64543bc9` verified with `git ls-remote`.
-- DVC: not configured or requested in this operation.
-- Cloud artifacts: not part of this operation; local `runs/`, checkpoints, and generated notebooks remain ignored by Git.
-
-## 2. Tracked artifacts
-
-No DVC manifest touched.
-
-## 3. Checks that passed
-
-| Check | Scope | Result |
-|---|---|---|
-| Python `compileall` | `core`, `methods`, `scripts`, `tests` | PASS |
-| Documentation link check | repository Markdown links | PASS |
-| `git diff --cached --check` | source snapshot | PASS |
-| credential pattern scan | committed source and docs | no match |
-| `git push` + `git ls-remote` | `codex/mobihet-v4-relkd` | source SHA matched |
-
-## 4. Local cleanup
-
-- None requested; no files deleted.
-
-## 5. Next session
-
-- Push later commits with `git -c http.sslBackend=schannel push` because local HTTPS uses Windows certificate store.
-- Re-run checks if source or docs change.
-- Artifact backup or restore requires separate DVC configuration and owner request.

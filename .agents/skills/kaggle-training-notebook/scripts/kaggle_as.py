@@ -27,6 +27,8 @@ def main():
     user, args = sys.argv[1], sys.argv[3:]
     acc = Path.home() / ".kaggle" / "accounts"
     snap, tokf = acc / f"{user}.credentials.json", acc / f"{user}.mcp-token"
+    if not tokf.is_file():                 # project-scoped KGAT tokens (experiment + 10k repos only)
+        tokf = Path.home() / ".kaggle" / "accounts-veremi" / f"{user}.mcp-token"
     env = dict(os.environ)
     if snap.is_file():
         from kagglesdk.kaggle_client import KaggleClient
@@ -36,7 +38,15 @@ def main():
             if creds is None:
                 sys.exit(f"{snap.name}: no usable refresh token")
             creds._access_token = creds.generate_access_token().token
-            who = creds.introspect()
+            import time
+            for attempt in range(4):
+                try:
+                    who = creds.introspect()
+                    break
+                except Exception:
+                    if attempt == 3:
+                        raise
+                    time.sleep(1)
         if who != user:
             sys.exit(f"snapshot is labelled {user} but the server says {who}; refusing")
         env["KAGGLE_API_TOKEN"] = creds._access_token
@@ -44,6 +54,13 @@ def main():
         env["KAGGLE_API_TOKEN"] = str(tokf)
     else:
         sys.exit(f"no saved credential for {user} under {acc}")
+    if args[0] == "kaggle" and args[1:3] == ["kernels", "push"]:
+        args[0] = str(Path.home() / ".local/bin/kaggle")
+        env["KAGGLE_PUSH_EXPECTED_ACCOUNT"] = user
+        os.execve(args[0], args, env)
+    if len(args) >= 4 and Path(args[1]).name == "kaggle_cli_bounded.py" and args[2:4] == ["kernels", "push"]:
+        env["KAGGLE_PUSH_EXPECTED_ACCOUNT"] = user
+        os.execvpe(args[0], args, env)
     sys.exit(subprocess.run(args, env=env).returncode)
 
 

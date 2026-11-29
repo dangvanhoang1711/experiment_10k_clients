@@ -111,7 +111,7 @@ def main():
         ledger.append(entry)
         save()
         try:
-            reply = api.kernels_push(str(folder), timeout="28800")
+            reply = d.guarded_push(owner, api, str(folder), timeout="28800")
             if not d.accepted(reply, entry["ref"]):
                 raise RuntimeError("push rejected")
             entry.update(version=d.confirm_submission(api, entry["ref"], folder), state="submitted")

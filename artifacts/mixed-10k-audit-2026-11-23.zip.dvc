@@ -1,0 +1,5 @@
+outs:
+- md5: a1ad19694a15d51b3e5a76fb5d1561da
+  size: 900482432
+  hash: md5
+  path: mixed-10k-audit-2026-11-23.zip

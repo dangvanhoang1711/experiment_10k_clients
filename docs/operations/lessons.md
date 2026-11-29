@@ -9,6 +9,19 @@
   `budget =` can match the embed cell instead of the train cell. Match cell structure
   and assert embed < cache < smoke < production; AST checks alone do not verify order.
 
+- 28/11 máy local. `SSLError: CERTIFICATE_VERIFY_FAILED self-signed certificate` lẻ tẻ trên mọi owner (status/pull UNKNOWN,
+  hook token báo DEAD/API FAILED giả) = nhà mạng VNPT chèn trang gia hạn cước vào ~50% kết nối HTTPS (issuer `CN=my.vnpt.com.vn`,
+  `curl http://neverssl.com` → 302 `giahan.vnpt.com.vn`). Kiểm `openssl s_client -connect api.kaggle.com:443 | openssl x509 -noout -issuer`
+  vài lần trước khi nghi token/account. Không tắt verify TLS; owner gia hạn/đổi mạng rồi collect lại. Kernel Kaggle vẫn chạy bình thường.
+
+- 24/11 mixed 10k. Sau reboot, state local có thể còn ghi `running` dù PID worker và supervisor đã mất.
+  Kiểm boot time, PID và mtime ledger/log. Thu lại theo exact version và dùng lại receipt đã audit trước khi khôi phục dispatch.
+  Kernel Kaggle tiếp tục chạy qua reboot máy local.
+
+- 23/11 mixed 10k. Hai notebook nối chéo có 48/53 URL checkpoint làm source gửi qua SDK vượt 1 MiB, trả HTTP 400.
+  Xác minh slug chưa có version, nén bundle source bằng gzip, kiểm SHA-256 từng file sau giải nén rồi push lại lên v1.
+  Source runner và fingerprint giữ nguyên. URL output đúng version chỉ nằm trong notebook private/local `0600`.
+
 - 21/11 private-repo import: old BERT notebook cloned its former standalone repo. Embed exact
   local source with SHA-256 manifest instead; test unpacked files, not only cell syntax. Windows
   snapshot names must use POSIX separators. Dataset is explicit; old account launchers stay historical.
@@ -146,3 +159,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   trùng trước lần refresh tiếp theo.
 - MLP + V2X-HtFL không qua smoke telemetry ở cả seed 41/42/43: `skipped_frac` r1 khoảng 39,7–40,8%,
   r2 khoảng 16,3–23,3%, vượt gate 1%. Đây là lỗi số học có lặp lại, không phải lỗi slot; không retry nguyên trạng.
+- **28/11/2026 — `runs/mixed-10k/recovery-20261127/auto_continue.py` chỉ coi run đã nối khi ledger có `supersedes`; worker MobiHet
+  (`kaggle_mixed_10k.py run --method mobihet`) ghi phiên nối bằng `parent`.** Run MobiHet của owner trong danh sách recovery
+  (`sunny070306`) bị auto_continue thử nối lại mỗi lượt loop (chỉ hỏng vì lỗi xác thực) → nguy cơ push phiên nối trùng.
+  Đã sửa: run nào là `parent` của job khác cũng tính là đã nối. Hai công cụ nối cùng chạy trong một loop phải dùng chung một dấu hiệu.
