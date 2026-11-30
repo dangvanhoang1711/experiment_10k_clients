@@ -6,6 +6,22 @@
 
 [Tải lịch sử round và cấu hình của snapshot gốc](10k-result-artifacts.zip). Các đường dẫn nguồn dạng mã bên dưới nằm trong file ZIP.
 
+### Confusion matrix cuối bổ sung
+
+[Tải 5 confusion matrix cuối, cấu hình và lịch sử từng round](10k-final-confusion-matrix-supplement.zip).
+
+Bốn bản CANPerFL chạy lại khớp toàn bộ 10 metric cuối của các view đã lưu trong confusion matrix. Bản DAGSNet bên dưới là kết quả riêng của phiên chạy lại, giữ nguyên điểm phiên gốc trong bảng tổng hợp.
+
+| Model | Phương pháp | Seed | Round | Macro F1 của artifact | Phiên Kaggle |
+|---|---|---:|---:|---|---|
+| mlp | canperfl | 41 | 10 | client 0.92894, global 0.79941 | [Notebook v1](https://www.kaggle.com/code/buidinh0303/mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
+| mlp | canperfl | 43 | 10 | client 0.93095, global 0.81248 | [Notebook v1](https://www.kaggle.com/code/buidinh0303/mlp-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
+| tabm | canperfl | 41 | 10 | client 0.91805, global 0.76376 | [Notebook v1](https://www.kaggle.com/code/dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
+| tabm | canperfl | 43 | 10 | client 0.91797, global 0.76240 | [Notebook v1](https://www.kaggle.com/code/ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
+| dagsnet | v2x_htfl | 41 | 50 | client 0.91674, client_proto 0.90878 | [Notebook v1](https://www.kaggle.com/code/huynhkyy/dagsnet-10k-fl-v2x-htfl-s41-r50-checkpoint-rerun/versions/1) |
+
+Còn thiếu ma trận cuối của 5 cấu hình BERT và ma trận từ phiên gốc DAGSNet V2X-HtFL seed 41.
+
 Snapshot UTC: 2026-11-24T07:44:48.626470+00:00
 
 Cập nhật 29/11/2026: **252/252** cấu hình có kết quả cuối (234 R50 và 18 CANPerFL R10). CNN-BiGRU + Attention pFedES seed 43 đạt Macro F1 client 0.81878 tại R50, đã đối chiếu đủ 10 metric từ confusion matrix. [Phiên Kaggle](https://www.kaggle.com/code/hoanghien269/cnn-bigru-10k-fl-pfedes-s43-xresume-r46/versions/1) · [Tải lịch sử, cấu hình và confusion matrix R50](10k-final-artifacts-252-supplement.zip).
