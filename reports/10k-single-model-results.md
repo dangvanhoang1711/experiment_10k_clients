@@ -8,19 +8,7 @@
 
 ### Confusion matrix cuối bổ sung
 
-[Tải 5 confusion matrix cuối, cấu hình và lịch sử từng round](10k-final-confusion-matrix-supplement.zip).
-
-Bốn bản CANPerFL chạy lại khớp toàn bộ 10 metric cuối của các view đã lưu trong confusion matrix. Bản DAGSNet bên dưới là kết quả riêng của phiên chạy lại, giữ nguyên điểm phiên gốc trong bảng tổng hợp.
-
-| Model | Phương pháp | Seed | Round | Macro F1 của artifact | Phiên Kaggle |
-|---|---|---:|---:|---|---|
-| mlp | canperfl | 41 | 10 | client 0.92894, global 0.79941 | [Notebook v1](https://www.kaggle.com/code/buidinh0303/mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
-| mlp | canperfl | 43 | 10 | client 0.93095, global 0.81248 | [Notebook v1](https://www.kaggle.com/code/buidinh0303/mlp-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
-| tabm | canperfl | 41 | 10 | client 0.91805, global 0.76376 | [Notebook v1](https://www.kaggle.com/code/dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
-| tabm | canperfl | 43 | 10 | client 0.91797, global 0.76240 | [Notebook v1](https://www.kaggle.com/code/ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
-| dagsnet | v2x_htfl | 41 | 50 | client 0.91674, client_proto 0.90878 | [Notebook v1](https://www.kaggle.com/code/huynhkyy/dagsnet-10k-fl-v2x-htfl-s41-r50-checkpoint-rerun/versions/1) |
-
-Còn thiếu ma trận cuối của 5 cấu hình BERT và ma trận từ phiên gốc DAGSNet V2X-HtFL seed 41.
+[Tải confusion matrix cuối, cấu hình và lịch sử từng round](10k-final-confusion-matrix-supplement.zip).
 
 Snapshot UTC: 2026-11-24T07:44:48.626470+00:00
 
@@ -65,8 +53,8 @@ Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. 
 | perfedskd | client | 0.92359 | 0.92185 | 0.92285 |
 | fedproto | client | 0.92065 | 0.92018 | 0.92102 |
 | fedproto | client_proto | 0.91782 | 0.91815 | 0.91861 |
-| v2x_htfl | client | 0.91659 | 0.91678 | 0.91715 |
-| v2x_htfl | client_proto | 0.91183 | 0.82414 | 0.90747 |
+| v2x_htfl | client | 0.91628 | 0.91678 | 0.91715 |
+| v2x_htfl | client_proto | 0.91001 | 0.82414 | 0.90747 |
 
 ## bert
 
@@ -131,7 +119,7 @@ Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. 
 | apfed | client | 0.90068 | 0.90770 | 0.90832 |
 | apfed | global | 0.80000 | 0.82457 | 0.81888 |
 | lwfednids | global | 0.62967 | 0.62204 | 0.67331 |
-| canperfl | client | 0.92894 | 0.93034 | 0.93095 |
+| canperfl | client | 0.92896 | 0.93034 | 0.93095 |
 | canperfl | global | 0.79941 | 0.81509 | 0.81248 |
 | tinyproto | client | 0.90318 | 0.90187 | 0.90414 |
 | tinyproto | client_proto | 0.86210 | 0.86064 | 0.86254 |
