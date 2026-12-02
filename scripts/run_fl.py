@@ -59,7 +59,12 @@ def main():
     T0 = time.monotonic()
 
     hp = dict(PROTOCOL, rounds=a.rounds)
-    mhp = {k: json.loads(v) for k, v in (s.split("=", 1) for s in a.set)}
+    def _val(v):
+        try:
+            return json.loads(v)
+        except json.JSONDecodeError:
+            return v                                                   # bare string, e.g. arm=none (MobiHet hp, as ../experiment)
+    mhp = {k: _val(v) for k, v in (s.split("=", 1) for s in a.set)}
     hp.update(mhp)
     if bool(a.train_fold) != bool(a.eval_fold) or (a.train_fold and a.train_fold == a.eval_fold):
         raise ValueError("--train-fold and --eval-fold must be distinct and supplied together")

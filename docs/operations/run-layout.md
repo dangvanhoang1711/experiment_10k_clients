@@ -1,4 +1,17 @@
-# Cấu trúc run mixed 10k
+# Cấu trúc run 10k
+
+Tầng kịch bản theo bố cục repo 5k. Mỗi thư mục trong [experiments](../../experiments/README.md)
+có `README.md`, `results.csv` và `compute.csv`. Kết quả lưu phương pháp, seed, view,
+round cuối, 10 metric và exact ref. Bảng FLOP lưu nguồn probe riêng. Sinh lại với
+`python scripts/experiments_status.py` sau khi collect và audit.
+
+## Output trên đĩa
+
+Single baseline dùng `runs/single-10k-cost/artifacts/<owner>/<kernel>/v<version>/<output>/`.
+MobiHet single dùng `runs/mobihet-single-10k/kaggle/<owner>/<kernel>/v<version>/`.
+Một số baseline bổ sung có tên thư mục theo bản ZIP đã audit. Bảng kết quả ghi exact ref
+để tra nguồn chung giữa các đợt. Các đợt replay mixed dùng cây bên dưới và giữ
+ledger điều phối riêng tại `runs/mixed-10k/checkpoint-replay-20261130/`.
 
 ```text
 runs/mixed-10k/

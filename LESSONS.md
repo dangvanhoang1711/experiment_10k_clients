@@ -1,5 +1,7 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 02/12 mixed MobiHet chuyển split train/test vào từng `GroupEnv` rồi giải phóng split cha. Probe cần chụp số dòng test trước khi tạo
+  mixed method hoặc lấy tổng từ các group. Lỗi đọc `env.test.Y` sau constructor không phản ánh health của round.
 - 24/11 V2X-HtFL a4 trên 2×T4. Case1/3 seed 42 qua audit R1–R2 full-data với CNN loss scale 1024.
   CNN skip tối đa lần lượt 0,01864% và 0,02091%. Đỉnh mọi backbone 0,10654%, dưới gate 1%.
   Giữ kiểm health từng round khi nối tới R50. [Exact version và biên audit](docs/operations/continue.md#mixed-case-10003-client).

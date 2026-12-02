@@ -6,6 +6,8 @@
 
 [Tải lịch sử round và cấu hình của snapshot gốc](10k-result-artifacts.zip). Các đường dẫn nguồn dạng mã bên dưới nằm trong file ZIP.
 
+[MobiHet bỏ LA](10k-single-model-mobihet.md) · [FLOP](10k-single-model-compute.csv) · [Byte theo run](10k-single-model-communication-per-run.csv).
+
 Snapshot UTC: 2026-11-24T07:44:48.626470+00:00
 
 Cập nhật 28/11/2026: **245/252** cấu hình có kết quả cuối (227 R50 và 18 CANPerFL R10). BERT FedTGP seed 42 đã đối chiếu đủ 10 metric trên hai view từ confusion matrix R50.

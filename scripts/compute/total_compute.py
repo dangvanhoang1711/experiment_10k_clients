@@ -1,6 +1,10 @@
 """Count eager ATen operations for the frozen 10k mixed runner. Evaluation is tracked separately.
 
     python scripts/compute/total_compute.py count OUT.json --repo . -- scripts/run_mixed_fl.py ...
+    python scripts/compute/total_compute.py count OUT.json --repo REPO --clients 1,2,... -- scripts/run_fl.py ...
+
+Single-model runners (scripts/run_fl.py, bert/scripts/run_fl.py) take the panel as the harness option --clients: it is
+forced into fl.Env like ../experiment's apply_panel, and the data load inside Env is the "preprocessing" phase (29/11).
 """
 import hashlib
 import importlib
@@ -20,7 +24,9 @@ argv = sys.argv[3:]
 cut = argv.index("--")
 opts, script_argv = argv[:cut], argv[cut + 1:]
 repo = Path(opts[opts.index("--repo") + 1]).resolve()
-panel = len(script_argv[script_argv.index("--clients") + 1].split(",")) if "--clients" in script_argv else 0
+panel_ids = [int(c) for c in opts[opts.index("--clients") + 1].split(",")] if "--clients" in opts else None
+panel = (len(panel_ids) if panel_ids is not None else
+         len(script_argv[script_argv.index("--clients") + 1].split(",")) if "--clients" in script_argv else 0)
 method = script_argv[script_argv.index("--method") + 1]
 assert mode in ("count", "time")
 if mode == "count":                       # owner 28/11: eager count exempts the AMP skip-fraction gate (run_mixed_fl.py)
@@ -281,8 +287,31 @@ def import_module(name, *a, **k):
 importlib.import_module = import_module
 
 
-target = "methods.mobihet_mixed_l4" if method == "mobihet" else "methods.mixed"
-import_module(target)
+
+
+def apply_panel(ids):
+    """../experiment scripts/compute/total_compute.py apply_panel: every Env holds exactly the panel clients."""
+    import numpy as np
+    from core import fl
+    ids = sorted(ids)
+    rows["panel_ids_sha256"] = hashlib.sha256(np.asarray(ids, dtype="<i8").tobytes()).hexdigest()
+    init = fl.Env.__init__
+
+    def env_init(self, cfg, hp, clients=None, cache=None, root=None):
+        assert clients is None, "single-model count: the panel comes from the harness"
+        push("preprocessing")
+        try:
+            init(self, cfg, hp, ids, cache, root)
+        finally:
+            pop()
+    fl.Env.__init__ = env_init
+
+
+if runner == "run_mixed_fl.py":
+    target = "methods.mobihet_mixed_l4" if method == "mobihet" else "methods.mixed"
+    import_module(target)
+elif panel_ids is not None:
+    apply_panel(panel_ids)
 sys.argv = script_argv
 status = "error"
 try:

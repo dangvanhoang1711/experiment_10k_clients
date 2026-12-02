@@ -2,13 +2,12 @@
 
 Private working repository for the **10,000-client** VeReMi experiment matrix.
 
-Planned scope:
+Current scope:
 
-- centralized;
-- 14 FL baselines × 6 single models × seeds 41/42/43;
-- models: DAGSNet, BERT, CNN-BiGRU-Attention, MLP, TabM, SAE; CNN-LSTM removed;
-- 3 fixed mixed-model cases × 6 heterogeneous FL methods (including MobiHet L4) × seeds 41/42/43;
-- shared training hyperparameters and evaluation contract with the 5,343-client experiment. See the mixed protocol for the run-level comparison limits.
+- 14 FL baselines × six single backbones × seeds 41/42/43, with 252 final results published.
+- Three fixed mixed cases with 54 audited R50 endpoints, including MobiHet L4 without logit adjustment.
+- MobiHet DT on TabM, SAE, MLP and mixed case2 is tracked in the [live handoff](docs/operations/continue.md).
+- Shared training and evaluation contract with the 5,343-client experiment.
 
 BERT standalone FL from old main is under [bert/](bert/README.md).
 Configuration checks and retained architecture-specific adapters: [alignment audit](docs/research/bert-import-alignment.md).
