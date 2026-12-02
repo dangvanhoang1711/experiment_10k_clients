@@ -12,8 +12,20 @@ streams/resumes downloads; the helper still traverses all pages automatically an
 checks missing files. Verify expected artifacts after either path.
 `kernels push --no-run` saves a version without execution; it does not cancel a worker.
 
-Read repository-root `knowledge/local-env.md` for the measured local hardware/runtime. Short tasks run locally; multi-hour tasks run on Kaggle. The current checkout is `/home/odixe/project/fl_dagsnet_veremi_v2`; use `nckh`.
+Read repository-root `knowledge/local-env.md` for the measured local hardware/runtime. Short tasks run locally; multi-hour tasks run on Kaggle. Use the repository that owns the experiment. This project uses the `nckh` environment.
 Choose an account by live quota and available GPU session slots, not a fixed default. Use process-scoped credentials and leave the global login unchanged. Read `references/kaggle-credentials.md` before using token-only accounts; Quota/health/plan support token-only accounts; global OAuth switches still require snapshots. Environment setup does not authorize a new GPU launch.
+
+## Shared kernel push limit
+
+When planning a launch wave, diagnosing QUEUED, or saving a kernel version, read [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md).
+Use the guarded local CLI or SDK entry point for every kernel write. The guard paces pushes (per account and
+across accounts) and the kaggle-push skill holds the intervals and the kernel-naming rule; other accounts' reads proceed during a wait.
+
+For a completed kernel that needs a continuation, start pulling and auditing as soon as its exact
+version reaches `COMPLETE`. Push the continuation only after the checkpoint passes audit and at least
+**15 minutes (900 seconds)** have elapsed since the predecessor completed. Use the Kaggle completion
+time or, if unavailable, the first verified `COMPLETE` observation. Record it with the exact ref and
+follow the shared rule for manual and automated pushes.
 
 ## Paths
 
@@ -50,17 +62,26 @@ one-client smoke runs, feasibility probes of a few minutes. Anything longer than
 included, goes to Kaggle as its own notebook; so does any job when the local machine is already busy (backup transfers, other
 projects). A long job started locally competes for RAM with everything else and stalls both.
 
+## Kaggle network reads (default)
+
+- **Quota:** `python <skill>/scripts/kaggle_quota.py --out <run>/quota-report.json` (quota only, no kernel list).
+  Child process per account, timeouts on auth + API (10 s connect / 30 s read / 90 s wall), 3 attempts exp backoff +
+  jitter, `--jobs 4`. Exit 3 = some rows `UNVERIFIED` (`gpu_left: null`): rerun with `--retry-failed`, which keeps OK
+  rows and re-queries only `failed`. `OK 0.00h` = real zero; `UNVERIFIED` = unknown, never 0 h or a free slot.
+  Full roster ≈ 15 s. (`kaggle_account.py quota` removed 18/11.)
+- **Kernel status:** project `watch_kaggle_batch.query` retries `QUERY_ERROR` 3× (read-only). Still `QUERY_ERROR`
+  = UNKNOWN, not failed kernel, not empty slot. Check slots only for accounts you intend to push to.
+- **Mutations** (push, dataset create/version, cancel): no automatic retry. On timeout check reply/exact version first.
+- Never log tokens or child stderr; record exception class only. Waiting → the batch collector (step 7), not model polling.
+
 ## Route
 
-1. Read [kaggle-mcp.md](references/kaggle-mcp.md), discover callable tools and verify an
-   account-scoped read such as quota. Public dataset metadata does not authenticate the account.
-   Record MCP and CLI results separately. Missing MCP does not prevent local audits or skill
-   edits; respect a user requirement to verify MCP before building models. Never print tokens.
-   Before requesting credentials, inspect the user-designated ~/.kaggle/ directory:
-   credentials.json identifies the active CLI account; accounts/<username>.mcp-token
-   stores its MCP bearer. Follow [saved credentials](references/kaggle-credentials.md).
-   Never print tokens, silently switch accounts, or overwrite OAuth credentials with a
-   bearer. The current Codex header helper does not require an environment export.
+1. Use the authenticated Kaggle CLI in `nckh`. Verify the active account with SDK credential introspection;
+   use `kaggle_as.py <owner> -- <command>` for another saved account, preserving the global login.
+   Read [saved credentials](references/kaggle-credentials.md), then query owner-scoped quota/slots.
+   CLI operations require no MCP JSON, MCP server, header synchronization or client reconnect.
+   For Kaggle MCP (native `mcp__kaggle__*` tools, per-account MCP reads, MCP writes behind the push guard) use the `kaggle-mcp` skill.
+   Never print tokens or request another login merely because an optional MCP connection is absent.
 2. Extract the method and unresolved choices into `papers/<slug>/paper.md` and `rebuild.md`;
    see [paper-dossier.md](references/paper-dossier.md). Do not invent missing equations,
    optimizer settings or adaptive rules and attribute them to the paper. Resolve scientific
@@ -105,20 +126,34 @@ projects). A long job started locally competes for RAM with everything else and 
    (see [library-runtime.md](references/library-runtime.md) §1-§2): notebooks that carried only
    the JSON metadata came up with zero GPUs. Zero GPUs can be account-scoped -- re-run unchanged
    on another account before editing code, and never respond by removing the assert.
-   Read current quota/session limits. Inspect saved accounts with
+   Read current quota with `kaggle_quota.py` (above), session slots separately. Inspect saved accounts with
    [kaggle_account.py](scripts/kaggle_account.py) `list`, `quota`, `health` and `plan`, none of
    which switch accounts. Size the whole training plan with `plan --gpu-hours`, not one session
    at a time, and read [multi-account.md](references/multi-account.md) before `ensure` or `use`.
    Under the **2026-09-10** policy the agent runs those two with `--confirm` itself, without
    asking; announce which account and why. The user's only account action is reconnecting
    the MCP client when a reconnect is actually needed. Budget free hours after used and
-   reserved time, including all planned simultaneous runs. Reconnect MCP after a switch and verify
-   alignment; use selected CLI OAuth while MCP identity remains uncertain. An account with quota
+   reserved time, including all planned simultaneous runs. After an authorized global switch, verify the new CLI identity with SDK introspection. An account with quota
    is not an account with GPUs -- zero-GPU allocation has been account-scoped here before, and
    only a run proves it. Script creation does not itself authorize launching runs.
-7. Pull bulk output with `scripts/pull_kernel_output.py` through `scripts/kaggle_as.py <owner>`
-   (parallel, resumable, all-page listing, non-zero exit on gaps; one process per kernel, ~32 connections
-   in total); account credentials stay process-scoped. Require exit 0 before artifact verification.
+   Plan launch waves using [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md), including the first-slot
+   preference and queue diagnostics. Chain short sessions on the same owner using
+   [multi-account.md](references/multi-account.md), "Scheduling short quotas". Carry the compile cache into resume sessions:
+   `federated-training-speed` skill, "Session startup".
+7. **Every push ships with its collector** (owner 22/11). Before the batch's first push, have a
+   script ready that pulls and audits each of its kernels, and start it detached the moment the
+   batch is pushed: a background poll every **20 min** (`codex-long-jobs` cadence), exact refs
+   from the push ledger, on COMPLETE/ERROR pull + the project auditor + record only audited
+   endpoints. It is read-only on Kaggle: it never pushes or continues a session.
+   A final endpoint needs no agent: the collector pulls, audits, records, and the agent does no
+   model polling. A session that needs **continuation** (below target, pilot, early stop) or a
+   FAILED audit becomes a hand-off event sent back to the working session, whose agent then
+   continues the session; arm the session's waiter as a background task so the event wakes it.
+   Single instance, one pull per exact ref: contract in
+   [pull-outputs.md](references/pull-outputs.md), "Batch collector".
+   Pull bulk output with `scripts/pull_kernel_output.py` through `scripts/kaggle_as.py <owner>`
+   (parallel, resumable, all-page listing, non-zero exit on gaps; one process per kernel, always
+   `-j 64` = maximum threads, owner 20/11); account credentials stay process-scoped. Require exit 0 before artifact verification.
    For operation/recovery read [pull-outputs.md](references/pull-outputs.md),
    [stop-session.md](references/stop-session.md), and only if needed
    [multi-account.md](references/multi-account.md). Distinguish latest batch-version status,

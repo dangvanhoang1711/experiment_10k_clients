@@ -37,7 +37,7 @@ def main():
             ledger.append(entry); path.write_text(json.dumps(ledger, indent=2))
             try:
                 api = snap["api"]
-                reply = api.kernels_push(entry["directory"], timeout="7200")
+                reply = d.guarded_push(owner, api, entry["directory"], timeout="7200")
                 if not d.accepted(reply, entry["ref"]): raise RuntimeError("Push rejected")
                 entry.update(version=d.confirm_submission(api, entry["ref"], Path(entry["directory"])), state="submitted")
                 entry["status"] = d.read_call(lambda: api.kernels_status(entry["ref"])).status.name

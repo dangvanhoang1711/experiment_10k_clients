@@ -1,7 +1,7 @@
 {
   "dataset": "odixe0502/veremi-nextgen-v4-scaled-10k-clients",
   "client_count": 10003,
-  "total_runs": 315,
+  "total_runs": 324,
   "runs": [
     {
       "id": "central-10k-dagsnet-e50-s41",
@@ -2992,7 +2992,7 @@
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedproto-s41-a1",
+      "id": "mix128-10k-case1-fedproto-s41-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedproto",
@@ -3000,11 +3000,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedproto-s42-a1",
+      "id": "mix128-10k-case1-fedproto-s42-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedproto",
@@ -3012,11 +3012,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedproto-s43-a1",
+      "id": "mix128-10k-case1-fedproto-s43-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedproto",
@@ -3024,11 +3024,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedtgp-s41-a1",
+      "id": "mix128-10k-case1-fedtgp-s41-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedtgp",
@@ -3036,11 +3036,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedtgp-s42-a1",
+      "id": "mix128-10k-case1-fedtgp-s42-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedtgp",
@@ -3048,11 +3048,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-fedtgp-s43-a1",
+      "id": "mix128-10k-case1-fedtgp-s43-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "fedtgp",
@@ -3060,11 +3060,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-tinyproto-s41-a1",
+      "id": "mix128-10k-case1-tinyproto-s41-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "tinyproto",
@@ -3072,11 +3072,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-tinyproto-s42-a1",
+      "id": "mix128-10k-case1-tinyproto-s42-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "tinyproto",
@@ -3084,11 +3084,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-tinyproto-s43-a1",
+      "id": "mix128-10k-case1-tinyproto-s43-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "tinyproto",
@@ -3096,11 +3096,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-v2x-htfl-s41-a2",
+      "id": "mix128-10k-case1-v2x-htfl-s41-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "v2x_htfl",
@@ -3108,11 +3108,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-v2x-htfl-s42-a2",
+      "id": "mix128-10k-case1-v2x-htfl-s42-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "v2x_htfl",
@@ -3120,11 +3120,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-v2x-htfl-s43-a2",
+      "id": "mix128-10k-case1-v2x-htfl-s43-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "v2x_htfl",
@@ -3132,11 +3132,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-pfedes-s41-a1",
+      "id": "mix128-10k-case1-pfedes-s41-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "pfedes",
@@ -3144,11 +3144,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-pfedes-s42-a1",
+      "id": "mix128-10k-case1-pfedes-s42-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "pfedes",
@@ -3156,11 +3156,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case1-pfedes-s43-a1",
+      "id": "mix128-10k-case1-pfedes-s43-a3",
       "kind": "mixed",
       "case": "case1",
       "method": "pfedes",
@@ -3168,11 +3168,47 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedproto-s41-a1",
+      "id": "mix128-10k-case1-mobihet-s41-a3",
+      "kind": "mixed",
+      "case": "case1",
+      "method": "mobihet",
+      "seed": 41,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case1-mobihet-s42-a3",
+      "kind": "mixed",
+      "case": "case1",
+      "method": "mobihet",
+      "seed": 42,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case1-mobihet-s43-a3",
+      "kind": "mixed",
+      "case": "case1",
+      "method": "mobihet",
+      "seed": 43,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case2-fedproto-s41-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedproto",
@@ -3180,11 +3216,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedproto-s42-a1",
+      "id": "mix128-10k-case2-fedproto-s42-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedproto",
@@ -3192,11 +3228,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedproto-s43-a1",
+      "id": "mix128-10k-case2-fedproto-s43-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedproto",
@@ -3204,11 +3240,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedtgp-s41-a1",
+      "id": "mix128-10k-case2-fedtgp-s41-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedtgp",
@@ -3216,11 +3252,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedtgp-s42-a1",
+      "id": "mix128-10k-case2-fedtgp-s42-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedtgp",
@@ -3228,11 +3264,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-fedtgp-s43-a1",
+      "id": "mix128-10k-case2-fedtgp-s43-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "fedtgp",
@@ -3240,11 +3276,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-tinyproto-s41-a1",
+      "id": "mix128-10k-case2-tinyproto-s41-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "tinyproto",
@@ -3252,11 +3288,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-tinyproto-s42-a1",
+      "id": "mix128-10k-case2-tinyproto-s42-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "tinyproto",
@@ -3264,11 +3300,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-tinyproto-s43-a1",
+      "id": "mix128-10k-case2-tinyproto-s43-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "tinyproto",
@@ -3276,11 +3312,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-v2x-htfl-s41-a2",
+      "id": "mix128-10k-case2-v2x-htfl-s41-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "v2x_htfl",
@@ -3288,11 +3324,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-v2x-htfl-s42-a2",
+      "id": "mix128-10k-case2-v2x-htfl-s42-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "v2x_htfl",
@@ -3300,11 +3336,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-v2x-htfl-s43-a2",
+      "id": "mix128-10k-case2-v2x-htfl-s43-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "v2x_htfl",
@@ -3312,11 +3348,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-pfedes-s41-a1",
+      "id": "mix128-10k-case2-pfedes-s41-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "pfedes",
@@ -3324,11 +3360,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-pfedes-s42-a1",
+      "id": "mix128-10k-case2-pfedes-s42-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "pfedes",
@@ -3336,11 +3372,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case2-pfedes-s43-a1",
+      "id": "mix128-10k-case2-pfedes-s43-a3",
       "kind": "mixed",
       "case": "case2",
       "method": "pfedes",
@@ -3348,11 +3384,47 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedproto-s41-a1",
+      "id": "mix128-10k-case2-mobihet-s41-a3",
+      "kind": "mixed",
+      "case": "case2",
+      "method": "mobihet",
+      "seed": 41,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case2-mobihet-s42-a3",
+      "kind": "mixed",
+      "case": "case2",
+      "method": "mobihet",
+      "seed": 42,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case2-mobihet-s43-a3",
+      "kind": "mixed",
+      "case": "case2",
+      "method": "mobihet",
+      "seed": 43,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case3-fedproto-s41-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedproto",
@@ -3360,11 +3432,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedproto-s42-a1",
+      "id": "mix128-10k-case3-fedproto-s42-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedproto",
@@ -3372,11 +3444,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedproto-s43-a1",
+      "id": "mix128-10k-case3-fedproto-s43-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedproto",
@@ -3384,11 +3456,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedtgp-s41-a1",
+      "id": "mix128-10k-case3-fedtgp-s41-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedtgp",
@@ -3396,11 +3468,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedtgp-s42-a1",
+      "id": "mix128-10k-case3-fedtgp-s42-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedtgp",
@@ -3408,11 +3480,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-fedtgp-s43-a1",
+      "id": "mix128-10k-case3-fedtgp-s43-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "fedtgp",
@@ -3420,11 +3492,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-tinyproto-s41-a1",
+      "id": "mix128-10k-case3-tinyproto-s41-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "tinyproto",
@@ -3432,11 +3504,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-tinyproto-s42-a1",
+      "id": "mix128-10k-case3-tinyproto-s42-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "tinyproto",
@@ -3444,11 +3516,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-tinyproto-s43-a1",
+      "id": "mix128-10k-case3-tinyproto-s43-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "tinyproto",
@@ -3456,11 +3528,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-v2x-htfl-s41-a2",
+      "id": "mix128-10k-case3-v2x-htfl-s41-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "v2x_htfl",
@@ -3468,11 +3540,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-v2x-htfl-s42-a2",
+      "id": "mix128-10k-case3-v2x-htfl-s42-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "v2x_htfl",
@@ -3480,11 +3552,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-v2x-htfl-s43-a2",
+      "id": "mix128-10k-case3-v2x-htfl-s43-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "v2x_htfl",
@@ -3492,11 +3564,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a2",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-pfedes-s41-a1",
+      "id": "mix128-10k-case3-pfedes-s41-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "pfedes",
@@ -3504,11 +3576,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-pfedes-s42-a1",
+      "id": "mix128-10k-case3-pfedes-s42-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "pfedes",
@@ -3516,11 +3588,11 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
       "depends_on": []
     },
     {
-      "id": "mix128-10k-case3-pfedes-s43-a1",
+      "id": "mix128-10k-case3-pfedes-s43-a3",
       "kind": "mixed",
       "case": "case3",
       "method": "pfedes",
@@ -3528,7 +3600,43 @@
       "rounds": 50,
       "builder": "scripts/build_mixed_fl.py",
       "phase": "mixed",
-      "revision": "a1",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case3-mobihet-s41-a3",
+      "kind": "mixed",
+      "case": "case3",
+      "method": "mobihet",
+      "seed": 41,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case3-mobihet-s42-a3",
+      "kind": "mixed",
+      "case": "case3",
+      "method": "mobihet",
+      "seed": 42,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
+      "depends_on": []
+    },
+    {
+      "id": "mix128-10k-case3-mobihet-s43-a3",
+      "kind": "mixed",
+      "case": "case3",
+      "method": "mobihet",
+      "seed": 43,
+      "rounds": 50,
+      "builder": "scripts/build_mixed_fl.py",
+      "phase": "mixed",
+      "revision": "a3",
       "depends_on": []
     }
   ]

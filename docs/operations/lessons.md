@@ -1,5 +1,27 @@
 # Bài học vận hành MobiHet
 
+- 02/12 smoke MobiHet CUDA 10k: gọi thẳng mixed `Method.round(1)` với `grouped.TRAIN` mặc định dừng tại guard Q20,
+  kể cả trên GPU có đủ bộ nhớ. Chạy `grouped.compile_all()` và `local.compile_gate` theo từng backbone như runner mixed
+  trước R1, lưu artifact eager lỗi riêng. Lỗi này xảy ra trước optimizer step.
+- 02/12 ORICO exFAT trả EPERM khi tạo symlink cho file upload nhỏ. Stage bằng file thường, giữ bản tải gốc tới khi GitHub xác minh SHA-256 và kích thước.
+
+- 30/11 khôi phục DVC qua OneDrive. `rclone copyto` tải shard nhiều GB có thể vượt một giờ.
+  Chạy tải và audit cùng trong job được giám sát, giữ tiến độ theo đoạn byte. File dở do tải song song
+  có thể có lỗ, chỉ chốt sau khi đủ size, khớp MD5 DVC và SHA-256 gốc trong receipt.
+
+- 30/11 probe 2×T4. Papermill dừng trước cell khi notebook có metadata GPU nhưng thiếu `kernelspec`.
+  Giữ `kernelspec.name=python3` và `language_info` khi tạo probe; chỉ dùng account cho production sau khi kéo marker phần cứng PASS.
+
+- 30/11 single-model MobiHet. BERT R50 báo `KeyError: dataset_sha256` ở verifier dù notebook đã kiểm mount/cache.
+  Với artifact legacy này, đối chiếu notebook exact version, source manifest và hash hai file `core/data.py`,
+  `knowledge/dataset_contract.json`. Xác minh marker R50 và CM từng client trước khi công bố. Backup kiểm load cả hai rank state và round.
+
+- 29/11 single-model 10k. Mô phỏng cell notebook ở local (bỏ assert 2×T4, đổi `/kaggle`) bắt được thiếu file nhúng trước push:
+  harness đếm FLOP import chuỗi `methods.mobihet_*` → cần `scripts/run_p21_recovery.py` dù job không phải MobiHet. MobiHet còn cần
+  `MOBIHET_RECOVERY_DIR` và `--compile` (gate Q20; count mode tự cho qua). `run_fl.py` 10k cũ parse `--set` bằng `json.loads` nên hỏng
+  với hp chuỗi trần (`arm=none`); đã thêm `_val` như 5k. Panel 20 client làm hỏng assert KM bootstrap (`km2_frac`): smoke MobiHet ≥ 200 client.
+  `grep | tee` đệm dòng: đọc ledger thay vì log để biết tiến độ push.
+
 - 22/11 repair notebook: inserting a provenance cell before the source-unpack cell
   caused NameError(Path) although AST validation passed. Metadata cells must import
   their own json/Path dependencies; execute such cells in an isolated namespace before
@@ -8,6 +30,19 @@
   The embedded source cell contains strings from all scripts: substring searches for
   `budget =` can match the embed cell instead of the train cell. Match cell structure
   and assert embed < cache < smoke < production; AST checks alone do not verify order.
+
+- 28/11 máy local. `SSLError: CERTIFICATE_VERIFY_FAILED self-signed certificate` lẻ tẻ trên mọi owner (status/pull UNKNOWN,
+  hook token báo DEAD/API FAILED giả) = nhà mạng VNPT chèn trang gia hạn cước vào ~50% kết nối HTTPS (issuer `CN=my.vnpt.com.vn`,
+  `curl http://neverssl.com` → 302 `giahan.vnpt.com.vn`). Kiểm `openssl s_client -connect api.kaggle.com:443 | openssl x509 -noout -issuer`
+  vài lần trước khi nghi token/account. Không tắt verify TLS; owner gia hạn/đổi mạng rồi collect lại. Kernel Kaggle vẫn chạy bình thường.
+
+- 24/11 mixed 10k. Sau reboot, state local có thể còn ghi `running` dù PID worker và supervisor đã mất.
+  Kiểm boot time, PID và mtime ledger/log. Thu lại theo exact version và dùng lại receipt đã audit trước khi khôi phục dispatch.
+  Kernel Kaggle tiếp tục chạy qua reboot máy local.
+
+- 23/11 mixed 10k. Hai notebook nối chéo có 48/53 URL checkpoint làm source gửi qua SDK vượt 1 MiB, trả HTTP 400.
+  Xác minh slug chưa có version, nén bundle source bằng gzip, kiểm SHA-256 từng file sau giải nén rồi push lại lên v1.
+  Source runner và fingerprint giữ nguyên. URL output đúng version chỉ nằm trong notebook private/local `0600`.
 
 - 21/11 private-repo import: old BERT notebook cloned its former standalone repo. Embed exact
   local source with SHA-256 manifest instead; test unpacked files, not only cell syntax. Windows
@@ -91,6 +126,14 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
 - **29/10: `kaggle datasets files` trả tối đa 200 file/trang**, kể cả với `--page-size 1000`, và in dòng `Next Page Token = …` lẫn vào đầu ra
   `--csv`. Đối chiếu dataset nhiều file phải lặp `--page-token` tới khi hết token, rồi so tập tên với thư mục local (v3: 823/823).
 
+- **29/11: tính đĩa `/kaggle/working` (~19,5 GiB) theo state thật trước khi đặt `--save-every`.** MobiHet DAGSNet 10k: 7,5 GiB/rank;
+  bản R5 (15 GiB) + `.tmp` R10 chạm 19,50 GiB → ENOSPC ở R10 cả 3 seed. Quy tắc: `2·state + max_rank_state + output` < 19,5 GiB,
+  không thì chỉ lưu khi dừng budget/R50 (như APFed/V2X 23/11). Dung lượng output: `GET` URL listing, đọc `content-length`.
+- **29/11: mô phỏng notebook phải chạy source giải nén từ chính notebook**, không chạy từ repo. FLOP c1 thiếu `bert/scripts/run_t3.py`
+  trong source nhúng; mô phỏng từ repo vẫn chạy được nên không phát hiện, Kaggle rc 1 sau 8 s.
+- **29/11: không build thử vào `notebooks/<slug>` của một kernel đã push.** Builder ghi đè thư mục đó; cell id nbformat ngẫu nhiên
+  nên SHA notebook không tái tạo được. Khôi phục: `kaggle kernels pull <ref> -m` rồi so từng cell với builder.
+
 ## Collect, poll và máy local
 
 - 15/11 GitHub Actions dispatcher: Kaggle SDK2.2.4/0.1.37 `kernels_list_with_response`
@@ -146,3 +189,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   trùng trước lần refresh tiếp theo.
 - MLP + V2X-HtFL không qua smoke telemetry ở cả seed 41/42/43: `skipped_frac` r1 khoảng 39,7–40,8%,
   r2 khoảng 16,3–23,3%, vượt gate 1%. Đây là lỗi số học có lặp lại, không phải lỗi slot; không retry nguyên trạng.
+- **28/11/2026 — `runs/mixed-10k/recovery-20261127/auto_continue.py` chỉ coi run đã nối khi ledger có `supersedes`; worker MobiHet
+  (`kaggle_mixed_10k.py run --method mobihet`) ghi phiên nối bằng `parent`.** Run MobiHet của owner trong danh sách recovery
+  (`sunny070306`) bị auto_continue thử nối lại mỗi lượt loop (chỉ hỏng vì lỗi xác thực) → nguy cơ push phiên nối trùng.
+  Đã sửa: run nào là `parent` của job khác cũng tính là đã nối. Hai công cụ nối cùng chạy trong một loop phải dùng chung một dấu hiệu.

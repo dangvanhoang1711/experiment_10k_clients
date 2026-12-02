@@ -1,5 +1,32 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 02/12 mixed MobiHet chuyển split train/test vào từng `GroupEnv` rồi giải phóng split cha. Probe cần chụp số dòng test trước khi tạo
+  mixed method hoặc lấy tổng từ các group. Lỗi đọc `env.test.Y` sau constructor không phản ánh health của round.
+- 24/11 V2X-HtFL a4 trên 2×T4. Case1/3 seed 42 qua audit R1–R2 full-data với CNN loss scale 1024.
+  CNN skip tối đa lần lượt 0,01864% và 0,02091%. Đỉnh mọi backbone 0,10654%, dưới gate 1%.
+  Giữ kiểm health từng round khi nối tới R50. [Exact version và biên audit](docs/operations/continue.md#mixed-case-10003-client).
+
+- 23/11 V2X-HtFL mixed 10k. Training seed 42 ở Case1 và Case3 qua smoke rồi vướng tỷ lệ optimizer skip của
+  CNN-BiGRU-Attention khi chạy production. Hai FLOP probe cũng vướng cùng health gate riêng backbone.
+  Kiểm cả smoke và production, giữ ngưỡng 1%. [Biên bản và số đo](docs/operations/continue.md#mixed-case-10003-client).
+- 23/11 đối chiếu V2X 5k/10k. Sáu lượt a2 Case1/3 của 5k đủ 300 round, mỗi round đều có CNN skip;
+  đỉnh 0,24943% dưới gate 1%. Source a2 (`c398d56`) giữ AMP cho CNN, tắt AMP BERT/SAE và ép riêng `project()`
+  về FP32. Loss V2X và scale4096 của a2 khớp 10k. Guard loại gradient nonfinite trước clip, giữ nguyên weights,
+  AdamW moments và BN của bước bị skip.
+- 23/11 replay local RTX 3050, loss V2X thật trên train 10k Case1 s42. Client8422 step201 có 5 mẫu thật,
+  gradient cosine vượt 68k ở scale4096. Client2852 step54 đủ 64 mẫu, grad conv.0/4 lên 168.681/87.708.
+  Cả eager và Inductor tái hiện. `amp=False` vẫn để conv.0 dùng FP16 do input cache; FP32 thật cần cast batch.
+  A/B tám client dùng chung lịch local: scale4096 skip84/1886, scale1024 và FP32 thật 0/1886.
+  Ép riêng cosine + hai convolution giải được hai batch replay nhưng skip93/1886 trên tám client.
+  A/B toàn bộ 40 client CNN của FLOP panel Case3 ở R1: scale4096 skip15/2234, scale1024 skip1/2234,
+  FP32 thật 0/2234. Phép đo local xác nhận ứng viên precision, cần gate trên T4 và dữ liệu toàn bộ.
+  Chọn precision policy theo replay nhiều bước, giữ gate1%. Evidence `runs/mixed-10k/diagnose-v2x/`.
+- 23/11 V2X loss scale trên RTX 3050. Panel R1 s42 với 80 CNN Case1 và 40 CNN Case3 mỗi quy mô. Scale1024
+  skip0/13730 ở 5k và 2/6819 ở 10k. Scale512 skip0/6819 ở 10k. Trên 18 batch hữu hạn s41/42/43,
+  forward loss trùng scale4096; sai lệch L2 gradient sau unscale lớn nhất 2,98e-5 ở scale1024, 3,93e-5 ở 512.
+  Nếu cần revision mới, thử scale1024 trước qua `hp["loss_scale"]` sẵn có, cùng giá trị cho mọi nhóm CNN ở cả hai quy mô.
+  Ghép kết quả 5k/10k cùng precision policy khi báo hiệu ứng phân hoạch. Evidence `runs/mixed-10k/diagnose-v2x/loss-scale-study.json`.
+
 - 21/11: dataset named10k contains10003 subclients, not10000 vehicles. Row totals equal old dataset;
   totals alone cannot identify partition. Verify split/client-table hashes and cache/checkpoint fingerprint.
 

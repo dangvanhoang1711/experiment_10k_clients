@@ -1,34 +1,17 @@
 # Kết quả FL đơn model — 10.000 client
 
-[Tải artifact bổ sung của 4 run đã audit R50](10k-final-artifacts-245-supplement.zip).
+**252/252 cấu hình có kết quả cuối** tính đến 29/11/2026, gồm 234 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50.
+[CSV theo kịch bản](../experiments/README.md) giữ đủ 10 metric, view và exact version. [FLOP](10k-single-model-compute.csv) ·
+[Byte theo run](10k-single-model-communication-per-run.csv) · [Archive MobiHet L4](../experiments/archive/mobihet-pre-dt/README.md).
 
-[Artifact bổ sung theo model, gồm confusion matrix đã kiểm](10k-final-artifacts/README.md).
+- [Cấu hình và lịch sử snapshot gốc 24/11](10k-result-artifacts.zip) · [Artifact theo model](10k-final-artifacts/README.md).
+- Các gói bổ sung đã audit: [245](10k-final-artifacts-245-supplement.zip) · [249](10k-final-artifacts-249-supplement.zip) ·
+  [251](10k-final-artifacts-251-supplement.zip) · [252](10k-final-artifacts-252-supplement.zip).
+- [Gói checkpoint rerun](10k-final-artifacts-rerun-supplement.zip) chứa cấu hình, lịch sử và confusion matrix.
+  [CSV kiểm từ confusion matrix](10k-single-model-supplement-results.csv) giữ 7 endpoint bổ sung và 5 rerun đã chọn.
 
-[Tải lịch sử round và cấu hình của snapshot gốc](10k-result-artifacts.zip). Các đường dẫn nguồn dạng mã bên dưới nằm trong file ZIP.
-
-### Confusion matrix cuối bổ sung
-
-[Tải confusion matrix, cấu hình và lịch sử của các phiên chạy lại dùng trong báo cáo](10k-final-artifacts-rerun-supplement.zip).
-
-Snapshot UTC: 2026-11-24T07:44:48.626470+00:00
-
-Cập nhật 29/11/2026: **252/252** cấu hình có kết quả cuối (234 R50 và 18 CANPerFL R10). CNN-BiGRU + Attention pFedES seed 43 đạt Macro F1 client 0.81878 tại R50, đã đối chiếu đủ 10 metric từ confusion matrix. [Phiên Kaggle](https://www.kaggle.com/code/hoanghien269/cnn-bigru-10k-fl-pfedes-s43-xresume-r46/versions/1) · [Tải lịch sử, cấu hình và confusion matrix R50](10k-final-artifacts-252-supplement.zip).
-
-Cập nhật 29/11/2026: **251/252** cấu hình có kết quả cuối (233 R50 và 18 CANPerFL R10). Mới xác minh BERT PerFed-SKD seed 41 và DAGSNet NILM seed 42. [Tải confusion matrix R50, cấu hình, lịch sử và kết quả đối chiếu](10k-final-artifacts-251-supplement.zip).
-
-Cập nhật 29/11/2026: **249/252** cấu hình có kết quả cuối (231 R50 và 18 CANPerFL R10). Mới xác minh DAGSNet APFed seed 41–43 và CNN-BiGRU NILM seed 42. [Tải confusion matrix R50, cấu hình, lịch sử và kết quả đối chiếu](10k-final-artifacts-249-supplement.zip).
-
-Cập nhật 28/11/2026: **245/252** cấu hình có kết quả cuối (227 R50 và 18 CANPerFL R10). BERT FedTGP seed 42 đã đối chiếu đủ 10 metric trên hai view từ confusion matrix R50.
-
-Cập nhật 28/11/2026: **244/252** cấu hình có kết quả cuối (226 R50 và 18 CANPerFL R10). DAGSNet NILM seed 43 đã đối chiếu đủ 10 metric trên hai view từ confusion matrix R50.
-
-Cập nhật 26/11/2026: **243/252** cấu hình có kết quả cuối (225 R50 và 18 CANPerFL R10). Hai lượt BERT NILM seed 41/42 đã đối chiếu đủ 10 metric trên cả hai view từ confusion matrix R50.
-
-Nguồn: artifact Kaggle theo version. COMPLETE chỉ là phiên kết thúc; chỉ lịch sử đủ R1–R50 được ghi đủ 50 round. Các run còn chạy chưa có kết quả cuối.
-
-Số liệu 5 chữ số thập phân. Best test là quan sát hậu nghiệm, không dùng chọn checkpoint. accuracy = precision_micro = recall_micro = recall_weighted = f1_micro trong phân loại đơn nhãn.
-
-Mỗi ô: Macro F1 tại R50; riêng CANPerFL là R10 fine-tune sau FedAvg R50. Nhãn view phân biệt cách đánh giá. Ô trống: chưa đủ điều kiện kết quả cuối. Kiểm tra hiện tại: lịch sử liên tục và miền giá trị metrics; chưa audit độc lập checkpoint/CM cho mọi run.
+Bảng dưới làm tròn Macro F1 tới năm chữ số, theo view. Cột quan sát best-round trong nguồn lịch sử chỉ dùng mô tả.
+`CM_AUDITED` đánh dấu các metric đã đối chiếu confusion matrix. Các dòng còn lại ghi trạng thái bằng chứng trong CSV.
 
 ## dagsnet
 

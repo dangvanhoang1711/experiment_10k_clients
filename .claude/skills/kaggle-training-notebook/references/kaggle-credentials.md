@@ -3,6 +3,8 @@
 Credentials live outside Git in `~/.kaggle/` (directory 0700, credential files 0600).
 
 - `accounts/<username>.mcp-token`: owner-supplied KGAT API token, also usable by the CLI/SDK.
+- `accounts-veremi/<username>.mcp-token`: KGAT tokens scoped to the experiment, 10k and mobihet repos (27/11/2026; mobihet 30/11). `kaggle_as.py`,
+  `kaggle_account.py` and the kaggle-mcp scripts read them; other projects' helpers do not.
 - `accounts/<username>.credentials.json`: optional OAuth snapshot created after browser login.
 - `credentials.json`: active CLI OAuth login; do not replace it with a KGAT token.
 - `account-roster.json`: private username/email mapping; never copy email/token values into skills or docs.
@@ -11,9 +13,9 @@ Use env `nckh`. Run each account-scoped command through the repository's existin
 this preserves the active global login. `KAGGLE_API_TOKEN` may contain the saved token FILE PATH,
 which the installed SDK reads. Do not export it globally or put the raw value on a command line.
 
-A token-only account can run account-scoped CLI commands without browser login. `kaggle_account.py quota/health/plan` supports both token-only and OAuth accounts.
-Global `use/ensure` still requires OAuth snapshots; prefer `kaggle_as.py` for process-scoped commands. The owner will perform CLI browser login
-after environment setup. `list` inventories both token-only and OAuth accounts.
+A token-only account can run account-scoped CLI commands without browser login. `kaggle_quota.py` and `kaggle_account.py health/plan` support both token-only and OAuth accounts.
+Global `use/ensure` still requires OAuth snapshots; prefer `kaggle_as.py` for process-scoped commands. Use the existing authenticated CLI login. `list` inventories saved API tokens and OAuth snapshots; a missing snapshot
+is not a CLI failure when another supported credential is available.
 
 For a new OAuth account, use `kaggle_account.py add-account <username>`: save the current snapshot
 before browser login, then save the new snapshot. The owner completes browser authorization.
@@ -25,10 +27,9 @@ and call `security.oauth_client.introspect_token` with an `IntrospectTokenReques
 Suppress credential values and exception bodies; report only account, state and error class.
 Quota/public metadata alone is not unique identity proof.
 
-CLI is the configured channel for this checkout. Kaggle MCP, a Codex header helper,
-`sync_kaggle_mcp.py`, `probe_kaggle_mcp.py` and Claude SessionStart hooks are not installed here;
-do not run missing helpers or claim reconnect/authentication from historical notes.
-If MCP is explicitly configured later, verify it independently using an account-scoped native read.
+CLI is the default channel. Kaggle MCP is configured through the `kaggle-mcp` skill: `.mcp.json` calls its
+header helper (token from `~/.kaggle/mcp-active`), and `kaggle_mcp.py` reads per account. Verify MCP with an
+account-scoped native read.
 
-Read [multi-account.md](multi-account.md) for the OAuth workflow. Current project/account policy
+Read [multi-account.md](multi-account.md) for account-scoped CLI operation. Current project/account policy
 and local setup take precedence over dated observations in that reference.
