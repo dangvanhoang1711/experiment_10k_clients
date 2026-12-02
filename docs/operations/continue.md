@@ -1,19 +1,19 @@
-# Bàn giao VeReMi 10k — 02/12/2026 15:55 (+07)
+# Bàn giao VeReMi 10k — 02/12/2026 16:04 (+07)
 
 ## MobiHet DT 10k — đợt model nhỏ 02/12/2026 (+07)
 
 - Scope owner cập nhật: TabM, SAE, MLP và mixed case2, seed 41/42/43, tổng 12 ô DT. Notebook private 2×T4,
   data khóa 10.003 client, preflight 200 client tới R2 trước full R50.
-- Ledger đã xác minh **10/12** exact ref. Seed 41/42 của cả bốn kịch bản và TabM/SAE s43 đã submit.
-  MLP và mixed case2 s43 chờ slot và quota. Hai output đầu đã tải đủ file, audit báo `KeyError: world`. Chưa có biên nhận R50 PASS.
-- Job `experiment10k-dt-small-matrix-launch-20261202` PID 47616 tiếp tục 2 ô,
-  [log](../../runs/mobihet-dt-single-10k-20261202/launch-matrix.log). Ưu tiên slot đầu,
-  dùng slot thứ hai nếu kernel đang chiếm slot đã RUNNING và còn quota.
-- Job `experiment10k-dt-small-matrix-collect-20261202` PID 47590 thay collector cũ, theo dõi cả 12 ô,
-  [log](../../runs/mobihet-dt-single-10k-20261202/collect-matrix.log). Delivery `queue` về thread
-  `01a23532-1e05-7b12-ac90-5aa939d1080e`. State ở `~/.codex/long-jobs/jobs/<job>/state.json`.
-  Theo dõi bằng `tail -n 200 -F -- <log>`. Ledger và biên nhận tại
-  `runs/mobihet-dt-single-10k-20261202/{submissions,collection}.json`.
+- Ledger ghi **12/12** exact ref, đủ seed 41/42/43 cho cả bốn kịch bản.
+  [Kết quả audit](../../reports/10k-mobihet-dt-results.csv) giữ **5/12** R50 PASS, đủ 10 metric theo exact version.
+- Collector cũ đọc `config.world` cho single-model, trong khi metadata 2 GPU nằm ở `recovery/rank0.jsonl` và
+  `rank1.jsonl`. Audit lại giữ gate 2 rank compiled, round liền mạch, AMP skip dưới 1% và kiểm đủ 10 metric từ CM.
+- Job `experiment10k-dt-small-matrix-launch-20261202` đã submit đủ 12 ô.
+  Job `experiment10k-dt-small-collect-repaired-20261202` tiếp tục pull/audit. Job
+  `experiment10k-dt-small-release-20261202` đưa các R50 PASS lên draft `checkpoints-10k-mobihet-dt-v1`.
+- Log local trong `runs/mobihet-dt-single-10k-20261202/` gồm `launch-matrix.log`, `collect-repaired.log`,
+  `release.log`. Cùng thư mục có ledger `submissions.json`, audit `collection.json` và `release-receipts/`.
+  State job ở `~/.codex/long-jobs/jobs/<job>/state.json`.
 
 ## MobiHet — test CUDA local, 02/12/2026 (+07)
 
