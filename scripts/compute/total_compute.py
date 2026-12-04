@@ -28,6 +28,7 @@ panel_ids = [int(c) for c in opts[opts.index("--clients") + 1].split(",")] if "-
 panel = (len(panel_ids) if panel_ids is not None else
          len(script_argv[script_argv.index("--clients") + 1].split(",")) if "--clients" in script_argv else 0)
 method = script_argv[script_argv.index("--method") + 1]
+mixed_dt = "--mixed-dt" in opts
 assert mode in ("count", "time")
 if mode == "count":                       # owner 28/11: eager count exempts the AMP skip-fraction gate (run_mixed_fl.py)
     os.environ["TOTAL_COMPUTE_COUNT"] = "1"
@@ -263,7 +264,8 @@ if counter is not None:
 
 def import_module(name, *a, **k):
     mod = real_import(name, *a, **k)
-    if name in (f"methods.{method}", "methods.mixed", "methods.mobihet_mixed_l4", "methods.mobihet_ablation_mixed") and not getattr(mod.Method, "_tc_wrapped", False):
+    if name in (f"methods.{method}", "methods.mixed", "methods.mobihet_mixed_l4",
+                "methods.mobihet_ablation_mixed", "methods.mobihet_gen_mixed") and not getattr(mod.Method, "_tc_wrapped", False):
         init = mod.Method.__init__
 
         def __init__(self, env, *a2, **k2):
@@ -308,7 +310,7 @@ def apply_panel(ids):
 
 
 if runner == "run_mixed_fl.py":
-    target = "methods.mobihet_mixed_l4" if method == "mobihet" else "methods.mixed"
+    target = ("methods.mobihet_gen_mixed" if mixed_dt else "methods.mobihet_mixed_l4") if method == "mobihet" else "methods.mixed"
     import_module(target)
 elif panel_ids is not None:
     apply_panel(panel_ids)

@@ -1,5 +1,7 @@
 # Bài học vận hành MobiHet
 
+- 02/12 probe FLOP DT 10k sau reboot. Dùng `runs/single-10k-cost/dataset` và chạy `core.data.validate_root`
+  trước khi dựng panel. Bản local `runs/mixed-10k/dataset` có `clients.parquet` cho audit nhưng thiếu `split.json`.
 - 02/12 smoke MobiHet CUDA 10k: gọi thẳng mixed `Method.round(1)` với `grouped.TRAIN` mặc định dừng tại guard Q20,
   kể cả trên GPU có đủ bộ nhớ. Chạy `grouped.compile_all()` và `local.compile_gate` theo từng backbone như runner mixed
   trước R1, lưu artifact eager lỗi riêng. Lỗi này xảy ra trước optimizer step.

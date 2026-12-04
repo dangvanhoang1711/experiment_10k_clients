@@ -1,6 +1,6 @@
 # Kết quả FL đơn model — 10.000 client
 
-**252/252 cấu hình có kết quả cuối** tính đến 29/11/2026, gồm 234 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50.
+**244/252 cấu hình có metric chính thức** tại 03/12/2026, gồm 226 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50. BERT có bảy checkpoint chính thức chờ metric và một ô chờ checkpoint.
 [CSV theo kịch bản](../experiments/README.md) giữ đủ 10 metric, view và exact version. [FLOP](10k-single-model-compute.csv) ·
 [Byte theo run](10k-single-model-communication-per-run.csv) · [Archive MobiHet L4](../experiments/archive/mobihet-pre-dt/README.md).
 
@@ -8,7 +8,7 @@
 - Các gói bổ sung đã audit: [245](10k-final-artifacts-245-supplement.zip) · [249](10k-final-artifacts-249-supplement.zip) ·
   [251](10k-final-artifacts-251-supplement.zip) · [252](10k-final-artifacts-252-supplement.zip).
 - [Gói checkpoint rerun](10k-final-artifacts-rerun-supplement.zip) chứa cấu hình, lịch sử và confusion matrix.
-  [CSV kiểm từ confusion matrix](10k-single-model-supplement-results.csv) giữ 7 endpoint bổ sung và 5 rerun đã chọn.
+  [CSV bổ sung](10k-single-model-supplement-results.csv) giữ metric đã audit và trạng thái những ref BERT được chọn lại.
 
 Bảng dưới làm tròn Macro F1 tới năm chữ số, theo view. Cột quan sát best-round trong nguồn lịch sử chỉ dùng mô tả.
 `CM_AUDITED` đánh dấu các metric đã đối chiếu confusion matrix. Các dòng còn lại ghi trạng thái bằng chứng trong CSV.
@@ -52,18 +52,18 @@ Bảng dưới làm tròn Macro F1 tới năm chữ số, theo view. Cột quan 
 | lwfednids | global | 0.84726 | 0.85212 | 0.85347 |
 | canperfl | client | 0.94896 | 0.94694 | 0.94744 |
 | canperfl | global | 0.88410 | 0.87413 | 0.88089 |
-| tinyproto | client | 0.92564 | 0.92361 | 0.92440 |
-| tinyproto | client_proto | 0.90986 | 0.90618 | 0.90774 |
-| pfedes | client | 0.91065 | 0.91241 | 0.91223 |
-| nilm | client | 0.92800 | 0.92582 | 0.92632 |
-| nilm | proxy | 0.87416 | 0.86858 | 0.87356 |
+| tinyproto | client | 0.92564 | Chờ metric | 0.92440 |
+| tinyproto | client_proto | 0.90986 | Chờ metric | 0.90774 |
+| pfedes | client | Chờ metric | Chờ metric | Chờ checkpoint |
+| nilm | client | 0.92800 | 0.92582 | Chờ metric |
+| nilm | proxy | 0.87416 | 0.86858 | Chờ metric |
 | fedtgp | client | 0.92508 | 0.92278 | 0.92356 |
 | fedtgp | client_proto | 0.92613 | 0.92386 | 0.92442 |
-| perfedskd | client | 0.93263 | 0.92985 | 0.93109 |
+| perfedskd | client | 0.93263 | 0.92985 | Chờ metric |
 | fedproto | client | 0.92659 | 0.92470 | 0.92538 |
 | fedproto | client_proto | 0.92516 | 0.92338 | 0.92386 |
-| v2x_htfl | client | 0.92442 | 0.92321 | 0.92346 |
-| v2x_htfl | client_proto | 0.91722 | 0.90725 | 0.84060 |
+| v2x_htfl | client | 0.92429 | Chờ metric | Chờ metric |
+| v2x_htfl | client_proto | 0.91673 | Chờ metric | Chờ metric |
 
 ## cnn-bigru-attention
 
@@ -206,7 +206,7 @@ Bảng tổng hợp, lịch sử round và confusion matrix của các cấu hì
 | tabm | canperfl | 41 | 10 | [dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun v1](https://www.kaggle.com/code/dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
 | tabm | canperfl | 43 | 10 | [ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun v1](https://www.kaggle.com/code/ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
 
-Chưa có kết quả cuối đã xác minh từ phiên chạy lại cho: bert nilm seed 43, bert perfedskd seed 43, bert pfedes seed 41, bert pfedes seed 42, bert pfedes seed 43, bert tinyproto seed 42, bert v2x_htfl seed 41, bert v2x_htfl seed 42, bert v2x_htfl seed 43. Các ô này hiện dùng phiên gốc.
+Tám ref BERT thay thế có đủ hai rank R50 trên Release và là nguồn chính thức. V2X-HtFL s41 đã audit đủ 10 metric trên mỗi view. Bảy ref khác chờ output đúng phiên do Kaggle trả 403. pFedES s43 chờ checkpoint đủ hai rank. Bảng chi phí theo run giữ exact ref đã đo. [Danh sách ref thay thế](10k-bert-official-checkpoint-overrides.csv) · [CSV BERT](../experiments/bert/results.csv).
 
 ## Trạng thái các phiên cũ
 

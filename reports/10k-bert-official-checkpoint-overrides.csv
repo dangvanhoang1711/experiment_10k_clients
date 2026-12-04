@@ -1,0 +1,10 @@
+method,seed,round,replaces,ref,release,manifest
+nilm,43,50,vinhtranc/bert-10k-fl-nilm-s43-resume1/1,minhiw/bert-10k-fl-nilm-s43-resume-r31/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+perfedskd,43,50,minkichikichi/bert-10k-fl-perfedskd-s43-xresume-r40/1,hoangdv1711/bert-10k-fl-perfedskd-s43-resume-r37/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+pfedes,41,50,vinhtranc/bert-10k-fl-pfedes-s41-resume2/1,hoangdangnhi/bert-10k-fl-pfedes-s41-resume-r24/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+pfedes,42,50,onphct/bert-10k-fl-pfedes-s42-resume1/1,hoangdang1711/bert-10k-fl-pfedes-s42-resume-r27/2,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+tinyproto,42,50,nguynduyyz/bert-10k-fl-tinyproto-s42-xresume-r47/1,dangthiet/bert-10k-fl-tinyproto-s42-resume-r46/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+v2x_htfl,41,50,onphct/bert-10k-fl-v2x-htfl-s41-xresume-r45/1,sonlebaodac/bert-10k-fl-v2x-htfl-s41-resume-r44/2,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+v2x_htfl,42,50,onphct/bert-10k-fl-v2x-htfl-s42-xresume-r41/1,voxuandatapply/bert-10k-fl-v2x-htfl-s42-resume-r22/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+v2x_htfl,43,50,vinhtranc/bert-10k-fl-v2x-htfl-s43-xresume-r46/1,phamquang0606/bert-10k-fl-v2x-htfl-s43-resume-r31/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-41-ab9692f8646d.json
+pfedes,43,50,onphct/bert-10k-fl-pfedes-s43-resume1/1,nguynkhacao/bert-10k-fl-pfedes-s43-resume-r26/1,checkpoints-10k-bert-v1,bert-checkpoint-manifest-42-b6cb9a718ab1.json

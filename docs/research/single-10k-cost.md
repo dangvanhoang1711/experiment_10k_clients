@@ -36,3 +36,19 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
   Builder đã thêm file. Bản c2 chỉ chạy `bert-mobihet`, COMPLETE và audit lúc 17:58 (+07).
 
 [Hồ sơ MobiHet L4 trước DT](../../experiments/archive/mobihet-pre-dt/README.md) giữ kết quả và hướng dẫn tái lập.
+
+## MobiHet DT
+
+Đủ 12/12 R50 đã audit. Byte truyền thông là trung bình ba seed, tính bootstrap và payload hai chiều trong 50 round.
+FLOP lấy source frozen của seed 42. Harness dùng panel 200 subclient đã khóa cùng đối chứng, đếm eager trên RTX 3050.
+Chi phí R50 bằng bootstrap + R1 + 49 × R2, tách preprocessing và evaluation. CSV có thêm ước lượng toàn 10k theo tỷ lệ số dòng train.
+
+| Kịch bản | TFLOP R50 trên panel | So đối chứng | kB/subclient R50 |
+|---|---:|---:|---:|
+| tabm | 33.191 | 2.015× FedAvg | 331.13 |
+| sae | 7.861 | 1.976× FedAvg | 332.05 |
+| mlp | 12.154 | 1.991× FedAvg | 329.86 |
+| mixed-case2 | 107.249 | 1.952× FedProto | 330.35 |
+
+[CSV FLOP](../../reports/10k-mobihet-dt-compute.csv) · [CSV payload](../../reports/10k-mobihet-dt-communication.csv) ·
+[CSV 10 metric](../../reports/10k-mobihet-dt-results.csv).

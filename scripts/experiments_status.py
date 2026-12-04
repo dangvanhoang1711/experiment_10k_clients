@@ -108,6 +108,12 @@ def render(scenarios, kind):
     for name, runs in sorted(planned.items()):
         rows = scenarios.get(name, [])
         observed = {(row["method"], row["seed"]): str(row["round"]) for row in rows}
+        scored = {(row["method"], row["seed"]) for row in rows if row.get("accuracy") not in (None, "")}
+        pending = any(row["status"] in {"METRICS_PENDING", "CHECKPOINT_PENDING"} for row in rows)
+        progress = (f"{len(scored)}/{len(runs)} run có metric chính thức" if pending
+                    else f"{len(scored)}/{len(runs)} run đủ round")
+        pending_note = ("`METRICS_PENDING` đã chốt checkpoint chính thức, chờ metric từ đúng version. "
+                        "`CHECKPOINT_PENDING` chờ đủ hai rank checkpoint.\n") if pending else ""
         assert len({(row["method"], row["seed"], row["view"]) for row in rows}) == len(rows), name
         assert all(str(runs[key]) == rnd for key, rnd in observed.items()), name
         missing = runs.keys() - observed.keys()
@@ -121,16 +127,17 @@ def render(scenarios, kind):
         (directory / "README.md").write_text(
             f"# {name} · 10k\n\n"
             "<!-- Sinh bằng scripts/experiments_status.py -->\n\n"
-            f"- [Kết quả và exact version](results.csv) · {len(observed)}/{len(runs)} run đủ round.\n"
+            f"- [Kết quả và exact version](results.csv) · {progress}.\n"
             f"- [FLOP và nguồn probe](compute.csv) · {len(cost[name])} phép đo.\n"
             f"- [Byte](../../reports/{prefix}-communication.csv) · "
             "[Protocol chung](../../docs/research/protocol.md).\n\n"
             "`MISSING` là ô thiếu kết quả. `HISTORY_ONLY` có đủ lịch sử round. "
             "`CM_PRESENT` có thêm CM cuối. `CM_AUDITED` lấy trực tiếp số đã đối chiếu CM.\n"
+            f"{pending_note}"
             "[Bàn giao và trạng thái checkpoint](../../docs/operations/continue.md) · "
             "[MobiHet trước DT](../archive/mobihet-pre-dt/README.md).\n"
         )
-        print(f"{name}: {len(observed)}/{len(runs)} results, {len(cost[name])} FLOP")
+        print(f"{name}: {len(scored)}/{len(runs)} results, {len(cost[name])} FLOP")
 
 
 def render_mixed():

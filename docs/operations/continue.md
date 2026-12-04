@@ -1,19 +1,29 @@
-# Bàn giao VeReMi 10k — 02/12/2026 16:04 (+07)
+# Bàn giao VeReMi 10k — 03/12/2026 (+07)
+
+## DT 10k bổ sung — 03/12/2026 (+07)
+
+- Owner yêu cầu dùng slot dư sau 5k. Kế hoạch thêm 15 ô DT, gồm DAGSNet, CNN-BiGRU-Attention,
+  FeatureBERT, mixed case1/case3, seed 41/42/43. Giữ ma trận cũ 12/12 PASS.
+- CNN-BiGRU s42 `chuchimnon/starling-barometer/1` và DAGSNet s42 `thuyanh316/sandpiper-outlook/1` đã audit PASS R50.
+  Mixed case1 s42 `khunglongtrex/teasel-causeway/1` và mixed case3 s42 `huygia1611/honeysuckle-promenade/1` đang theo dõi.
+  Job `experiment10k-dt-remaining-dec03-retry-reboot` tiếp tục theo slot và quota,
+  pull/audit exact ref, nối phiên từ checkpoint đủ điều kiện. Log và ledger `remaining-dec03-*` dưới
+  `runs/mobihet-dt-single-10k-20261202/`. Job `experiment10k-dt-report-dec03-reboot` xuất bảng 27 ô khi toàn bộ đã audit PASS.
+- Dọn tám shard SSD trùng Release, gồm một cặp FedTGP case1 s41 và ba cặp DT case2.
+  [Biên nhận SHA-256](../../../experiment/runs/github-release-migration-20261129/ssd-cleanup-dec03.jsonl).
 
 ## MobiHet DT 10k — đợt model nhỏ 02/12/2026 (+07)
 
 - Scope owner cập nhật: TabM, SAE, MLP và mixed case2, seed 41/42/43, tổng 12 ô DT. Notebook private 2×T4,
   data khóa 10.003 client, preflight 200 client tới R2 trước full R50.
-- Ledger ghi **12/12** exact ref, đủ seed 41/42/43 cho cả bốn kịch bản.
-  [Kết quả audit](../../reports/10k-mobihet-dt-results.csv) giữ **5/12** R50 PASS, đủ 10 metric theo exact version.
-- Collector cũ đọc `config.world` cho single-model, trong khi metadata 2 GPU nằm ở `recovery/rank0.jsonl` và
-  `rank1.jsonl`. Audit lại giữ gate 2 rank compiled, round liền mạch, AMP skip dưới 1% và kiểm đủ 10 metric từ CM.
-- Job `experiment10k-dt-small-matrix-launch-20261202` đã submit đủ 12 ô.
-  Job `experiment10k-dt-small-collect-repaired-20261202` tiếp tục pull/audit. Job
-  `experiment10k-dt-small-release-20261202` đưa các R50 PASS lên draft `checkpoints-10k-mobihet-dt-v1`.
-- Log local trong `runs/mobihet-dt-single-10k-20261202/` gồm `launch-matrix.log`, `collect-repaired.log`,
-  `release.log`. Cùng thư mục có ledger `submissions.json`, audit `collection.json` và `release-receipts/`.
-  State job ở `~/.codex/long-jobs/jobs/<job>/state.json`.
+- **12/12 PASS R50**. Collector nối sau reboot đã audit TabM s43 và mixed Case 2 s43. [CSV 10 metric](../../reports/10k-mobihet-dt-results.csv).
+- [Payload theo exact ref](../../reports/10k-mobihet-dt-communication.csv) lấy bootstrap + uplink/downlink đủ 50 round. Trung bình ba seed
+  là 329,86–332,05 kB/subclient. [FLOP DT](../research/single-10k-cost.md#mobihet-dt) đã audit đủ bốn kịch bản.
+- [Release DT 10k](https://github.com/dangvanhoang1711/experiment_10k_clients/releases/tag/checkpoints-10k-mobihet-dt-v1)
+  đã publish 12/12 endpoint, 50 asset khớp SHA-256 và kích thước. Đã tải lại kiểm cặp checkpoint mẫu và ZIP kết quả/chi phí.
+  Bản đối chiếu checkpoint chính thức ở mục thu hồi bên dưới.
+- Job `experiment10k-dt-local-flop-resume-20261202` đã chốt bốn probe FLOP trên RTX 3050. Log, ledger, audit và receipt nằm dưới
+  `runs/mobihet-dt-single-10k-20261202/`. State job ở `~/.codex/long-jobs/jobs/<job>/state.json`.
 
 ## MobiHet — test CUDA local, 02/12/2026 (+07)
 
@@ -37,14 +47,11 @@
 
 ## Thu hồi checkpoint Kaggle — 02/12/2026 (+07)
 
-- Owner mở rộng phạm vi sang mọi checkpoint 10k Kaggle còn đọc được, gồm smoke và các phiên trung gian.
-  Job kaggle-all-10k-checkpoint-inventory-dec02 kiểm kê từng version theo credential hiện có.
-  Job kaggle-all-10k-parallel-backup-dec02 bổ sung inventory lỗi rồi chạy tối đa sáu phiên đồng thời và
-  chia bốn luồng tải cho file lớn có HTTP Range. Job kaggle-10k-parallel-smoke-transfer-dec02 kéo hai phiên smoke trước.
-  Pilot gặp timeout và lỗi symlink exFAT. Job kaggle-10k-parallel-smoke-retry-dec02 dùng file stage thường và retry đọc giới hạn.
-  Logs và ledger trong runs/github-release-10k/kaggle-all-dec02/.
-  Job mixed10k-r49-six-upload-dec02 đo push hai rank song song, tối đa ba part mỗi rank. Ethernet enp47s0
-  thương lượng 100 Mbit/s và đạt 92,5 Mbit/s TX trong mẫu 4 giây của tải hiện hành.
+- 03/12 owner chốt bản chính thức theo checkpoint đủ hai rank ở round đích. **317/318 endpoint** đã xác minh, gồm 250 từ teammate.
+  Tám ref BERT thay thế dùng lại Release sẵn có. V2X-HtFL s41 có metric đã audit. Bảy ref khác chờ output từ đúng phiên vì Kaggle trả 403.
+  Owner sẽ bổ sung checkpoint BERT pFedES s43 `onphct/bert-10k-fl-pfedes-s43-resume1/1`.
+  [Biên nhận endpoint](../../../experiment/runs/kaggle-checkpoint-recovery-dec03/remote-audit/10k-official-coverage-live-dec03.json) ·
+  [Ref BERT thay thế](../../reports/10k-bert-official-checkpoint-overrides.csv).
 - Mixed 54/54 đã chốt. Lượt mở chỗ dọn 24 shard, tổng 74,95 GB. Lượt chốt dọn thêm 13 file đã đối chiếu Release.
 - Đã dọn DVC theo bảy pointer đã archive và đối chiếu trên Release. [Sổ backup](backup.md#github-release-và-dvc--02122026-07).
 - Ba ô single-model tìm được cặp checkpoint R50 theo phiên thay thế trên Release. Còn thiếu CM để tái tính metric
@@ -52,7 +59,7 @@
 
 ## Single-model 10k
 
-- [Baseline đã công bố](../../reports/10k-single-model-results.md) đủ **252/252** cấu hình.
+- **244/252** cấu hình có metric chính thức. [Bảng baseline](../../reports/10k-single-model-results.md) · [CSV BERT](../../experiments/bert/results.csv).
 - [Archive MobiHet L4](../../experiments/archive/mobihet-pre-dt/README.md) giữ 18 single và 9 mixed R50.
 - [Chi phí](../research/single-10k-cost.md) giữ 90 probe FLOP và 263 run byte theo phạm vi đo.
 - [Lịch sử bàn giao đến 29/11](../archive/continue-10k-20261129.md).

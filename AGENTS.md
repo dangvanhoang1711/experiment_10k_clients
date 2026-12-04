@@ -94,6 +94,7 @@ Trước khi làm, gọi skill khớp với việc; nhiều việc khớp nhiề
 | tối ưu tốc độ code train (workers, compile, host sync, benchmark), test tương đương | `federated-training-speed` |
 | sắp xếp CONTEXT/docs/knowledge, quyết định đặt thông tin ở đâu | `context-hub` |
 | nắm toàn bộ context đầu phiên / sau compact, ghi bàn giao sống, snapshot mốc, dời tài liệu + kiểm link | `project-context` |
-| backup Git, restore, dọn ổ (chỉ khi owner yêu cầu) | `repo-backup` |
+| backup Git, restore, dọn ổ (bản đã xác minh trên Release thì xóa local, owner 04/12) | `repo-backup` |
+| chuyển backup lớn lên GitHub Releases, đặt tên, index official/trial, nối lại upload | `github-release-backup` |
 
 - **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.
