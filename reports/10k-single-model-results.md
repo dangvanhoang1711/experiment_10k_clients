@@ -55,7 +55,7 @@ Bảng dưới làm tròn Macro F1 tới năm chữ số, theo view. Cột quan 
 | canperfl | global | 0.88410 | 0.87413 | 0.88089 |
 | tinyproto | client | 0.92564 | 0.92380 | 0.92440 |
 | tinyproto | client_proto | 0.90986 | 0.90643 | 0.90774 |
-| pfedes | client | 0.91071 | Chờ metric | 0.91255 |
+| pfedes | client | 0.91071 | 0.91259 | 0.91255 |
 | nilm | client | 0.92800 | 0.92582 | 0.92643 |
 | nilm | proxy | 0.87416 | 0.86858 | 0.87360 |
 | fedtgp | client | 0.92508 | 0.92278 | 0.92356 |
@@ -209,7 +209,7 @@ Bảng tổng hợp, lịch sử round và confusion matrix của các cấu hì
 | tabm | canperfl | 41 | 10 | [dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun v1](https://www.kaggle.com/code/dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/versions/1) |
 | tabm | canperfl | 43 | 10 | [ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun v1](https://www.kaggle.com/code/ttalgies/tabm-10k-fl-canperfl-s43-r10-checkpoint-rerun/versions/1) |
 
-Tám ref BERT thay thế có đủ hai rank R50 trên Release và là nguồn chính thức ([danh sách](10k-bert-official-checkpoint-overrides.csv)). 06/12: bảy ref đã audit đủ 10 metric từ confusion matrix (NILM s43, PerFed-SKD s43, pFedES s41/s43, TinyProto s42, V2X-HtFL s42/s43; ô trùng với gói CM 03/12 khớp tuyệt đối); pFedES s42 chờ metric. Bảng chi phí theo run giữ exact ref đã đo. [CSV BERT](../experiments/bert/results.csv).
+Tám ref BERT thay thế có đủ hai rank R50 trên Release và là nguồn chính thức ([danh sách](10k-bert-official-checkpoint-overrides.csv)). 06/12: các ref đã audit đủ 10 metric từ confusion matrix (NILM s43, PerFed-SKD s43, pFedES s41/s43, TinyProto s42, V2X-HtFL s42/s43; ô trùng với gói CM 03/12 khớp tuyệt đối) và pFedES s42 (06/12 06:30): đủ 8/8, bảng BERT 42/42. Bảng chi phí theo run giữ exact ref đã đo. [CSV BERT](../experiments/bert/results.csv).
 
 ## Trạng thái các phiên cũ
 

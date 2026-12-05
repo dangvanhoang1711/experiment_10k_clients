@@ -1,0 +1,2 @@
+backbone,method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+bert,pfedes,42,client,50,,,,,,,,,,,METRICS_PENDING,hoangdang1711/bert-10k-fl-pfedes-s42-resume-r27/2
