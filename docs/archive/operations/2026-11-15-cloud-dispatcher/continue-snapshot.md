@@ -383,7 +383,7 @@ Lần kiểm tiếp: xem worker log và epoch đã commit; nếu dừng budget t
 Kiểm: `python .claude/skills/kaggle-training-notebook/scripts/kaggle_as.py <acct> -- kaggle kernels status <acct>/<slug>`
 (API Kaggle chập chờn: status rỗng ⇒ thử lại). W&B: `wandb.Api().runs("21522798-uit/fl-dagsnet-veremi-v2")`.
 
-## Đã xong (30/10) — kết quả: [results](../../../research/results.md), chi phí: [cost](../../../research/cost.md)
+## Đã xong (30/10) — kết quả: [results](../../research/results-5k-dagsnet-20261104.md), chi phí: [cost](../../../research/cost.md)
 
 - 14 run FL 50 round + centralized 50 epoch + CANPerFL đã pull về `runs/pulls/<slug>/` (git-ignored, bỏ `state*.pt`) và audit
   PASS (đủ round, CMs, không NaN, HP đúng protocol). Bảng 10 metric tính lại từ CMs (`scripts/report.py`).

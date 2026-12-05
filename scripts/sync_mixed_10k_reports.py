@@ -34,7 +34,7 @@ def run_cm(row):
 def communication(rows):
     """MobiHet bytes are measured per round on every vehicle (results comm_* columns), not per backbone: write one
     `backbone=all` row per case = mean over its audited seeds; total_B_R50 includes the one-time bootstrap."""
-    path = REPORTS / "mixed-10k-communication.csv"
+    path = REPORTS / "10k-mixed-10k-communication.csv"
     table = [r for r in csv.DictReader(path.open()) if r["method"] != "mobihet"]
     fields = list(csv.DictReader(path.open()).fieldnames)
     for case in sorted({r["case"] for r in rows if r["method"] == "mobihet"}):

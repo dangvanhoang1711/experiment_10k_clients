@@ -42,7 +42,7 @@ Snapshot audit 07:38 +07, trước đợt push mới.
 | Training | 54 | 44 | 14 | 7 | 21 | 2 |
 | FLOP | 18 | 18 | 16 | — | 0 | 2 |
 
-- Lượt này thu thêm **Case2 pFedES seed 41 R50**. [Bảng R50 và byte](../../../reports/mixed-10k-results.csv) · [Bảng FLOP](../../../reports/mixed-10k-compute.csv).
+- Lượt này thu thêm **Case2 pFedES seed 41 R50**. [Bảng R50 và byte](../../../reports/10k-mixed-10k-results.csv) · [Bảng FLOP](../../../reports/10k-mixed-10k-compute.csv).
 - Ba phiên mới được audit tới biên đã ghi là Case3 FedTGP s42 R48, Case3 TinyProto s42 R28 và Case1 FedProto s41 R43.
   Bốn phiên đã biết là Case1 pFedES s42 R17, Case3 pFedES s42 R20, Case1 TinyProto s42 R21 và Case3 FedProto s41 R43.
   Audit kiểm history, CM, cấu hình và receipt của hai rank. Hash nội dung tensor checkpoint sẽ được kiểm khi có phiên nối.
@@ -81,7 +81,7 @@ Chờ một phiên nhả tài nguyên để cấp budget đủ cho lượt tiế
 
 - TinyProto Case2 s41/s43 đã pull 64/64 file mỗi kernel và audit PASS R50. FedTGP Case3 s42 nối từ R48
   pull 57/57 file và audit PASS R50. Tổng 17/54 lượt train audit R50.
-  [Bảng kết quả](../../../reports/mixed-10k-results.csv).
+  [Bảng kết quả](../../../reports/10k-mixed-10k-results.csv).
 - `minhtrit06/mix128-10k-case1-fedtgp-s41-a3/1` audit R25, tài khoản cha còn 0 giờ. Hai account mới nhả slot sau TinyProto Case2.
 
 | Lượt | Exact ref mới | Biên nối | Trạng thái khi push |
@@ -102,7 +102,7 @@ Job `mixed10k-20261123-collector` chạy `--collect-only`. Waiter `mixed10k-2026
   23 phiên audit được biên dưới R50, 4 lượt V2X-HtFL lỗi đã ghi ở trên.
 - Pull song song 64 luồng mỗi kernel. Case1 pFedES s42 `sampanh/mix128-10k-case1-pfedes-s42-a3-h2/1`
   audit R49. Case3 pFedES s42 `noopthinh/mix128-10k-case3-pfedes-s42-a3-h2/1` audit R50.
-  [CSV R50](../../../reports/mixed-10k-results.csv).
+  [CSV R50](../../../reports/10k-mixed-10k-results.csv).
 - Rà 53 ref single-model còn mở trong báo cáo nhánh main. Cả 27 owner thiếu credential local,
   nên trạng thái hiện tại chưa xác minh được. Receipt `runs/collected-10k/status-recheck.json`.
 

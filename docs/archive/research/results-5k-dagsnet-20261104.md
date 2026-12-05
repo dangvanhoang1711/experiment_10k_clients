@@ -1,12 +1,14 @@
 # Kết quả — 5.343 xe, DAGSNet W = 1, 50 round (04/11/2026)
 
+> Snapshot 04/11/2026 của bảng **5k** DAGSNet, chép sang repo 10k khi tách repo; không phải kết quả 10k. Bảng 10k: [experiments](../../../experiments/README.md).
+
 **MobiHet Stats bỏ proxy đạt macro-F1 0,8879 trên 9.347.679 dòng test.** Mỗi xe dùng model riêng chấm trên test của xe đó. FedAvg dùng một model chung và đạt 0,9042. APFed đạt 0,9119 với model riêng. Centralized gộp dữ liệu để train và đạt 0,9593 ở epoch 50.
 
 So với model private của MobiHet có proxy, Stats giảm macro-F1 0,0074, trong khi F1 trung bình theo xe giảm 0,0007, p10 tăng 0,0094 và F1 lớp timeDelay tăng từ 0,1159 lên 0,3400. Trên 2 T4, riêng round 50 mất 290,8 giây train với Stats so với 1.127,4 giây với proxy (giảm 74,2%, chưa tính eval). Mỗi xe gửi và nhận 197.184 byte mỗi chiều lúc khởi tạo Stats, sau đó truyền 0 byte mỗi round. FedAvg truyền tổng 159.468.800 byte/xe qua 50 round. [Run Stats](https://www.kaggle.com/code/hoangdang1711/mobihet-v4-stats-final-r50) · [Run có proxy](https://www.kaggle.com/code/minhiw/mobihet-v4-weighted-nowb-s2)
 
-Tính lại từ confusion matrix đã pull (`scripts/report.py runs/pulls/*/`), không chép từ log. Protocol: [protocol](protocol.md).
+Tính lại từ confusion matrix đã pull (`scripts/report.py runs/pulls/*/`), không chép từ log. Protocol: [protocol](../../research/protocol.md).
 Headline mỗi phương pháp = model được đánh giá theo luật của bài (global; model client trên test của chính nó; prototype cho
-FedProto/FedTGP). Byte = lên + xuống mỗi xe mỗi round. Một seed (42). Chi phí: [cost](cost.md).
+FedProto/FedTGP). Byte = lên + xuống mỗi xe mỗi round. Một seed (42). Chi phí: [cost](../../research/cost.md).
 
 Audit 30/10: mọi run đủ 50 round (CANPerFL: 10 epoch fine-tune sau FedAvg r50), không giá trị không hữu hạn, HP đúng protocol.
 

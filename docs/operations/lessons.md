@@ -1,5 +1,14 @@
 # Bài học vận hành MobiHet
 
+- 05/12 slot/kernel: dùng kernel registry của skill kaggle-push (`kernel_registry.py slots|active|show`), không quét status hàng loạt (Kaggle chặn 404 mọi status). [Chi tiết](../../../experiment/docs/operations/lessons.md).
+
+- 05/12: ghi metric BERT đã audit vào reports/10k-single-model-supplement-results.csv trước khi sinh bảng thí nghiệm. Sửa trực tiếp experiments/bert/results.csv sẽ bị experiments_status.py ghi đè. Lưu các dòng bị thay trong experiments/archive/superseded-20261205.
+
+
+- 05/12 BERT 10k eval R50. Upload NILM s43 đã xong nhưng ghi receipt lỗi vì `method` xuất hiện cả trong metadata đọc từ state và trong kwargs.
+  Khi nối job, kiểm dataset `ready` và kích thước hai file remote trước khi tạo lại receipt nguyên tử. Notebook kiểm SHA-256 hai rank trước khi load.
+  Chỉ đánh dấu kết quả hoàn tất khi có cả JSON và CM để tính lại 10 metric.
+
 - 02/12 probe FLOP DT 10k sau reboot. Dùng `runs/single-10k-cost/dataset` và chạy `core.data.validate_root`
   trước khi dựng panel. Bản local `runs/mixed-10k/dataset` có `clients.parquet` cho audit nhưng thiếu `split.json`.
 - 02/12 smoke MobiHet CUDA 10k: gọi thẳng mixed `Method.round(1)` với `grouped.TRAIN` mặc định dừng tại guard Q20,

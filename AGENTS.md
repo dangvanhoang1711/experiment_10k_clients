@@ -97,4 +97,4 @@ Trước khi làm, gọi skill khớp với việc; nhiều việc khớp nhiề
 | backup Git, restore, dọn ổ (bản đã xác minh trên Release thì xóa local, owner 04/12) | `repo-backup` |
 | chuyển backup lớn lên GitHub Releases, đặt tên, index official/trial, nối lại upload | `github-release-backup` |
 
-- **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.
+- **Kaggle kernel push** — use the `kaggle-push` skill of repo experiment (`~/project/experiment/.agents/skills/kaggle-push/SKILL.md`) and its guarded local entry points for kernel writes. Chọn account và xem kernel nào đang chạy ở đâu bằng kernel registry của skill đó (`kernel_registry.py slots|active|show`), không quét status hàng loạt.

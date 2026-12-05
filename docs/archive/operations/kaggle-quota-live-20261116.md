@@ -1,5 +1,7 @@
 # Quota Kaggle — live
 
+> Snapshot 16/11/2026, lỗi thời. Quota live: `kaggle_quota.py`; slot: kernel registry của skill kaggle-push.
+
 Kiểm tra: 16/11/2026 22:29 ICT. Giờ GPU còn = tổng − đã dùng − giữ chỗ, theo API tại thời điểm kiểm tra.
 
 | Account | Giờ GPU còn | RUNNING | QUEUED |

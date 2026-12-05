@@ -8,5 +8,5 @@ MobiHet L4 bỏ logit adjustment, seed 41/42/43. Mỗi thư mục giữ nguyên 
 | Mixed · 9 R50 | [Case 1](mixed-case1/results.csv), [Case 2](mixed-case2/results.csv), [Case 3](mixed-case3/results.csv) |
 
 - [Báo cáo single-model và cách tái lập](../../../reports/archive/mobihet-pre-dt/10k-single-model-mobihet.md).
-- [Snapshot mixed 54 endpoint](../../../reports/mixed-10k-results.csv) giữ 45 baseline và 9 MobiHet. Manifest checkpoint và Release tại [sổ backup](../../../docs/operations/backup.md).
+- [Snapshot mixed 54 endpoint](../../../reports/10k-mixed-10k-results.csv) giữ 45 baseline và 9 MobiHet. Manifest checkpoint và Release tại [sổ backup](../../../docs/operations/backup.md).
 - [MobiHet DT](../../../docs/operations/continue.md#mobihet-dt-10k--đợt-model-nhỏ-02122026-07).

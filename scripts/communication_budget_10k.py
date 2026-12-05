@@ -66,7 +66,7 @@ def calculate(support):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset_zip", type=Path)
-    parser.add_argument("--out", type=Path, default=ROOT/"reports/mixed-10k-communication.csv")
+    parser.add_argument("--out", type=Path, default=ROOT/"reports/10k-mixed-10k-communication.csv")
     args = parser.parse_args()
     rows = list(calculate(class_support(args.dataset_zip)))
     tmp = args.out.with_suffix(".tmp")

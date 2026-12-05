@@ -1,0 +1,3 @@
+backbone,method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+bert,v2x_htfl,42,client,50,,,,,,,,,,,METRICS_PENDING,voxuandatapply/bert-10k-fl-v2x-htfl-s42-resume-r22/1
+bert,v2x_htfl,42,client_proto,50,,,,,,,,,,,METRICS_PENDING,voxuandatapply/bert-10k-fl-v2x-htfl-s42-resume-r22/1

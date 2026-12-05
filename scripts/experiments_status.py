@@ -52,7 +52,7 @@ def history_results(directory, method, seed, ref, expected_round):
 def mixed_results():
     from sync_mixed_10k_reports import run_cm
 
-    for row in read_csv(REPORTS / "mixed-10k-results.csv"):
+    for row in read_csv(REPORTS / "10k-mixed-10k-results.csv"):
         if row["method"] == "mobihet":
             continue
         for result in history_results(run_cm(row).parent, row["method"], row["seed"], row["ref"], 50):
@@ -89,10 +89,10 @@ def render(scenarios, kind):
             continue
         name = f"mixed-{run['case']}" if kind == "mixed" else run["model"]
         planned[name][run["method"], str(run["seed"])] = run["rounds"]
-    prefix, scope = ("mixed-10k", "case") if kind == "mixed" else (SINGLE, "backbone")
+    prefix, scope = ("10k-mixed-10k", "case") if kind == "mixed" else (SINGLE, "backbone")
     cost = defaultdict(list)
     cost_fields = dict.fromkeys(("method", "seed", "source"))
-    for table, column in (("mixed-10k", "case"), (SINGLE, "backbone")):
+    for table, column in (("10k-mixed-10k", "case"), (SINGLE, "backbone")):
         for row in read_csv(REPORTS / f"{table}-compute.csv"):
             if row["method"] == "mobihet":
                 continue

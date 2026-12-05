@@ -135,7 +135,7 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 - Kiểm kê hoàn tất 80 exact version training. Liệt kê được output của 35 phiên.
   Có 17 phiên gặp lỗi xác thực hoặc timeout và 28 phiên thuộc 15 tài khoản hold.
   Phạm vi backup gồm cả checkpoint smoke đủ hai shard. [Bàn giao](continue.md#phục-hồi-tài-khoản--2511)
-- Job `mixed10k-checkpoint-backup-20261125` đang chạy. Đã xác minh **5 checkpoint
+- (25/11, đã kết thúc) Job `mixed10k-checkpoint-backup-20261125`. Đã xác minh **5 checkpoint
   của 3 phiên** trên DVC OneDrive. Case3 V2X-HtFL seed 42 R29 khớp cả hai SHA-256
   và đã đồng bộ. Case2 FedTGP seed 41 và 42 đã đồng bộ smoke R2 và training R50.
   Ghi nhận 5 phiên gặp lỗi khi tải hoặc xác minh trước thời điểm chốt.

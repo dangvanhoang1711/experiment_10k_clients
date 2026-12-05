@@ -63,12 +63,12 @@ Tính uplink, downlink và bootstrap theo byte của payload mô phỏng client�
 FedProto, FedTGP, TinyProto và V2X-HtFL tính uplink theo số lớp hiện diện ở từng client trên train + val.
 FedProto cộng 4 byte cho số mẫu của mỗi lớp. TinyProto đếm 13 tọa độ FP32 trên mỗi prototype.
 pFedES đếm 1.404 byte của proxy FP32 mỗi chiều trên mỗi client mỗi round, tương đương 1.404.421.200 byte cho R50.
-[CSV chi phí truyền thông của năm baseline](../../reports/mixed-10k-communication.csv) chứa toàn bộ ba case,
+[CSV chi phí truyền thông của năm baseline](../../reports/10k-mixed-10k-communication.csv) chứa toàn bộ ba case,
 gộp theo case và theo backbone. Script [tính lại từ dataset Kaggle](../../scripts/communication_budget_10k.py)
 kiểm hash bốn sidecar và đối chiếu số mẫu train, val của từng client trước khi ghi bảng.
 MobiHet không tính trước được: byte đo mỗi round trên mọi xe (`bytes_up`, `bytes_down`), cộng bootstrap một lần.
 CSV có một dòng `mobihet,all` mỗi case (trung bình các seed đã audit; `total_B_R50` gồm bootstrap), sinh bằng
-`scripts/sync_mixed_10k_reports.py`; số từng seed ở cột `comm_*` của [kết quả R50](../../reports/mixed-10k-results.csv).
+`scripts/sync_mixed_10k_reports.py`; số từng seed ở cột `comm_*` của [kết quả R50](../../reports/10k-mixed-10k-results.csv).
 MobiHet đọc độ dài packet đã mã hóa ở bootstrap và từng round. Kết quả loại chi phí chấm điểm, checkpoint, Kaggle và W&B.
 
 [Tiến độ và kết quả](../operations/continue.md#mixed-case-10003-client)

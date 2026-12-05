@@ -21,7 +21,7 @@ IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5
 
 def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="a3", *,
           count=False, parent=None, session=1, parent_urls=None, frozen_source=None,
-          cnn_loss_scale=None, stop_after=50):
+          cnn_loss_scale=None, stop_after=50, count_group_rows=4096):
     mapping = load_assignment(ASSIGNMENTS, case)
     if pilot and count or (parent is None) != (session == 1) or parent and (pilot or count):
         raise ValueError("Choose one notebook role and pass a parent only for a training continuation")
@@ -169,7 +169,7 @@ cmd = [sys.executable, "scripts/compute/total_compute.py", "count", str(work/"fl
        "--repo", str(root), "--", *{cli!r}, "--out", str(out), "--stop-after", "2", "--max-hours", "0",
        "--clients", ",".join(str(c) for c in sorted(panel))]
 if manifest["method"] != "mobihet":
-    cmd += ["--group-rows", "4096"]
+    cmd += ["--group-rows", "{count_group_rows}"]
 subprocess.run(cmd, cwd=root, check=True)
 status = json.loads((out/"RUN_STATUS.json").read_text())
 assert status["last_round"] == 2

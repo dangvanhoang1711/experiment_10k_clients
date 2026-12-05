@@ -1,0 +1,3 @@
+backbone,method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+bert,nilm,43,client,50,,,,,,,,,,,METRICS_PENDING,minhiw/bert-10k-fl-nilm-s43-resume-r31/1
+bert,nilm,43,proxy,50,,,,,,,,,,,METRICS_PENDING,minhiw/bert-10k-fl-nilm-s43-resume-r31/1

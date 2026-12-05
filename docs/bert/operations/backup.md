@@ -15,7 +15,7 @@ Lịch sử các lô/cleanup/hash: [snapshot](../../archive/bert/operations-2026
 - `artifacts/baseline-pulls.dvc`: baseline session đã backup trước pFedES41p4 cuối.
 - `artifacts/t3-pulls.dvc`: T3 BERT, state/provenance.
 - `artifacts/research-evidence-20261116.dvc`: audit/report/source receipts đã đóng tại thời điểm backup.
-- Output/receipt pFedES41p4 mới đang collect/audit; **chưa xác minh backup cho phần mới**.
+- (16/11) Output/receipt pFedES41p4 lúc đó còn collect/audit; trạng thái backup BERT hiện hành ở [sổ backup chung](../../operations/backup.md) và [bàn giao](../../operations/continue.md).
 
 Ngày 26/11 đã xác minh các blob BERT trong kho chung của repo `experiment`.
 Lần xác minh trước khi gộp ngày 16/11/2026 lúc 16:57:46 +07 dùng `dvc status -c` cho các target trong

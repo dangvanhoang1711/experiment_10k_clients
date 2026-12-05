@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+pfedes,43,client,50,,,,,,,,,,,CHECKPOINT_PENDING,onphct/bert-10k-fl-pfedes-s43-resume1/1

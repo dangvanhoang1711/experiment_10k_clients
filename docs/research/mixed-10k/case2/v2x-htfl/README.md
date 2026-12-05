@@ -13,6 +13,6 @@ Biên checkpoint và trạng thái audit theo exact version nằm trong `runs/mi
 
 ## Kết quả
 
-Lọc cột `case` và `method` trong [CSV R50](../../../../../reports/mixed-10k-results.csv),
-[CSV FLOP](../../../../../reports/mixed-10k-compute.csv) và [CSV byte](../../../../../reports/mixed-10k-communication.csv).
+Lọc cột `case` và `method` trong [CSV R50](../../../../../reports/10k-mixed-10k-results.csv),
+[CSV FLOP](../../../../../reports/10k-mixed-10k-compute.csv) và [CSV byte](../../../../../reports/10k-mixed-10k-communication.csv).
 History đã audit chứa đủ 10 metric mỗi round trong output `training/rounds.jsonl` của exact version.
