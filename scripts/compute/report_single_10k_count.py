@@ -23,6 +23,7 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parents[2]
 PHASES = ("preprocessing", "bootstrap", "r1.train", "r1.round_other", "r2.train", "r2.round_other", "r1.eval", "r2.eval")
 CONV = ("formula", "arithmetic_estimate", "element_work")
+GROUP_ROWS = 4096
 BACKBONES = ("dagsnet", "bert", "cnn-bigru-attention", "mlp", "tabm", "sae")
 
 
@@ -46,7 +47,7 @@ def audit(trace, job, manifest, train):
     assert argv[argv.index(stop) + 1] == "2" and argv[argv.index("--rounds") + 1] == (
         "10" if method == "canperfl" else "50"), job
     sets = argv[argv.index("--set") + 1:]
-    assert "group_rows=4096" in sets and "seed=42" in sets, job
+    assert f"group_rows={GROUP_ROWS}" in sets and "seed=42" in sets, job
     if method == "mobihet":
         assert "la_mode=off" in sets, job
     assert trace["detail"] and all(r["operations"] >= 0 for r in trace["detail"])
@@ -65,7 +66,10 @@ def main():
     ap.add_argument("pulls", nargs="+", type=Path)
     ap.add_argument("--expect", type=int, default=90)
     ap.add_argument("--out", type=Path, default=ROOT/"reports/10k-single-model-compute.csv")
+    ap.add_argument("--group-rows", type=int, default=4096, help="64 = g1 recount (06/12)")
     a = ap.parse_args()
+    global GROUP_ROWS
+    GROUP_ROWS = a.group_rows
     found = {}
     for pull in a.pulls:
         manifest = json.loads((pull/"experiment_manifest.json").read_text())

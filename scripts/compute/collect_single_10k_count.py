@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT/"runs/single-10k-cost"
 SKILL = ROOT/".agents/skills/kaggle-training-notebook/scripts"
 AS = [sys.executable, str(SKILL/"kaggle_as.py")]
+REPORT_ARGS = []
 FILTER = r"^(clients\.parquet|experiment_manifest\.json|source_manifest\.json|COUNT_STATUS\.json|queue-gpu\d\.log|compute/.*\.count\.json)$"
 
 
@@ -71,7 +72,7 @@ def once():
         write(RUN/"collection.json", collection)
     pulls = [Path(e["path"]) for e in collection.values() if e.get("pulled")]
     if pulls:
-        r = subprocess.run([sys.executable, str(ROOT/"scripts/compute/report_single_10k_count.py"), *map(str, pulls)],
+        r = subprocess.run([sys.executable, str(ROOT/"scripts/compute/report_single_10k_count.py"), *map(str, pulls), *REPORT_ARGS],
                            cwd=ROOT, capture_output=True, text=True)
         print(time.strftime("%F %T"), "REPORT", (r.stdout + r.stderr).strip().splitlines()[-1:], flush=True)
         if r.returncode == 0:
@@ -81,9 +82,13 @@ def once():
 
 
 def main():
+    global RUN, REPORT_ARGS
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--loop", type=int, default=0)
+    ap.add_argument("--run", type=Path, default=ROOT/"runs/single-10k-cost", help="g1 recount: runs/single-10k-cost-g1")
+    ap.add_argument("--report-args", default="", help="extra report args, e.g. '--group-rows 64 --expect 84 --out ...'")
     a = ap.parse_args()
+    RUN, REPORT_ARGS = a.run, a.report_args.split()
     while not once() and a.loop:
         time.sleep(a.loop)
 

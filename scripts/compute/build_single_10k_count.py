@@ -52,7 +52,7 @@ def split(names):
     return gpu
 
 
-def build(owner, backbone, hours, names=None, revision="c1"):
+def build(owner, backbone, hours, names=None, revision="c1", group_rows=4096, job_timeout=5400):
     known = [j[0] for j in jobs()]
     names = names or [n for n in known if n.startswith(backbone + "-") and method_of(n) != "mobihet"]
     assert names and set(names) <= set(known), sorted(set(names) - set(known))
@@ -67,7 +67,7 @@ def build(owner, backbone, hours, names=None, revision="c1"):
     queues = split(names)
     manifest = dict(role="single-10k-flops", backbone=backbone, jobs=names, gpu_queues=queues, dataset=DATASET,
                     panel=ids, panel_sha256=hashlib.sha256(json.dumps(ids).encode()).hexdigest(),
-                    sets=["group_rows=4096", "seed=42"], rounds=2, source_hashes=hashes, source_sha256=total.hexdigest())
+                    sets=[f"group_rows={group_rows}", "seed=42"], rounds=2, job_timeout=job_timeout, source_hashes=hashes, source_sha256=total.hexdigest())
     payload = base64.b64encode(gzip.compress(json.dumps(source, ensure_ascii=False).encode(), mtime=0)).decode("ascii")
     setup = '''import hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
@@ -109,6 +109,7 @@ for gpu, names in enumerate(manifest["gpu_queues"]):
     if not names:
         continue
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "V4_NPY": "/kaggle/temp/panel-npy", "PYTHONPATH": str(root),
+           "COUNT_GROUP_ROWS": manifest["sets"][0].split("=")[1], "COUNT_TIMEOUT": str(manifest["job_timeout"]),
            "MOBIHET_RECOVERY_DIR": f"/kaggle/temp/mh-recovery-gpu{gpu}"}
     log = open(work/f"queue-gpu{gpu}.log", "w")
     procs.append(subprocess.Popen([sys.executable, "scripts/compute/single_10k_count.py", "--out", str(out),
@@ -155,5 +156,8 @@ if __name__ == "__main__":
     ap.add_argument("--hours", type=float, default=8)
     ap.add_argument("--jobs", default="")
     ap.add_argument("--revision", default="c1")
+    ap.add_argument("--group-rows", type=int, default=4096, help="64 = one client per grouped step (g1 recount 06/12)")
+    ap.add_argument("--job-timeout", type=int, default=5400)
     a = ap.parse_args()
-    print(json.dumps(build(a.owner, a.backbone, a.hours, [j for j in a.jobs.split(",") if j], a.revision), indent=2))
+    print(json.dumps(build(a.owner, a.backbone, a.hours, [j for j in a.jobs.split(",") if j], a.revision, a.group_rows,
+                           a.job_timeout), indent=2))

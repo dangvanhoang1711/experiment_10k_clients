@@ -22,7 +22,7 @@ PY = sys.executable
 BASE = ["fedavg", "fedprox", "afpha", "fd_ids", "lwfednids", "pfedes", "fedproto", "fedtgp", "tinyproto", "nilm",
         "perfedskd", "apfed", "v2x_htfl", "canperfl"]
 BACKBONES = ["dagsnet", "bert", "cnn-bigru-attention", "mlp", "tabm", "sae"]
-SETS = ["group_rows=4096", "seed=42"]
+SETS = [f"group_rows={os.environ.get('COUNT_GROUP_ROWS', '4096')}", "seed=42"]   # 06/12 g1 recount: COUNT_GROUP_ROWS=64
 
 
 def panel(clients_parquet, n=200):
@@ -81,7 +81,7 @@ def cmd(base, out, sets):
 
 def count(res, repo, clients, argv, log):
     with open(log, "w") as f:
-        return subprocess.run(["timeout", "5400", PY, str(ROOT/"scripts/compute/total_compute.py"), "count", str(res),
+        return subprocess.run(["timeout", os.environ.get("COUNT_TIMEOUT", "5400"), PY, str(ROOT/"scripts/compute/total_compute.py"), "count", str(res),
                                "--repo", str(repo), "--clients", ",".join(map(str, clients)), "--", *argv],
                               cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
 

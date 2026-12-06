@@ -37,11 +37,16 @@ def exists(owner, ref):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    global LEDGER
     ap.add_argument("assign", nargs="+", help="backbone=owner")
     ap.add_argument("--hours", type=float, default=9)
     ap.add_argument("--jobs", default="", help="comma-separated job names (default: the backbone's 14 baselines)")
     ap.add_argument("--revision", default="c1")
+    ap.add_argument("--group-rows", type=int, default=4096, help="64 = g1 recount (06/12)")
+    ap.add_argument("--job-timeout", type=int, default=5400)
+    ap.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args()
+    LEDGER = a.ledger
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else []
     for item in a.assign:
@@ -50,7 +55,7 @@ def main():
         if any(j["slug"] == slug and j.get("version") for j in ledger):
             print("SKIP already submitted", slug, flush=True)
             continue
-        job = build(owner, backbone, a.hours, [j for j in a.jobs.split(",") if j], a.revision)
+        job = build(owner, backbone, a.hours, [j for j in a.jobs.split(",") if j], a.revision, a.group_rows, a.job_timeout)
         job["state"] = "reserved"
         ledger.append(job)
         k.write(LEDGER, ledger)
