@@ -1,0 +1,22 @@
+project,name,ref,round,kind,release,files,bytes,backup,evidence
+10k,10k-bert-dt-s41-r049,outlookcheck/bittern-colonnade/1,49,session end,checkpoints-10k-mobihet-dt-v1,4,3268512585,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-bert-dt-s41-r049.json
+10k,10k-cnn-bigru-attention-dt-s42-r001-r049-history,chuchimnon/starling-barometer/1,1,history,checkpoints-10k-mobihet-dt-v1,1,195338240,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-cnn-bigru-attention-dt-s42-r001-r049-history.json
+10k,10k-dagsnet-dt-s42-r001-r049-history,thuyanh316/sandpiper-outlook/1,1,history,checkpoints-10k-mobihet-dt-v1,1,234024960,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-dagsnet-dt-s42-r001-r049-history.json
+10k,10k-mixed-case1-dt-s42-r042,hunhtnduytn/yarrow-causey/1,42,session end,checkpoints-10k-mobihet-dt-v1,5,8623242038,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mixed-case1-dt-s42-r042.json
+10k,10k-mlp-dt-s41-r050-local-history,odixe0502/magpie-trellis/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mlp-dt-s41-r050-local-history.json
+10k,10k-mlp-dt-s42-r050-local-history,minhtrit06/hawthorn-delta/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mlp-dt-s42-r050-local-history.json
+10k,10k-mlp-dt-s43-r050-local-history,khunglongtrex/brisket-meridian/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mlp-dt-s43-r050-local-history.json
+10k,10k-sae-dt-s41-r050-local-history,khanhmay0304/cotton-hummock/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-sae-dt-s41-r050-local-history.json
+10k,10k-sae-dt-s42-r050-local-history,khunglongtrex/clover-obelisk/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-sae-dt-s42-r050-local-history.json
+10k,10k-sae-dt-s43-r050-local-history,khunglongtrex/pumice-stairwell/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4823040,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-sae-dt-s43-r050-local-history.json
+10k,10k-tabm-dt-s41-r050-local-history,khunglongtrex/fernbank-overture/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4177920,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-tabm-dt-s41-r050-local-history.json
+10k,10k-tabm-dt-s42-r050-local-history,thuyanh316/spindle-ravine/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4177920,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-tabm-dt-s42-r050-local-history.json
+10k,10k-tabm-dt-s43-r050-local-history,thuyanh316/cliffside-morrow/1,50,history,checkpoints-10k-mobihet-dt-v1,1,4177920,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-tabm-dt-s43-r050-local-history.json
+10k,10k-bert-apfed-s43-r035-parent,,35,parent (ORICO archive),archive-10k-orico-20261204,1,2327971416,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-mobihet-s41-r048-parent,,48,parent (ORICO archive),archive-10k-orico-20261204,2,7929071811,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent,,43,parent (ORICO archive),archive-10k-orico-20261204,2,8430028511,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-v2x-htfl-s42-r046-move1219-h2-parent,,46,parent (ORICO archive),archive-10k-orico-20261204,2,8429448186,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-v2x-htfl-s42-r049-h3-parent,,49,parent (ORICO archive),archive-10k-orico-20261204,2,8429573683,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-v2x-htfl-s43-r041-recover1125-parent,,41,parent (ORICO archive),archive-10k-orico-20261204,2,9125860962,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case3-fedproto-s41-r043-parent,,43,parent (ORICO archive),archive-10k-orico-20261204,2,5168275168,VERIFIED,"live asset, archive 04/12"
+10k,10k-mixed-case1-dt-s42-r043,khunglongtrex/teasel-causeway/1,43,session end,,,,LOST,account dropped before pull; chain replaced by yarrow-causey -> causey-moorland1

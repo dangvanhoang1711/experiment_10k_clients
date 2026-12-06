@@ -11,6 +11,10 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 - **10k: 328/333 VERIFIED**; 5 ô DT bổ sung còn train/chờ collect (BERT s41/s43, mixed1 s41/s43, mixed3 s43). BERT dùng ref
   chính thức thay thế ([overrides](../../reports/10k-bert-official-checkpoint-overrides.csv)).
 
+- **Checkpoint trung gian:** [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **20/21 VERIFIED**; 1 mất:
+  mixed1 s42 R43 `khunglongtrex/teasel-causeway/1` (account bị khóa trước khi pull; chuỗi đã thay bằng yarrow-causey → causey-moorland1).
+  Driver `remaining-dec05.py` tự backup state cuối phiên (`NEEDS_CONTINUATION`) lên `checkpoints-10k-mobihet-dt-v1` trước khi nối.
+
 ## GitHub Release và DVC — 02/12/2026 (+07)
 
 - Đã xác minh GitHub Release Mixed có 54/54 cặp R50, CSV 54 hàng và ZIP nguyên vẹn. Chỉ mục mixed-10k-checkpoint-index-replay20261130.json.
