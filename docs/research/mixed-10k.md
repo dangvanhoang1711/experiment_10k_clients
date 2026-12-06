@@ -28,7 +28,7 @@ Bản L4 còn LA (`mobihet_l4`) đã bị xóa khỏi `reports/`, `runs/` và le
 ## Đối chiếu với experiment
 
 Hai runner giữ batch 64, cosine 50 round (LR 1e-3 → 1e-5), AdamW weight decay 1e-4, clip 1 và packing train 8.192 dòng
-cho baseline hoặc 4.096 cho L4. Probe FLOP dùng packing 4.096. Ba case giữ tập backbone tương ứng.
+cho baseline hoặc 4.096 cho L4. Probe FLOP baseline dùng một client mỗi bước grouped (`group_rows` 64, đếm lại 06/12, đệm < 1 %; bản 4.096 cũ ở `reports/archive/10k-mixed-10k-compute-g4096.csv`). Ba case giữ tập backbone tương ứng.
 Đối chiếu config L4 Case2 seed 42 cho thấy 52 khóa HP chung khớp từng giá trị. Config 10k ghi thêm `eval_rows=32768`.
 Các lượt 10k ở đây gồm L4 đầy đủ và năm baseline dị thể. So với L4 đầy đủ cùng case/seed của experiment khi đánh giá thay đổi quy mô.
 A1–A4 ở experiment phục vụ phép so sánh ablation trong cùng phân hoạch.
