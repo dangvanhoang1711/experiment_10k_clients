@@ -1,4 +1,4 @@
-# Bàn giao VeReMi 10k — 06/12/2026 12:00 (+07)
+# Bàn giao VeReMi 10k — 06/12/2026 16:30 (+07)
 
 Trạng thái sống của cả 5k và 10k nằm ở **[bàn giao chung](../../../experiment/docs/operations/continue.md)**: DT bổ sung 15 ô,
 tám ô BERT metric, job nền, quy tắc push và kernel registry. File này chỉ giữ phần riêng của 10k còn hiệu lực.
@@ -14,13 +14,15 @@ Lịch sử đến 05/12: [snapshot trước khi rút gọn](../archive/continue
 
 ## Còn mở (chi tiết ở bàn giao chung)
 
-- DT bổ sung: 15/15 đã push, **11 PASS R50** (06/12 14:10, tắt máy); mixed1 s41 phiên 2 `sunny070306/savanna-moorland1/1` RUNNING, mixed1 s43 dừng R42 (state trên
-  Release, driver tự nối khi chạy lại), còn, BERT s43 (RUNNING),
-  BERT s41 phiên 2 qua relay `minhtriethihi/bittern-quayside/1` (RUNNING; bản heykewtiie đã hủy). Driver `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py`
-  pull state + `models/` về ORICO `experiment-data/experiment_10k_clients/dt-remaining-pulls/`, backup Release `checkpoints-10k-mobihet-dt-v1`.
+- DT bổ sung: **12/15 PASS R50** (06/12 15:00). Đang chạy: mixed1 s41 `sunny070306/savanna-moorland1/1`, mixed1 s43 phiên nối
+  `takids1909/gentian-moorland1/1` (từ R42), BERT s43 phiên nối `khanhmay0304/pergola-moorland1/1` (từ R48). Driver
+  `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py` pull state + `models/` về ORICO `experiment-data/experiment_10k_clients/dt-remaining-pulls/`,
+  backup Release `checkpoints-10k-mobihet-dt-v1`; đủ 15 → `report-final.py --remaining`.
 - BERT metric xong (42/42): `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
-- FLOP mixed g1 (1 client/bước): `runs/mixed-10k-compute-g1-dec05/build_push_collect.py`; DT mixed cần override `group_rows` (chưa làm).
-- Đổi tên `reports/10k-mixed-10k-*.csv` và 5 release đã xác minh; chưa commit.
+- FLOP mixed g1 (1 client/bước): 13/15 baseline đã thay trong `reports/10k-mixed-10k-compute.csv` (06/12, `publish.py`); V2X-HtFL case1/3
+  đếm lại từ source a4 (`hiulhuy/…case1…g1a4-flops/1`, `datninhz/…case3…g1a4-flops/1`), collector `build_push_collect.py`.
+  **Chưa làm:** FLOP DT mixed-case2 10k vẫn ở packing cũ (cần override `group_rows` 64); FLOP DT cho các ô DT bổ sung
+  (DAGSNet, BERT, CNN-BiGRU, mixed1, mixed3) chưa đo — `reports/10k-mobihet-dt-compute.csv` chỉ có MLP, SAE, TabM, mixed-case2.
 
 ## Dọn kernel local — 05/12 19:55
 
