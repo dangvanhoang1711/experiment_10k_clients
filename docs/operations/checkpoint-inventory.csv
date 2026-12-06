@@ -322,7 +322,7 @@ project,scenario,method,seed,round,ref,release,files,bytes,backup,evidence
 10k,mixed-case2,DT,43,50,khanhmay0304/juniper-copsework/1,checkpoints-10k-mobihet-dt-v1,3,891844417,VERIFIED,release-receipts/10k-mixed-case2-dt-s43-r050-manifest.json
 10k,mixed-case3,DT,41,50,odixe0502/marjoram-ridge/1,checkpoints-10k-mobihet-dt-v1,5,5766719896,VERIFIED,release-receipts-dec05/10k-mixed-case3-dt-s41-r050.json
 10k,mixed-case3,DT,42,50,huygia1611/honeysuckle-promenade/1,checkpoints-10k-mobihet-dt-v1,5,5766720345,VERIFIED,release-receipts-dec05/10k-mixed-case3-dt-s42-r050.json
-10k,mixed-case3,DT,43,,,,,,TRAINING_OR_COLLECTING,runs/mobihet-dt-single-10k-20261202/remaining-dec05.py
+10k,mixed-case3,DT,43,50,minhtrit06/betony-palazzo/1,checkpoints-10k-mobihet-dt-v1,5,5766719854,VERIFIED,release-receipts-dec05/10k-mixed-case3-dt-s43-r050.json
 10k,mlp,DT,41,50,odixe0502/magpie-trellis/1,checkpoints-10k-mobihet-dt-v1,3,487204603,VERIFIED,release-receipts/10k-mlp-dt-s41-r050-manifest.json
 10k,mlp,DT,42,50,minhtrit06/hawthorn-delta/1,checkpoints-10k-mobihet-dt-v1,3,487119981,VERIFIED,release-receipts/10k-mlp-dt-s42-r050-manifest.json
 10k,mlp,DT,43,50,khunglongtrex/brisket-meridian/1,checkpoints-10k-mobihet-dt-v1,3,487182068,VERIFIED,release-receipts/10k-mlp-dt-s43-r050-manifest.json
