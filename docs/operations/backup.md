@@ -11,7 +11,7 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 - **10k: 329/333 VERIFIED**; 4 ô DT bổ sung còn train (BERT s41/s43, mixed1 s41/s43). BERT dùng ref
   chính thức thay thế ([overrides](../../reports/10k-bert-official-checkpoint-overrides.csv)).
 
-- **Checkpoint trung gian:** [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **20/21 VERIFIED**; 1 mất:
+- **Checkpoint trung gian:** [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **22/23 VERIFIED**; 1 mất:
   mixed1 s42 R43 `khunglongtrex/teasel-causeway/1` (account bị khóa trước khi pull; chuỗi đã thay bằng yarrow-causey → causey-moorland1).
   Driver `remaining-dec05.py` tự backup state cuối phiên (`NEEDS_CONTINUATION`) lên `checkpoints-10k-mobihet-dt-v1` trước khi nối.
 
