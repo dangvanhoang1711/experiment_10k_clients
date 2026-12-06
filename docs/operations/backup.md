@@ -3,6 +3,14 @@
 Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
 exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
 
+## Danh sách checkpoint chính thức — 06/12/2026 13:30 (+07)
+
+[checkpoint-inventory.csv](checkpoint-inventory.csv), sinh bằng `python scripts/checkpoint_inventory.py` trong repo experiment
+(cùng quy tắc `VERIFIED`: mọi phần còn trên Release đúng kích thước + SHA-256, hoặc asset bằng chứng audit 03/12 còn sống).
+
+- **10k: 328/333 VERIFIED**; 5 ô DT bổ sung còn train/chờ collect (BERT s41/s43, mixed1 s41/s43, mixed3 s43). BERT dùng ref
+  chính thức thay thế ([overrides](../../reports/10k-bert-official-checkpoint-overrides.csv)).
+
 ## GitHub Release và DVC — 02/12/2026 (+07)
 
 - Đã xác minh GitHub Release Mixed có 54/54 cặp R50, CSV 54 hàng và ZIP nguyên vẹn. Chỉ mục mixed-10k-checkpoint-index-replay20261130.json.

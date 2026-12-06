@@ -14,7 +14,7 @@ Lịch sử đến 05/12: [snapshot trước khi rút gọn](../archive/continue
 
 ## Còn mở (chi tiết ở bàn giao chung)
 
-- DT bổ sung: 15/15 đã push, **9 PASS R50** (06/12 12:00); còn DAGSNet s43, mixed3 s43 (chờ collect), mixed1 s41/s43, BERT s43 (RUNNING),
+- DT bổ sung: 15/15 đã push, **10 PASS R50** (06/12 13:30); còn mixed3 s43 (chờ collect), mixed1 s41/s43, BERT s43 (RUNNING),
   BERT s41 phiên 2 qua relay `heykewtiie/bittern-relayhouse/1` (QUEUED). Driver `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py`
   pull state + `models/` về ORICO `experiment-data/experiment_10k_clients/dt-remaining-pulls/`, backup Release `checkpoints-10k-mobihet-dt-v1`.
 - BERT metric xong (42/42): `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
