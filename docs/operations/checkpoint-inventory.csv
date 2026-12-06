@@ -305,7 +305,7 @@ project,scenario,method,seed,round,ref,release,files,bytes,backup,evidence
 10k,tabm,v2x_htfl,41,50,iamabighotdog/tabm-10k-fl-v2x-htfl-s41/1,checkpoints-10k-tabm-v1,,,VERIFIED,checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json
 10k,tabm,v2x_htfl,42,50,nguyntngquckhnh/tabm-10k-fl-v2x-htfl-s42/1,checkpoints-10k-tabm-v1,,,VERIFIED,checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json
 10k,tabm,v2x_htfl,43,50,luciadang/tabm-10k-fl-v2x-htfl-s43/1,checkpoints-10k-tabm-v1,,,VERIFIED,checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json
-10k,bert,DT,41,,,,,,TRAINING_OR_COLLECTING,runs/mobihet-dt-single-10k-20261202/remaining-dec05.py
+10k,bert,DT,41,50,minhtriethihi/bittern-quayside/1,checkpoints-10k-mobihet-dt-v1,4,3268514135,VERIFIED,release-receipts-dec05/10k-bert-dt-s41-r050.json
 10k,bert,DT,42,50,minhtrit06/bullfinch-clearing/1,checkpoints-10k-mobihet-dt-v1,4,3268514071,VERIFIED,release-receipts-dec05/10k-bert-dt-s42-r050.json
 10k,bert,DT,43,,,,,,TRAINING_OR_COLLECTING,runs/mobihet-dt-single-10k-20261202/remaining-dec05.py
 10k,cnn-bigru-attention,DT,41,50,takids1909/mallard-embankment/1,checkpoints-10k-mobihet-dt-v1,4,4890454341,VERIFIED,release-receipts-dec05/10k-cnn-bigru-attention-dt-s41-r050.json

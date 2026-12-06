@@ -1,5 +1,6 @@
 project,name,ref,round,kind,release,files,bytes,backup,evidence
 10k,10k-bert-dt-s41-r049,outlookcheck/bittern-colonnade/1,49,session end,checkpoints-10k-mobihet-dt-v1,4,3268512585,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-bert-dt-s41-r049.json
+10k,10k-bert-dt-s43-r048,khanhmay0304/shelduck-pergola/1,48,session end,checkpoints-10k-mobihet-dt-v1,4,3268510944,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-bert-dt-s43-r048.json
 10k,10k-cnn-bigru-attention-dt-s42-r001-r049-history,chuchimnon/starling-barometer/1,1,history,checkpoints-10k-mobihet-dt-v1,1,195338240,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-cnn-bigru-attention-dt-s42-r001-r049-history.json
 10k,10k-dagsnet-dt-s42-r001-r049-history,thuyanh316/sandpiper-outlook/1,1,history,checkpoints-10k-mobihet-dt-v1,1,234024960,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-dagsnet-dt-s42-r001-r049-history.json
 10k,10k-mixed-case1-dt-s41-r044,sunny070306/cress-savanna/1,44,session end,checkpoints-10k-mobihet-dt-v1,5,8623255538,VERIFIED,runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mixed-case1-dt-s41-r044.json
