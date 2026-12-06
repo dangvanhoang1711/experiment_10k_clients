@@ -9,7 +9,7 @@ DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 
 Ba mixed case có **45/45 endpoint baseline R50**. Snapshot GitHub Release gồm 54 endpoint (45 baseline + 9 MobiHet L4), đủ hai rank. [Bàn giao hiện hành](docs/operations/continue.md).
 
-Single-model có **244/252 baseline với metric chính thức** (cộng mixed: 289/297). Tám ô BERT có checkpoint thay thế R50, đang chấm metric chuẩn (18:30: 2/8 đã push). DT bổ sung 15 ô: đủ 15 đã push, 3 PASS. [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md). MobiHet DT model nhỏ đủ 12/12 R50 đã audit. [Bảng baseline](reports/10k-single-model-results.md) · [Chi phí single-model và phạm vi đo](docs/research/single-10k-cost.md).
+Single-model **252/252 baseline có metric chính thức** (cộng mixed: 297/297). MobiHet (phiên bản DT) **27/27 R50** đã audit, checkpoint 333/333 ô chính thức VERIFIED (06/12). [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md). [Bảng baseline](reports/10k-single-model-results.md) · [Chi phí single-model và phạm vi đo](docs/research/single-10k-cost.md).
 
 [Sổ backup](docs/operations/backup.md) giữ các biên nhận GitHub Release và DVC.
 

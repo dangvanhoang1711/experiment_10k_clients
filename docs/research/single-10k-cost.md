@@ -39,9 +39,26 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
 
 ## MobiHet DT
 
-Đủ 12/12 R50 đã audit. Byte truyền thông là trung bình ba seed, tính bootstrap và payload hai chiều trong 50 round.
+**Kết quả đủ 27/27 R50 đã audit (9 kịch bản × 3 seed, 06/12).** Checkpoint R50 của cả 27 ô VERIFIED trên Release
+`checkpoints-10k-mobihet-dt-v1`.
+
+| Kịch bản | View | Accuracy (TB 3 seed) | F1 macro (TB 3 seed) |
+|---|---|---:|---:|
+| dagsnet | private | 0.9387 | 0.9320 |
+| bert | private | 0.9567 | 0.9497 |
+| cnn-bigru-attention | private | 0.9268 | 0.8888 |
+| tabm | private | 0.9384 | 0.9143 |
+| sae | private | 0.8763 | 0.7921 |
+| mlp | private | 0.9459 | 0.9300 |
+| mixed-case1 | client | 0.9419 | 0.9244 |
+| mixed-case2 | client | 0.9396 | 0.9199 |
+| mixed-case3 | client | 0.9407 | 0.9224 |
+
+Byte truyền thông là trung bình ba seed, tính bootstrap và payload hai chiều trong 50 round.
 FLOP lấy source frozen của seed 42. Harness dùng panel 200 subclient đã khóa cùng đối chứng, đếm eager trên RTX 3050.
 Chi phí R50 bằng bootstrap + R1 + 49 × R2, tách preprocessing và evaluation. CSV có thêm ước lượng toàn 10k theo tỷ lệ số dòng train.
+
+FLOP dưới đây là bản đo cũ (packing 4096, chỉ 4 kịch bản); bản đo lại theo cấu hình chung g1 cho cả 9 kịch bản đang chạy.
 
 | Kịch bản | TFLOP R50 trên panel | So đối chứng | kB/subclient R50 |
 |---|---:|---:|---:|

@@ -7,17 +7,14 @@ Lịch sử đến 05/12: [snapshot trước khi rút gọn](../archive/continue
 ## Đã chốt
 
 - Mixed 54/54 endpoint R50 (45 baseline + 9 MobiHet L4), đủ hai rank trên Release. [Bảng theo kịch bản](../../experiments/README.md) · [Sổ backup](backup.md).
-- MobiHet DT model nhỏ (TabM, SAE, MLP, mixed case2 × 3 seed) **12/12 PASS R50**. [CSV](../../reports/10k-mobihet-dt-results.csv) ·
+- MobiHet (phiên bản DT) **27/27 PASS R50** (9 kịch bản × 3 seed, 06/12; checkpoint 27/27 VERIFIED). [CSV](../../reports/10k-mobihet-dt-results.csv) ·
   [Payload](../../reports/10k-mobihet-dt-communication.csv) · [FLOP](../research/single-10k-cost.md#mobihet-dt).
 - Single-model baseline **252/252** có metric (cộng mixed 297/297); tám ô BERT đã chấm lại từ checkpoint R50 chính thức (BERT 42/42, 06/12).
   [Bảng](../../reports/10k-single-model-results.md) · [Ref BERT chính thức](../../reports/10k-bert-official-checkpoint-overrides.csv).
 
 ## Còn mở (chi tiết ở bàn giao chung)
 
-- DT bổ sung: **12/15 PASS R50** (06/12 15:00). Đang chạy: mixed1 s41 `sunny070306/savanna-moorland1/1`, mixed1 s43 phiên nối
-  `takids1909/gentian-moorland1/1` (từ R42), BERT s43 phiên nối `khanhmay0304/pergola-moorland1/1` (từ R48). Driver
-  `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py` pull state + `models/` về ORICO `experiment-data/experiment_10k_clients/dt-remaining-pulls/`,
-  backup Release `checkpoints-10k-mobihet-dt-v1`; đủ 15 → `report-final.py --remaining`.
+- DT bổ sung: **15/15 PASS R50**, đã backup; bảng sinh bằng `report-final.py --remaining` (06/12 18:40).
 - BERT metric xong (42/42): `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
 - FLOP mixed g1 (1 client/bước): 13/15 baseline đã thay trong `reports/10k-mixed-10k-compute.csv` (06/12, `publish.py`); V2X-HtFL case1/3
   đếm lại từ source a4 (`hiulhuy/…case1…g1a4-flops/1`, `datninhz/…case3…g1a4-flops/1`), collector `build_push_collect.py`.
