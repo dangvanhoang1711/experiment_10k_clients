@@ -1,4 +1,4 @@
-# Bàn giao VeReMi 10k — 05/12/2026 18:30 (+07)
+# Bàn giao VeReMi 10k — 06/12/2026 12:00 (+07)
 
 Trạng thái sống của cả 5k và 10k nằm ở **[bàn giao chung](../../../experiment/docs/operations/continue.md)**: DT bổ sung 15 ô,
 tám ô BERT metric, job nền, quy tắc push và kernel registry. File này chỉ giữ phần riêng của 10k còn hiệu lực.
@@ -9,14 +9,15 @@ Lịch sử đến 05/12: [snapshot trước khi rút gọn](../archive/continue
 - Mixed 54/54 endpoint R50 (45 baseline + 9 MobiHet L4), đủ hai rank trên Release. [Bảng theo kịch bản](../../experiments/README.md) · [Sổ backup](backup.md).
 - MobiHet DT model nhỏ (TabM, SAE, MLP, mixed case2 × 3 seed) **12/12 PASS R50**. [CSV](../../reports/10k-mobihet-dt-results.csv) ·
   [Payload](../../reports/10k-mobihet-dt-communication.csv) · [FLOP](../research/single-10k-cost.md#mobihet-dt).
-- Single-model baseline **244/252** có metric (cộng mixed 289/297); tám ô BERT `METRICS_PENDING` đang chấm lại từ checkpoint R50 chính thức.
+- Single-model baseline **252/252** có metric (cộng mixed 297/297); tám ô BERT đã chấm lại từ checkpoint R50 chính thức (BERT 42/42, 06/12).
   [Bảng](../../reports/10k-single-model-results.md) · [Ref BERT chính thức](../../reports/10k-bert-official-checkpoint-overrides.csv).
 
 ## Còn mở (chi tiết ở bàn giao chung)
 
-- DT bổ sung: 15/15 đã push, 3 PASS R50. Driver `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py`
+- DT bổ sung: 15/15 đã push, **9 PASS R50** (06/12 12:00); còn DAGSNet s43, mixed3 s43 (chờ collect), mixed1 s41/s43, BERT s43 (RUNNING),
+  BERT s41 phiên 2 qua relay `heykewtiie/bittern-relayhouse/1` (QUEUED). Driver `runs/mobihet-dt-single-10k-20261202/remaining-dec05.py`
   pull state + `models/` về ORICO `experiment-data/experiment_10k_clients/dt-remaining-pulls/`, backup Release `checkpoints-10k-mobihet-dt-v1`.
-- BERT metric: `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
+- BERT metric xong (42/42): `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
 - FLOP mixed g1 (1 client/bước): `runs/mixed-10k-compute-g1-dec05/build_push_collect.py`; DT mixed cần override `group_rows` (chưa làm).
 - Đổi tên `reports/10k-mixed-10k-*.csv` và 5 release đã xác minh; chưa commit.
 
