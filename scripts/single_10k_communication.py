@@ -2,11 +2,11 @@
 
     python scripts/single_10k_communication.py ARTIFACTS_DIR [DIR ...] --dataset-zip ZIP [--expect 245]
 
-ARTIFACTS_DIR holds the extracted reports/10k-final-artifacts/*.zip and reports/10k-final-artifacts-245-supplement.zip;
+ARTIFACTS_DIR holds the extracted results/artifacts/10k-final-artifacts/*.zip and results/artifacts/10k-final-artifacts-245-supplement.zip;
 further DIRs add the audited R50 MobiHet versions (runs/mobihet-single-10k/kaggle/<owner>/<slug>/v<n>, final session only).
 MobiHet is measured, not calculated: K * sum_r bytes_up_r | K * sum_r bytes_down_r | K * bootstrap (5k convention).
 Each run is computed from its own config.json (clients K, payload_bytes, model size) and rounds.jsonl (R, PerFed-SKD
-selected_frac). Formulas follow ../experiment/artifacts/communication-budget/scripts/compute_budget.py: simulated payload,
+selected_frac). Formulas follow ../experiment/artifacts/communication-budget/compute/src_budget.py: simulated payload,
 not network traffic; a download is counted once per receiving client; evaluation, checkpoints and logging are excluded.
 Prototype uplinks count only present (client, class) pairs N_p on train+val, read from the locked dataset archive.
 """
@@ -123,8 +123,8 @@ def main():
     ap.add_argument("artifacts", type=Path, nargs="+")
     ap.add_argument("--dataset-zip", type=Path, required=True)
     ap.add_argument("--expect", type=int, default=245)
-    ap.add_argument("--out", type=Path, default=ROOT/"reports/10k-single-model-communication.csv")
-    ap.add_argument("--per-run", type=Path, default=ROOT/"reports/10k-single-model-communication-per-run.csv")
+    ap.add_argument("--out", type=Path, default=ROOT/"results/communication/10k-single-model-communication.csv")
+    ap.add_argument("--per-run", type=Path, default=ROOT/"results/communication/10k-single-model-communication-per-run.csv")
     a = ap.parse_args()
 
     support = class_support(a.dataset_zip)

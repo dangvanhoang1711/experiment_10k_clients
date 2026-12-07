@@ -2,7 +2,7 @@
 
     python scripts/mobihet_single_10k.py launch dagsnet:42:OWNER [bert:41:OWNER ...] [--retry-failed]
     python scripts/mobihet_single_10k.py collect [--loop 1200]
-    python scripts/mobihet_single_10k.py report      # reports/archive/mobihet-pre-dt/10k-single-model-mobihet.{csv,md} from audited PASS (also after collect)
+    python scripts/mobihet_single_10k.py report      # archive/reports/mobihet-pre-dt/10k-single-model-mobihet.{csv,md} from audited PASS (also after collect)
 
 Ledger runs/mobihet-single-10k/submissions.json (exact refs), collection.json (audit per exact version).
 collect: for every version not final, read status; on COMPLETE/ERROR pull the run's small artifacts (never the state
@@ -205,7 +205,7 @@ def report():
             rows.append({"backbone": job["backbone"], "seed": job["seed"], "ref": ref, "round": e["last_round"],
                          **{m: e["private"][m] for m in METRICS}})
     rows.sort(key=lambda r: (BACKBONES.index(r["backbone"]), r["seed"]))
-    out = ROOT / "reports/archive/mobihet-pre-dt/10k-single-model-mobihet.csv"
+    out = ROOT / "archive/reports/mobihet-pre-dt/10k-single-model-mobihet.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["backbone", "seed", "ref", "round", *METRICS])

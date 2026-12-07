@@ -9,7 +9,7 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 (cùng quy tắc `VERIFIED`: mọi phần còn trên Release đúng kích thước + SHA-256, hoặc asset bằng chứng audit 03/12 còn sống).
 
 - **10k: 329/333 VERIFIED**; 4 ô DT bổ sung còn train (BERT s41/s43, mixed1 s41/s43). BERT dùng ref
-  chính thức thay thế ([overrides](../../reports/10k-bert-official-checkpoint-overrides.csv)).
+  chính thức thay thế ([overrides](../../results/10k-bert-official-checkpoint-overrides.csv)).
 
 - **Checkpoint trung gian:** [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **22/23 VERIFIED**; 1 mất:
   mixed1 s42 R43 `khunglongtrex/teasel-causeway/1` (account bị khóa trước khi pull; chuỗi đã thay bằng yarrow-causey → causey-moorland1).
@@ -186,13 +186,13 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 
 ## 25/11 — Audited 10k single-model artifact supplement
 
-[Six model archives and per-run checksums](../../reports/10k-final-artifacts/README.md) for private GitHub `main`. All 241 configs and histories, 217 R50 and 14 CANPerFL R10 confusion matrices. The remaining ten matrices are inaccessible on Kaggle (HTTP 403). No checkpoints or mixed-model results in this supplement.
+[Six model archives and per-run checksums](../../results/artifacts/10k-final-artifacts/README.md) for private GitHub `main`. All 241 configs and histories, 217 R50 and 14 CANPerFL R10 confusion matrices. The remaining ten matrices are inaccessible on Kaggle (HTTP 403). No checkpoints or mixed-model results in this supplement.
 
 ## 24/11 — 10k single-model FL snapshot
 
 Private GitHub `main` snapshot includes checkpoint handling fixes, collection
 code, the report with 241 verified finals (223 R50 and 18 CANPerFL R10),
-and `reports/10k-result-artifacts.zip`. The archive holds locally collected
+and `results/artifacts/10k-result-artifacts.zip`. The archive holds locally collected
 round histories, available configs and R50 confusion matrices. Eleven
 configurations remain unverified. GPU checkpoints remain outside Git.
 

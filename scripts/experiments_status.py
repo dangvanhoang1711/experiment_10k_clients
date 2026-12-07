@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = ROOT / "reports"
-EXPERIMENTS = ROOT / "experiments"
+RESULTS = ROOT / "results"
+COMPUTE = ROOT / "compute/results"
 SINGLE = "10k-single-model"
 METRICS = (
     "accuracy", "precision_macro", "precision_micro", "precision_weighted",
@@ -52,7 +52,7 @@ def history_results(directory, method, seed, ref, expected_round):
 def mixed_results():
     from sync_mixed_10k_reports import run_cm
 
-    for row in read_csv(REPORTS / "10k-mixed-10k-results.csv"):
+    for row in read_csv(RESULTS / "10k-mixed-10k-results.csv"):
         if row["method"] == "mobihet":
             continue
         for result in history_results(run_cm(row).parent, row["method"], row["seed"], row["ref"], 50):
@@ -63,9 +63,9 @@ def mixed_results():
 
 def single_results():
     base = ROOT / "runs/single-10k-cost/artifacts"
-    supplements = read_csv(REPORTS / f"{SINGLE}-supplement-results.csv")
+    supplements = read_csv(RESULTS / f"{SINGLE}-supplement-results.csv")
     replaced = {(row["backbone"], row["method"], row["seed"]) for row in supplements}
-    for row in read_csv(REPORTS / f"{SINGLE}-communication-per-run.csv"):
+    for row in read_csv(RESULTS / f"communication/{SINGLE}-communication-per-run.csv"):
         key = row["backbone"], row["method"], row["seed"]
         if row["method"] == "mobihet" or key in replaced:
             continue
@@ -82,7 +82,7 @@ def single_results():
 
 
 def render(scenarios, kind):
-    plan = json.loads((EXPERIMENTS / "10k-experiment-plan.json").read_text())["runs"]
+    plan = json.loads((RESULTS / "10k-experiment-plan.json").read_text())["runs"]
     planned = defaultdict(dict)
     for run in plan:
         if run["kind"] != kind or run["method"] == "mobihet":
@@ -93,7 +93,7 @@ def render(scenarios, kind):
     cost = defaultdict(list)
     cost_fields = dict.fromkeys(("method", "seed", "source"))
     for table, column in (("10k-mixed-10k", "case"), (SINGLE, "backbone")):
-        for row in read_csv(REPORTS / f"{table}-compute.csv"):
+        for row in read_csv(COMPUTE / f"{table}-compute.csv"):
             if row["method"] == "mobihet":
                 continue
             scenario = row.pop(column)
@@ -119,17 +119,19 @@ def render(scenarios, kind):
         missing = runs.keys() - observed.keys()
         for method, seed in missing:
             rows.append(dict(method=method, seed=seed, round=runs[method, seed], status="MISSING"))
-        directory = EXPERIMENTS / ("cnn-bigru" if name == "cnn-bigru-attention" else name)
+        directory = RESULTS / ("cnn-bigru" if name == "cnn-bigru-attention" else name)
         directory.mkdir(exist_ok=True)
+        cost_dir = COMPUTE / directory.name
+        cost_dir.mkdir(exist_ok=True)
         write_csv(directory / "results.csv", RESULT_FIELDS,
                   sorted(rows, key=lambda row: (row["method"], row["seed"], row.get("view", ""))))
-        write_csv(directory / "compute.csv", cost_fields, cost[name])
+        write_csv(cost_dir / "compute.csv", cost_fields, cost[name])
         (directory / "README.md").write_text(
             f"# {name} · 10k\n\n"
             "<!-- Sinh bằng scripts/experiments_status.py -->\n\n"
             f"- [Kết quả và exact version](results.csv) · {progress}.\n"
-            f"- [FLOP và nguồn probe](compute.csv) · {len(cost[name])} phép đo.\n"
-            f"- [Byte](../../reports/{prefix}-communication.csv) · "
+            f"- [FLOP và nguồn probe](../../compute/results/{directory.name}/compute.csv) · {len(cost[name])} phép đo.\n"
+            f"- [Byte](../communication/{prefix}-communication.csv) · "
             "[Protocol chung](../../docs/research/protocol.md).\n\n"
             "`MISSING` là ô thiếu kết quả. `HISTORY_ONLY` có đủ lịch sử round. "
             "`CM_PRESENT` có thêm CM cuối. `CM_AUDITED` lấy trực tiếp số đã đối chiếu CM.\n"

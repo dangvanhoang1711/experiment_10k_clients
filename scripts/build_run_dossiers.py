@@ -128,14 +128,14 @@ def collect_official_runs(scale: str):
     runs = {}
 
     supp = {}
-    sp = ROOT / "reports/10k-single-model-supplement-results.csv"
+    sp = ROOT / "results/10k-single-model-supplement-results.csv"
     if scale == "10k" and sp.exists():
         for r in csv.DictReader(sp.open()):
             key = (norm_scen(r["backbone"]), norm_method(r["method"]), int(r["seed"]), r["view"])
             supp[key] = r
 
     for scen in SCENARIOS:
-        p = ROOT / f"experiments/{scen}/results.csv"
+        p = ROOT / f"results/{scen}/results.csv"
         if not p.exists():
             continue
         for r in csv.DictReader(p.open()):
@@ -151,7 +151,7 @@ def collect_official_runs(scale: str):
             if r.get("ref"):
                 entry["ref"] = r["ref"]
 
-    mp = ROOT / "reports/10k-mixed-10k-results.csv"
+    mp = ROOT / "results/10k-mixed-10k-results.csv"
     if scale == "10k" and mp.exists():
         for r in csv.DictReader(mp.open()):
             m = norm_method(r["method"])

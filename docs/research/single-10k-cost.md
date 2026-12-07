@@ -16,19 +16,19 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
   `payload = 4(P+B)` cho họ dense; tính tay DAGSNet FedAvg `2·10.003·50·1.594.688` và FedProto khớp.
 - Lệch có ghi chú: `payload_bytes.up` của V2X-HtFL cộng 4 B count/lớp nhưng server chỉ nhận prototype (`fedtgp._gather`): tính `4d`
   như audit 5k. Bootstrap uplink MobiHet dùng hằng `SPARSE_HIST_UP_MEAN = 73.847 B` đo trên 5.343 xe của 5k (như mixed 10k).
-- Kết quả: [10k-single-model-communication.csv](../../reports/10k-single-model-communication.csv) (mean ± SD theo ô),
-  [per-run](../../reports/10k-single-model-communication-per-run.csv). Phạm vi baseline giữ 245 run / 83 ô.
+- Kết quả: [10k-single-model-communication.csv](../../results/communication/10k-single-model-communication.csv) (mean ± SD theo ô),
+  [per-run](../../results/communication/10k-single-model-communication-per-run.csv). Phạm vi baseline giữ 245 run / 83 ô.
   Thêm 18 MobiHet R50 đã audit, tổng 263 run / 89 ô.
 
 ## FLOP
 
-- Queue [single_10k_count.py](../../scripts/compute/single_10k_count.py) = port `run_queue.py` của 5k: 6 backbone × 14 phương pháp
+- Queue [single_10k_count.py](../../compute/src/single_10k_count.py) = port `run_queue.py` của 5k: 6 backbone × 14 phương pháp
   + MobiHet (6), seed 42, `group_rows=4096`, 2 round eager, lịch cosine 50 round. CANPerFL: FedAvg R1 đổi nhãn R50 làm init,
   đếm 10 epoch fine-tune (`r1 + 9·r2`) cộng FedAvg R50.
 - Panel 200 client: quy tắc probe mixed với một nhóm (sắp theo dòng train+val, 10 tầng, 20 client/tầng, `default_rng(7)`).
   Harness `total_compute.py --clients` ép panel vào `fl.Env` như `apply_panel` của 5k; load dữ liệu trong Env là pha `preprocessing`.
-- Notebook [build_single_10k_count.py](../../scripts/compute/build_single_10k_count.py): source nhúng có SHA-256, npy chỉ cho panel,
-  mỗi GPU một worker. Audit + bảng [report_single_10k_count.py](../../scripts/compute/report_single_10k_count.py):
+- Notebook [build_single_10k_count.py](../../compute/src/build_single_10k_count.py): source nhúng có SHA-256, npy chỉ cho panel,
+  mỗi GPU một worker. Audit + bảng [report_single_10k_count.py](../../compute/src/report_single_10k_count.py):
   `panel R50 = bootstrap + R1 + 49·R2`, preprocessing và eval cột riêng, ×FedAvg, ước lượng 10k = panel × dòng toàn bộ / dòng panel.
 - Mô phỏng local trước push: MLP FedAvg/CANPerFL/V2X, DAGSNet NILM, BERT FedAvg/LwFedNIDS, MLP MobiHet đếm được;
   BERT MobiHet OOM 4 GB local (đếm trên T4 như 5k).
@@ -72,5 +72,5 @@ FLOP dưới đây đo theo cấu hình chung **g1** (`group_rows=64`, panel 200
 | mixed-case2 | 6.937 | 1.231× FedProto | 330.35 |
 | mixed-case3 | 748.302 | 1.252× FedProto | 329.23 |
 
-[CSV FLOP](../../reports/10k-mobihet-dt-compute.csv) · [CSV payload](../../results/mobihet/communication.csv) ·
+[CSV FLOP](../../compute/results/10k-mobihet-dt-compute.csv) · [CSV payload](../../results/mobihet/communication.csv) ·
 [CSV 10 metric](../../results/mobihet/results.csv).

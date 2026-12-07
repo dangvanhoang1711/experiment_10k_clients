@@ -133,7 +133,7 @@ def main():
             lines += ['### '+view, '', '| Round | '+' | '.join(KEYS)+' |', '|---|'+'---:|'*len(KEYS)]
             for row in result['rows']:
                 lines.append('| '+str(row['round'])+' | '+' | '.join(f"{row[view+'/'+key]:.5f}" for key in KEYS)+' |')
-    target = ROOT/'reports/10k-single-model-results.md'
+    target = ROOT/'results/10k-single-model-results.md'
     target.parent.mkdir(exist_ok=True)
     target.write_text('\n'.join(lines)+'\n', encoding='utf-8')
     partial = sum(bool(r.get('rows')) and r not in valid for r in results)

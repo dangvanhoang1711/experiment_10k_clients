@@ -47,7 +47,7 @@ def calculate(support):
     proxy = ProxyExtractor(dict(n_features=data.N_IN, patch_len=7))
     proxy_bytes = 4 * sum(param.numel() for param in proxy.parameters())
     for case, case_models in CASES.items():
-        assignment = load_assignment(ROOT/"experiments/mixed-model-10k-v1", case)
+        assignment = load_assignment(ROOT/"results/mixed-model-10k-v1", case)
         groups = {model: [cid for cid in assignment if assignment[cid] == model] for model, _ in case_models}
         for method in (*PROTOTYPES, "pfedes"):
             down = (proxy_bytes if method == "pfedes" else
@@ -66,7 +66,7 @@ def calculate(support):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset_zip", type=Path)
-    parser.add_argument("--out", type=Path, default=ROOT/"reports/10k-mixed-10k-communication.csv")
+    parser.add_argument("--out", type=Path, default=ROOT/"results/communication/10k-mixed-10k-communication.csv")
     args = parser.parse_args()
     rows = list(calculate(class_support(args.dataset_zip)))
     tmp = args.out.with_suffix(".tmp")

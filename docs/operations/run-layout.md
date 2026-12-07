@@ -1,6 +1,6 @@
 # Cấu trúc run 10k
 
-Tầng kịch bản theo bố cục repo 5k. Mỗi thư mục trong [experiments](../../experiments/README.md)
+Tầng kịch bản theo bố cục repo 5k. Mỗi thư mục trong [experiments](../../results/README.md)
 có `README.md`, `results.csv` và `compute.csv`. Kết quả lưu phương pháp, seed, view,
 round cuối, 10 metric và exact ref. Bảng FLOP lưu nguồn probe riêng. Sinh lại với
 `python scripts/experiments_status.py` sau khi collect và audit.

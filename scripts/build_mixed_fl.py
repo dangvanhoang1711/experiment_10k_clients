@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from core.model_assignment import CASES, DATASET, load_assignment
 from scripts.build_10k_plan import MIXED_METHODS as METHODS
 
-ASSIGNMENTS = ROOT / "experiments/mixed-model-10k-v1"
+ASSIGNMENTS = ROOT / "results/mixed-model-10k-v1"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
 
@@ -38,7 +38,7 @@ def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="
         *ASSIGNMENTS.glob("*.csv"), ASSIGNMENTS/"manifest.json",
         *(ROOT/"scripts"/name for name in ("run_mixed_fl.py", "run_p21_recovery.py", "build_10k_plan.py",
                                            "mixed_10k_communication.py")),
-        *ROOT.glob("scripts/compute/*.py"),
+        *ROOT.glob("compute/src/*.py"),
     }
     source = (frozen_source if frozen_source is not None else
               {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in sorted(paths)})
@@ -53,7 +53,7 @@ def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="
             runner_hash.update(body.encode())
     manifest = dict(case=case, method=method, seed=seed, dataset=DATASET, clients=len(mapping), rounds=50,
                     role="probe" if pilot else "flops" if count else "training", session=session,
-                    assignment_sha256=hashes[f"experiments/mixed-model-10k-v1/{case}.csv"],
+                    assignment_sha256=hashes[f"results/mixed-model-10k-v1/{case}.csv"],
                     source_hashes=hashes, source_sha256=runner_hash.hexdigest(), parent=parent)
     if cnn_loss_scale is not None:
         manifest["cnn_loss_scale"] = cnn_loss_scale
@@ -153,7 +153,7 @@ print("Verified parent round", parent["checkpoint"]["round"], flush=True)
     if count:
         cells.append(f'''import numpy as np
 from core.model_assignment import load_assignment
-assignment = load_assignment(root/"experiments/mixed-model-10k-v1", manifest["case"])
+assignment = load_assignment(root/"results/mixed-model-10k-v1", manifest["case"])
 ids = np.load(Path(os.environ["V4_NPY"])/"train_ids.npy")
 sizes = np.diff(np.load(Path(os.environ["V4_NPY"])/"train_off.npy"))
 rng = np.random.default_rng(7)
@@ -165,7 +165,7 @@ for model in sorted(set(assignment.values())):
         panel.extend(ids[rng.choice(bucket, round(len(group)/len(ids)*20), replace=False)].tolist())
 assert len(panel) == 200 and len(set(panel)) == 200
 out = Path("/kaggle/temp/count-run")
-cmd = [sys.executable, "scripts/compute/total_compute.py", "count", str(work/"flops.json"),
+cmd = [sys.executable, "compute/src/total_compute.py", "count", str(work/"flops.json"),
        "--repo", str(root), "--", *{cli!r}, "--out", str(out), "--stop-after", "2", "--max-hours", "0",
        "--clients", ",".join(str(c) for c in sorted(panel))]
 if manifest["method"] != "mobihet":

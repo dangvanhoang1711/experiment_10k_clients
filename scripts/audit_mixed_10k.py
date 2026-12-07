@@ -15,7 +15,7 @@ from core import data, metrics
 from core.model_assignment import load_assignment
 from scripts.mixed_10k_communication import communication
 
-ASSIGNMENTS = ROOT / "experiments/mixed-model-10k-v1"
+ASSIGNMENTS = ROOT / "results/mixed-model-10k-v1"
 COMM = ("comm_uplink_B", "comm_downlink_B", "comm_bootstrap_uplink_B", "comm_bootstrap_downlink_B")
 
 

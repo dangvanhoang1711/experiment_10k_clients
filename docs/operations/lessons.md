@@ -2,7 +2,7 @@
 
 - 05/12 slot/kernel: dùng kernel registry của skill kaggle-push (`kernel_registry.py slots|active|show`), không quét status hàng loạt (Kaggle chặn 404 mọi status). [Chi tiết](../../../experiment/docs/operations/lessons.md).
 
-- 05/12: ghi metric BERT đã audit vào reports/10k-single-model-supplement-results.csv trước khi sinh bảng thí nghiệm. Sửa trực tiếp experiments/bert/results.csv sẽ bị experiments_status.py ghi đè. Lưu các dòng bị thay trong experiments/archive/superseded-20261205.
+- 05/12: ghi metric BERT đã audit vào results/10k-single-model-supplement-results.csv trước khi sinh bảng thí nghiệm. Sửa trực tiếp results/bert/results.csv sẽ bị experiments_status.py ghi đè. Lưu các dòng bị thay trong archive/results/superseded-20261205.
 
 
 - 05/12 BERT 10k eval R50. Upload NILM s43 đã xong nhưng ghi receipt lỗi vì `method` xuất hiện cả trong metadata đọc từ state và trong kwargs.

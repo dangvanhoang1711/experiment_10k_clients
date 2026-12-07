@@ -25,7 +25,7 @@ Old caches/checkpoints are rejected by dataset fingerprint. No new normalization
 
 ## Mixed assignment
 
-New files: [manifest](../experiments/mixed-model-10k-v1/manifest.json).
+New files: [manifest](../results/mixed-model-10k-v1/manifest.json).
 Same assignment algorithm/seed2026, independent of training seeds41/42/43.
 
 | Case | Model order | Counts |

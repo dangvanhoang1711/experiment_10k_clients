@@ -1,8 +1,8 @@
 # Mixed-model FL với 10.003 client
 
-Ba case dùng phân hoạch dữ liệu 10k đã khóa và bảng [client → backbone](../../experiments/mixed-model-10k-v1/manifest.json).
+Ba case dùng phân hoạch dữ liệu 10k đã khóa và bảng [client → backbone](../../results/mixed-model-10k-v1/manifest.json).
 Mỗi case dùng cùng một bảng cho cả sáu phương pháp, cả ba seed 41/42/43, cả hai rank và mọi round.
-FedProto, FedTGP, TinyProto, V2X-HtFL, pFedES và MobiHet chạy 50 round theo [ma trận](../../experiments/10k-experiment-plan.json).
+FedProto, FedTGP, TinyProto, V2X-HtFL, pFedES và MobiHet chạy 50 round theo [ma trận](../../results/10k-experiment-plan.json).
 Mỗi client train trên fold train + val và được chấm trên dữ liệu test của chính client đó.
 Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 10 metric.
 
@@ -22,13 +22,13 @@ Mỗi case có năm thư mục phương pháp với cùng các mục cấu hình
 MobiHet ở repo này là MobiHet chính thức của `experiment`: L4 bỏ logit adjustment (`la_mode=off`, owner chốt 24/11).
 `methods/mobihet_budget.py`, `mobihet_l4_base.py`, `mobihet_l4.py`, `mobihet_mixed_l4.py` trùng byte với `experiment`, và
 `MOBIHET_HP` trong `scripts/run_mixed_fl.py` trùng `experiment` (`tests/test_mobihet_official.py`). Method key là `mobihet`.
-Mỗi client dùng đúng backbone của assignment `experiments/mixed-model-10k-v1/<case>.csv`, giống năm baseline.
+Mỗi client dùng đúng backbone của assignment `results/mixed-model-10k-v1/<case>.csv`, giống năm baseline.
 Bản L4 còn LA (`mobihet_l4`) đã bị xóa khỏi `reports/`, `runs/` và ledger ngày 28/11 (`runs/mixed-10k/purge-mobihet-l4-20261128.log`).
 
 ## Đối chiếu với experiment
 
 Hai runner giữ batch 64, cosine 50 round (LR 1e-3 → 1e-5), AdamW weight decay 1e-4, clip 1 và packing train 8.192 dòng
-cho baseline hoặc 4.096 cho L4. Probe FLOP baseline dùng một client mỗi bước grouped (`group_rows` 64, đếm lại 06/12, đệm < 1 %; bản 4.096 cũ ở `reports/archive/10k-mixed-10k-compute-g4096.csv`). Ba case giữ tập backbone tương ứng.
+cho baseline hoặc 4.096 cho L4. Probe FLOP baseline dùng một client mỗi bước grouped (`group_rows` 64, đếm lại 06/12, đệm < 1 %; bản 4.096 cũ ở `archive/reports/10k-mixed-10k-compute-g4096.csv`). Ba case giữ tập backbone tương ứng.
 Đối chiếu config L4 Case2 seed 42 cho thấy 52 khóa HP chung khớp từng giá trị. Config 10k ghi thêm `eval_rows=32768`.
 Các lượt 10k ở đây gồm L4 đầy đủ và năm baseline dị thể. So với L4 đầy đủ cùng case/seed của experiment khi đánh giá thay đổi quy mô.
 A1–A4 ở experiment phục vụ phép so sánh ablation trong cùng phân hoạch.
@@ -63,12 +63,12 @@ Tính uplink, downlink và bootstrap theo byte của payload mô phỏng client�
 FedProto, FedTGP, TinyProto và V2X-HtFL tính uplink theo số lớp hiện diện ở từng client trên train + val.
 FedProto cộng 4 byte cho số mẫu của mỗi lớp. TinyProto đếm 13 tọa độ FP32 trên mỗi prototype.
 pFedES đếm 1.404 byte của proxy FP32 mỗi chiều trên mỗi client mỗi round, tương đương 1.404.421.200 byte cho R50.
-[CSV chi phí truyền thông của năm baseline](../../reports/10k-mixed-10k-communication.csv) chứa toàn bộ ba case,
+[CSV chi phí truyền thông của năm baseline](../../results/communication/10k-mixed-10k-communication.csv) chứa toàn bộ ba case,
 gộp theo case và theo backbone. Script [tính lại từ dataset Kaggle](../../scripts/communication_budget_10k.py)
 kiểm hash bốn sidecar và đối chiếu số mẫu train, val của từng client trước khi ghi bảng.
 MobiHet không tính trước được: byte đo mỗi round trên mọi xe (`bytes_up`, `bytes_down`), cộng bootstrap một lần.
 CSV có một dòng `mobihet,all` mỗi case (trung bình các seed đã audit; `total_B_R50` gồm bootstrap), sinh bằng
-`scripts/sync_mixed_10k_reports.py`; số từng seed ở cột `comm_*` của [kết quả R50](../../reports/10k-mixed-10k-results.csv).
+`scripts/sync_mixed_10k_reports.py`; số từng seed ở cột `comm_*` của [kết quả R50](../../results/10k-mixed-10k-results.csv).
 MobiHet đọc độ dài packet đã mã hóa ở bootstrap và từng round. Kết quả loại chi phí chấm điểm, checkpoint, Kaggle và W&B.
 
 [Tiến độ và kết quả](../operations/continue.md#mixed-case-10003-client)

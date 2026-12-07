@@ -59,7 +59,7 @@ def main():
     ap.add_argument("--method", choices=MIXED_METHODS, required=True)
     ap.add_argument("--seed", type=int, choices=(41, 42, 43), required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"experiments/mixed-model-10k-v1")
+    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"results/mixed-model-10k-v1")
     ap.add_argument("--clients", help="Explicit client panel for diagnostics and FLOP counting")
     ap.add_argument("--group-rows", type=int, default=0, help="Override baseline packing for FLOP counting")
     ap.add_argument("--smoke-clients", type=int, default=0)

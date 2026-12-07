@@ -58,7 +58,7 @@ def validate(rows):
 def main():
     rows = build_plan()
     validate(rows)
-    out = ROOT / "experiments" / "10k-experiment-plan.json"
+    out = ROOT / "results" / "10k-experiment-plan.json"
     out.write_text(json.dumps({"dataset": "odixe0502/veremi-nextgen-v4-scaled-10k-clients",
                                "client_count": 10003, "total_runs": len(rows), "runs": rows},
                               indent=2) + "\n", encoding="utf-8")

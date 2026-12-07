@@ -1,8 +1,8 @@
-"""Publish audited mixed 10k endpoints into reports/ (28/11/2026).
+"""Publish audited mixed 10k endpoints into results/ (28/11/2026).
 
 runs/mixed-10k/{results,compute}.csv are written by kaggle_mixed_10k.py from PASS audits only; this copies them to
-reports/mixed-10k-{results,compute}.csv and copies each R50 confusion matrix to
-reports/mixed-10k-confusion/<case>/seed-<seed>/<method>/cms_r050.npz with sources.csv (exact ref per file).
+results/mixed-10k-{results,compute}.csv and copies each R50 confusion matrix to
+results/artifacts/mixed-10k-confusion/<case>/seed-<seed>/<method>/cms_r050.npz with sources.csv (exact ref per file).
 An existing published matrix that differs from the audited run stops the script.
 
     python scripts/sync_mixed_10k_reports.py [--write]
@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/mixed-10k"
-REPORTS = ROOT / "reports"
-CONFUSION = REPORTS / "mixed-10k-confusion"
+REPORTS = ROOT / "results"
+CONFUSION = REPORTS / "artifacts/mixed-10k-confusion"
 
 
 def sha(path):
@@ -34,7 +34,7 @@ def run_cm(row):
 def communication(rows):
     """MobiHet bytes are measured per round on every vehicle (results comm_* columns), not per backbone: write one
     `backbone=all` row per case = mean over its audited seeds; total_B_R50 includes the one-time bootstrap."""
-    path = REPORTS / "10k-mixed-10k-communication.csv"
+    path = REPORTS / "communication/10k-mixed-10k-communication.csv"
     table = [r for r in csv.DictReader(path.open()) if r["method"] != "mobihet"]
     fields = list(csv.DictReader(path.open()).fieldnames)
     for case in sorted({r["case"] for r in rows if r["method"] == "mobihet"}):
