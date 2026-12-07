@@ -19,16 +19,14 @@ Báo cáo gộp confusion matrix theo client và theo backbone, sau đó tính 1
 - [Case3](mixed-10k/case3/README.md)
 
 Mỗi case có năm thư mục phương pháp với cùng các mục cấu hình, phiên Kaggle và kết quả.
-MobiHet ở repo này là MobiHet chính thức của `experiment`: L4 bỏ logit adjustment (`la_mode=off`, owner chốt 24/11).
-`methods/mobihet_budget.py`, `mobihet_l4_base.py`, `mobihet_l4.py`, `mobihet_mixed_l4.py` trùng byte với `experiment`, và
-`MOBIHET_HP` trong `scripts/run_mixed_fl.py` trùng `experiment` (`tests/test_mobihet_official.py`). Method key là `mobihet`.
-Mỗi client dùng đúng backbone của assignment `results/mixed-model-10k-v1/<case>.csv`, giống năm baseline.
+MobiHet chính thức hiện hành trên 10k là **phiên bản DT** (`27/27 R50`, kết quả tại [results/mobihet/results.csv](../../results/mobihet/results.csv), payload [communication.csv](../../results/mobihet/communication.csv), FLOP g1 [10k-mobihet-dt-compute.csv](../../compute/results/10k-mobihet-dt-compute.csv)).
+Bản L4 bỏ LA trước DT (`a2`/`a3`, 27/27 R50) lưu tại [archive/results/mobihet-pre-dt/](../../archive/results/mobihet-pre-dt/README.md) (bảng [10k-mixed-10k-compute.csv](../../compute/results/10k-mixed-10k-compute.csv) còn giữ 3 dòng `mobihet` lịch sử `a3` cạnh 15/15 baseline g1).
 Bản L4 còn LA (`mobihet_l4`) đã bị xóa khỏi `reports/`, `runs/` và ledger ngày 28/11 (`runs/mixed-10k/purge-mobihet-l4-20261128.log`).
 
 ## Đối chiếu với experiment
 
 Hai runner giữ batch 64, cosine 50 round (LR 1e-3 → 1e-5), AdamW weight decay 1e-4, clip 1 và packing train 8.192 dòng
-cho baseline hoặc 4.096 cho L4. Probe FLOP baseline dùng một client mỗi bước grouped (`group_rows` 64, đếm lại 06/12, đệm < 1 %; bản 4.096 cũ ở `archive/reports/10k-mixed-10k-compute-g4096.csv`). Ba case giữ tập backbone tương ứng.
+cho baseline hoặc 4.096 cho L4. Probe FLOP baseline dùng một client mỗi bước grouped (`group_rows` 64, đếm lại 06/12, đệm < 1 %; bản 4.096 cũ ở [archive/compute-g4096/10k-mixed-10k-compute-g4096.csv](../../archive/compute-g4096/10k-mixed-10k-compute-g4096.csv)). Ba case giữ tập backbone tương ứng.
 Đối chiếu config L4 Case2 seed 42 cho thấy 52 khóa HP chung khớp từng giá trị. Config 10k ghi thêm `eval_rows=32768`.
 Các lượt 10k ở đây gồm L4 đầy đủ và năm baseline dị thể. So với L4 đầy đủ cùng case/seed của experiment khi đánh giá thay đổi quy mô.
 A1–A4 ở experiment phục vụ phép so sánh ablation trong cùng phân hoạch.

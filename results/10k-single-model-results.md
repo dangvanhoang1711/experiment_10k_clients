@@ -1,6 +1,6 @@
 # Kết quả FL đơn model — 10.000 client
 
-**244/252 cấu hình có metric chính thức** tại 03/12/2026, gồm 226 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50. BERT có bảy checkpoint chính thức chờ metric và một ô chờ checkpoint.
+**Đủ 252/252 cấu hình baseline có metric chính thức R50** (6 backbone × 14 phương pháp × 3 seed, gồm 234 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50; BERT đã chấm đủ từ checkpoint R50 chính thức).
 [CSV theo kịch bản](README.md) giữ đủ 10 metric, view và exact version. [FLOP](../compute/results/10k-single-model-compute.csv) ·
 [Byte theo run](communication/10k-single-model-communication-per-run.csv) · [Archive MobiHet L4](../archive/results/mobihet-pre-dt/README.md).
 

@@ -17,23 +17,18 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
 - Lệch có ghi chú: `payload_bytes.up` của V2X-HtFL cộng 4 B count/lớp nhưng server chỉ nhận prototype (`fedtgp._gather`): tính `4d`
   như audit 5k. Bootstrap uplink MobiHet dùng hằng `SPARSE_HIST_UP_MEAN = 73.847 B` đo trên 5.343 xe của 5k (như mixed 10k).
 - Kết quả: [10k-single-model-communication.csv](../../results/communication/10k-single-model-communication.csv) (mean ± SD theo ô),
-  [per-run](../../results/communication/10k-single-model-communication-per-run.csv). Phạm vi baseline giữ 245 run / 83 ô.
-  Thêm 18 MobiHet R50 đã audit, tổng 263 run / 89 ô.
+  [per-run](../../results/communication/10k-single-model-communication-per-run.csv). Đủ **252/252 lượt baseline (84/84 ô)**;
+  bảng tổng hợp giữ thêm 18 lượt MobiHet pre-DT (`a2`, tổng 270 lượt / 90 ô). Payload chính thức của MobiHet DT (27/27 R50 cho cả 9 kịch bản) nằm ở [results/mobihet/communication.csv](../../results/mobihet/communication.csv).
 
 ## FLOP
 
-- Queue [single_10k_count.py](../../compute/src/single_10k_count.py) = port `run_queue.py` của 5k: 6 backbone × 14 phương pháp
-  + MobiHet (6), seed 42, `group_rows=4096`, 2 round eager, lịch cosine 50 round. CANPerFL: FedAvg R1 đổi nhãn R50 làm init,
-  đếm 10 epoch fine-tune (`r1 + 9·r2`) cộng FedAvg R50.
-- Panel 200 client: quy tắc probe mixed với một nhóm (sắp theo dòng train+val, 10 tầng, 20 client/tầng, `default_rng(7)`).
-  Harness `total_compute.py --clients` ép panel vào `fl.Env` như `apply_panel` của 5k; load dữ liệu trong Env là pha `preprocessing`.
-- Notebook [build_single_10k_count.py](../../compute/src/build_single_10k_count.py): source nhúng có SHA-256, npy chỉ cho panel,
-  mỗi GPU một worker. Audit + bảng [report_single_10k_count.py](../../compute/src/report_single_10k_count.py):
-  `panel R50 = bootstrap + R1 + 49·R2`, preprocessing và eval cột riêng, ×FedAvg, ước lượng 10k = panel × dòng toàn bộ / dòng panel.
-- Mô phỏng local trước push: MLP FedAvg/CANPerFL/V2X, DAGSNet NILM, BERT FedAvg/LwFedNIDS, MLP MobiHet đếm được;
-  BERT MobiHet OOM 4 GB local (đếm trên T4 như 5k).
-- 29/11: 90/90 trace audit PASS. Notebook c1 thiếu `bert/scripts/run_t3.py` trong source nhúng nên `bert-mobihet` lỗi.
-  Builder đã thêm file. Bản c2 chỉ chạy `bert-mobihet`, COMPLETE và audit lúc 17:58 (+07).
+- **Quy ước chính thức g1 (`group_rows=64`, 07/12):** đủ **84/84 ô** đơn model (6 backbone × 14 phương pháp, seed 42, panel 200 subclient,
+  2 round eager trên Kaggle 2×T4, `R50 = bootstrap + R1 + 49×R2`, CANPerFL cộng FedAvg R50 + 10 vòng fine-tune).
+  Tổng hợp: [10k-single-model-compute.csv](../../compute/results/10k-single-model-compute.csv) và `compute/results/<kịch bản>/compute.csv`.
+- **Số đo lịch sử g4096 (`group_rows=4096`, 29/11):** queue [single_10k_count.py](../../compute/src/single_10k_count.py),
+  builder [build_single_10k_count.py](../../compute/src/build_single_10k_count.py), audit [report_single_10k_count.py](../../compute/src/report_single_10k_count.py).
+  Bản cũ lưu tại [archive/compute-g4096/10k-single-model-compute-g4096.csv](../../archive/compute-g4096/10k-single-model-compute-g4096.csv).
+  (Panel 200 client sắp theo dòng train+val, 10 tầng, 20 client/tầng, `default_rng(7)`; BERT OOM trên GPU 4 GB local nên đếm trên Kaggle T4.)
 
 [Hồ sơ MobiHet L4 trước DT](../../archive/results/mobihet-pre-dt/README.md) giữ kết quả và hướng dẫn tái lập.
 
@@ -58,13 +53,13 @@ Byte truyền thông là trung bình ba seed, tính bootstrap và payload hai ch
 FLOP g1 dùng source frozen của seed 42, panel 200 subclient và đếm eager trên Kaggle 2×T4.
 Chi phí R50 bằng bootstrap + R1 + 49 × R2, tách preprocessing và evaluation. CSV có thêm ước lượng toàn 10k theo tỷ lệ số dòng train.
 
-FLOP dưới đây đo theo cấu hình chung **g1** (`group_rows=64`, panel 200, seed 42, R50 = bootstrap + R1 + 49×R2, đệm 0,47–0,62%) cho đủ 9 kịch bản. Bản cũ g4096 đã lưu tại [archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv](../../archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv). Còn 1 ô `so đối chứng` (`cnn-bigru-attention`) chờ baseline FedAvg g1.
+FLOP dưới đây đo theo cấu hình chung **g1** (`group_rows=64`, panel 200, seed 42, R50 = bootstrap + R1 + 49×R2, đệm 0,47–0,62%) cho đủ 9 kịch bản. Bản cũ g4096 đã lưu tại [archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv](../../archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv). Đủ 9/9 kịch bản kèm tỷ số đối chứng g1 (FedAvg cho 6 backbone đơn, FedProto cho 3 mixed case).
 
 | Kịch bản | TFLOP R50 trên panel | So đối chứng | kB/subclient R50 |
 |---|---:|---:|---:|
 | dagsnet | 697.481 | 1.161× FedAvg | 323.55 |
 | bert | 2113.803 | 1.162× FedAvg | 327.65 |
-| cnn-bigru-attention | 1271.607 | chờ FedAvg g1 | 330.10 |
+| cnn-bigru-attention | 1271.607 | 1.162× FedAvg | 330.10 |
 | tabm | 5.347 | 1.210× FedAvg | 331.13 |
 | sae | 1.436 | 1.345× FedAvg | 332.05 |
 | mlp | 2.099 | 1.281× FedAvg | 329.86 |
