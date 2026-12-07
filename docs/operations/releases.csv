@@ -10755,12 +10755,15 @@ dangvanhoang1711/experiment_10k_clients,kaggle-10k-recovery-20261202-smoke,True,
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-bert-baseline-rounds.zip,929825,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-cnn-bigru-baseline-rounds.zip,915883,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-dagsnet-baseline-rounds.zip,933492,FINAL,,,,,result tables
+dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mixed-10k-compute.csv,10341,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mixed-baseline-rounds.zip,6089524,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mlp-baseline-rounds.zip,906819,FINAL,,,,,result tables
+dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mobihet-dt-compute.csv,1846,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mobihet-dt-rounds.zip,1084721,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-sae-baseline-rounds.zip,870766,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-single-model-communication-per-run.csv,91054,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-single-model-communication.csv,14234,FINAL,,,,,result tables
+dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-single-model-compute.csv,49270,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-tabm-baseline-rounds.zip,906593,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-single-v1,False,10k-single-10k-missing-r50-release-audit-20261202.json,6897,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-single-v1,False,10k-single-10k-official-results-245.zip,207074755,FINAL,,,,,result tables
