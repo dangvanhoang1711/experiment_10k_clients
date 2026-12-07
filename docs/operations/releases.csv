@@ -10752,7 +10752,7 @@ dangvanhoang1711/experiment_10k_clients,kaggle-10k-recovery-20261202-smoke,True,
 dangvanhoang1711/experiment_10k_clients,kaggle-10k-recovery-20261202-smoke,True,chuchimnon--mix128-10k-case3-v2x-htfl-s41-a4--1-5cd490fe1642-ee4c915c-rounds.jsonl,903552,COPY,mixed-case3,v2x_htfl,41,50,archive / recovery
 dangvanhoang1711/experiment_10k_clients,kaggle-10k-recovery-20261202-smoke,True,chuchimnon--mix128-10k-case3-v2x-htfl-s41-a4--1-5cd490fe1642-state_rank1.pt,10370269,COPY,mixed-case3,v2x_htfl,41,50,archive / recovery
 dangvanhoang1711/experiment_10k_clients,kaggle-10k-recovery-20261202-smoke,True,chuchimnon--mix128-10k-case3-v2x-htfl-s41-a4--1-5cd490fe1642.json,5748,COPY,mixed-case3,v2x_htfl,41,50,archive / recovery
-dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-bert-baseline-rounds.zip,929832,FINAL,,,,,result tables
+dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-bert-baseline-rounds.zip,929829,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-cnn-bigru-baseline-rounds.zip,915883,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-dagsnet-baseline-rounds.zip,933492,FINAL,,,,,result tables
 dangvanhoang1711/experiment_10k_clients,results-10k-final,False,10k-mixed-10k-compute.csv,10341,FINAL,,,,,result tables
