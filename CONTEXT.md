@@ -6,11 +6,15 @@ DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 [Hợp đồng dữ liệu](knowledge/dataset-10k.md) · [Ma trận thí nghiệm](results/10k-experiment-plan.json).
 [Chỉ mục dự án](INDEX.md).
 
-## Trạng thái — 05/12/2026 18:30 (+07)
+## Trạng thái — 08/12/2026 (+07): HOÀN TẤT 100%, không còn kernel/collector 10k
 
-Ba mixed case có **45/45 endpoint baseline R50**. Snapshot GitHub Release gồm 54 endpoint (45 baseline + 9 MobiHet L4), đủ hai rank. [Bàn giao hiện hành](docs/operations/continue.md).
-
-Single-model **252/252 baseline có metric chính thức** (cộng mixed: 297/297). MobiHet (phiên bản DT) **27/27 R50** đã audit, checkpoint 333/333 ô chính thức VERIFIED (06/12). [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md). [Bảng baseline](results/10k-single-model-results.md) · [Chi phí single-model và phạm vi đo](docs/research/single-10k-cost.md).
+- Mixed **45/45** baseline R50; single-model **252/252** (tổng baseline **297/297**); MobiHet (phiên bản DT) **27/27** R50 + ablation N/A ở 10k.
+  Checkpoint **333/333** ô chính thức VERIFIED. [Bảng baseline](results/10k-single-model-results.md) · [Bảng theo kịch bản](results/README.md).
+- FLOP g1 (`group_rows` 64): **84/84** đơn model, **15/15** mixed, **9/9** MobiHet DT. [compute/results/](compute/results/) · [Chi phí single-model](docs/research/single-10k-cost.md).
+- Payload **270/270 lượt / 90/90 dòng** + 27/27 MobiHet. [results/communication/](results/communication/).
+- Hồ sơ run **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`). Release `results-10k-final` 13/13 asset verified.
+- Cấu trúc thư mục đã chuyển xong đợt 3 (07/12, commit `7ca3520`): `results/`, `compute/{src,results}`, `ablation/`, `archive/`.
+  [Bàn giao](docs/operations/continue.md) · [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md).
 
 [Sổ backup](docs/operations/backup.md) giữ các biên nhận GitHub Release và DVC.
 

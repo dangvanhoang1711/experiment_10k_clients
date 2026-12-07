@@ -1,26 +1,24 @@
-# Bàn giao VeReMi 10k — 07/12/2026 11:35 (+07), tạm dừng trước khi tắt máy
+# Bàn giao VeReMi 10k — 08/12/2026 (+07): HOÀN TẤT 100%
 
-Trạng thái sống của cả 5k và 10k nằm ở **[bàn giao chung](../../../experiment/docs/operations/continue.md)**: DT bổ sung 15 ô,
-tám ô BERT metric, job nền, quy tắc push và kernel registry. File này chỉ giữ phần riêng của 10k còn hiệu lực.
+Trạng thái chung 5k + 10k: **[bàn giao chung](../../../experiment/docs/operations/continue.md)**. 10k không còn kernel, collector hay việc chờ.
 Lịch sử đến 05/12: [snapshot trước khi rút gọn](../../archive/docs/continue-10k-20261205-before-cleanup.md) · [đến 29/11](../../archive/docs/continue-10k-20261129.md).
-
-06/12 19:03: archive đã chuyển về [archive/](../../archive/README.md). 07/12 01:55: đợt 2 chuyển `results/mobihet/{results,communication}.csv` (giữ symlink ở `reports/`) và 34 script one-off sang `archive/scripts/`. Collector compute tiếp tục dùng đường dẫn hiện tại.
 
 ## Đã chốt
 
-- Mixed 54/54 endpoint R50 (45 baseline + 9 MobiHet L4), đủ hai rank trên Release. [Bảng theo kịch bản](../../results/README.md) · [Sổ backup](backup.md).
-- MobiHet (phiên bản DT) **27/27 PASS R50** (9 kịch bản × 3 seed, 06/12; checkpoint 27/27 VERIFIED). [CSV](../../results/mobihet/results.csv) ·
-  [Payload](../../results/mobihet/communication.csv) · [FLOP](../research/single-10k-cost.md#mobihet-dt).
-- Single-model baseline **252/252** có metric (cộng mixed 297/297); tám ô BERT đã chấm lại từ checkpoint R50 chính thức (BERT 42/42, 06/12).
-  [Bảng](../../results/10k-single-model-results.md) · [Ref BERT chính thức](../../results/10k-bert-official-checkpoint-overrides.csv).
+- Mixed **45/45** baseline R50 (+ 9 MobiHet L4 trong archive), đủ hai rank trên Release. [Bảng theo kịch bản](../../results/README.md) · [Sổ backup](backup.md).
+- Single-model baseline **252/252** (BERT 42/42 chấm lại từ checkpoint R50 chính thức). [Bảng](../../results/10k-single-model-results.md) ·
+  [Ref BERT chính thức](../../results/10k-bert-official-checkpoint-overrides.csv).
+- MobiHet (phiên bản DT) **27/27 PASS R50**, checkpoint 27/27 VERIFIED. [CSV](../../results/mobihet/results.csv) · [Payload](../../results/mobihet/communication.csv).
+- Checkpoint **333/333** ô chính thức VERIFIED; trung gian 23/24 (`teasel-causeway` LOST, chuỗi đã chạy lại).
+- FLOP g1: **84/84** đơn model ([bảng](../../compute/results/10k-single-model-compute.csv)), **15/15** mixed ([bảng](../../compute/results/10k-mixed-10k-compute.csv)),
+  **9/9** MobiHet DT đủ tỷ số `× FedAvg` ([bảng](../../compute/results/10k-mobihet-dt-compute.csv), `cnn-bigru-attention = 1.162034`).
+- Payload 270/270 lượt / 90/90 dòng ([results/communication/](../../results/communication/)). Lịch sử 50 round 9/9 kịch bản (321/324 exact R50 + 3 BERT `PROXY_SAME_SEED_HISTORY`).
+- Hồ sơ run 324/324. Release `results-10k-final` 13/13 asset verified; chỉ mục `docs/operations/releases.csv`.
+- Cấu trúc thư mục đợt 3 xong (07/12, `7ca3520`). 08/12: link tài liệu BERT archive trỏ sang repo 5k (`../experiment/archive/docs/bert/`).
 
-## Còn mở (chi tiết ở bàn giao chung)
+## Quyết định chờ owner
 
-- DT bổ sung: **15/15 PASS R50**, đã backup; bảng sinh bằng `report-final.py --remaining` (06/12 18:40).
-- BERT metric xong (42/42): `runs/bert-10k-metrics-dec05/{prepare,build_push_collect,publish}.py`.
-- FLOP mixed g1 đã audit đủ **15/15 baseline**, khớp bảng chính và bảng từng case. V2X-HtFL case3 a4 `datninhz/mix128-10k-case3-v2x-htfl-s42-g1a4-flops/1` đạt 807,45 TFLOP công thức và 824,16 TFLOP gồm ước tính số học trên panel R50. [Bảng FLOP](../../compute/results/10k-mixed-10k-compute.csv).
-- FLOP đơn model g1: bảng tạm **76/84** dòng (`dagsnet`, `bert`, `tabm`, `sae`, `mlp` đủ 14/14; `cnn-bigru-attention` 6/14; còn 1 kernel `tamnp2807/single10k-count-cnn-bigru-attention-g1a/1`). Xem job trong [bàn giao chung](../../../experiment/docs/operations/continue.md).
-- FLOP MobiHet (DT) g1: **9/9 kịch bản PASS & đã ghi** [10k-mobihet-dt-compute.csv](../../compute/results/10k-mobihet-dt-compute.csv) và [single-10k-cost.md](../research/single-10k-cost.md) (bản g4096 lưu tại `archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv`). **8/9** đã có tỷ số `× đối chứng`, còn `cnn-bigru-attention` chờ 1 kernel trên.
+- Repo 10k vẫn **private**; public cần quét credential toàn bộ lịch sử trước.
 
 ## Dọn kernel local — 05/12 19:55
 

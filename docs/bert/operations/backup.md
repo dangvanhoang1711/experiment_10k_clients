@@ -1,7 +1,7 @@
 # Backup / restore — nguồn hiện hành
 
 Trạng thái job và quyền thao tác tại [continue](continue.md). Đọc skill `repo-backup` trước push/restore/cleanup.
-Lịch sử các lô/cleanup/hash: [snapshot](../../../archive/docs/bert/operations-20261116/before/docs/operations/backup.md).
+Lịch sử các lô/cleanup/hash: [snapshot](../../../../experiment/archive/docs/bert/operations-20261116/before/docs/operations/backup.md).
 
 ## Đích
 
@@ -19,7 +19,7 @@ Lịch sử các lô/cleanup/hash: [snapshot](../../../archive/docs/bert/operati
 
 Ngày 26/11 đã xác minh các blob BERT trong kho chung của repo `experiment`.
 Lần xác minh trước khi gộp ngày 16/11/2026 lúc 16:57:46 +07 dùng `dvc status -c` cho các target trong
-[receipt reboot](../../../archive/docs/bert/operations-20261116/receipts/backup-reboot-20261116.json).
+[receipt reboot](../../../../experiment/archive/docs/bert/operations-20261116/receipts/backup-reboot-20261116.json).
 Đó là snapshot, không chứng minh output mới đã backup hoặc cloud upload đã hoàn tất.
 VFSdirty có thể còn trênlocal; không xóa cache/artifact hoặc restart mount khỏe để ép sync.
 
