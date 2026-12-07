@@ -12,7 +12,7 @@ DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
   Checkpoint **333/333** ô chính thức VERIFIED. [Bảng baseline](results/10k-single-model-results.md) · [Bảng theo kịch bản](results/README.md).
 - FLOP g1 (`group_rows` 64): **84/84** đơn model, **15/15** mixed, **9/9** MobiHet DT. [compute/results/](compute/results/) · [Chi phí single-model](docs/research/single-10k-cost.md).
 - Payload **270/270 lượt / 90/90 dòng** + 27/27 MobiHet. [results/communication/](results/communication/).
-- Hồ sơ run **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`). Release `results-10k-final` 13/13 asset verified.
+- Hồ sơ run **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`, 5 file như nhau, `rounds.jsonl` trong Git). Release `results-10k-final` 13/13 asset verified.
 - Cấu trúc thư mục đã chuyển xong đợt 3 (07/12, commit `7ca3520`): `results/`, `compute/{src,results}`, `ablation/`, `archive/`.
   [Bàn giao](docs/operations/continue.md) · [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md).
 

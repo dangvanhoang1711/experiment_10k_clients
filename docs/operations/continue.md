@@ -12,8 +12,8 @@ Lịch sử đến 05/12: [snapshot trước khi rút gọn](../../archive/docs/
 - Checkpoint **333/333** ô chính thức VERIFIED; trung gian 23/24 (`teasel-causeway` LOST, chuỗi đã chạy lại).
 - FLOP g1: **84/84** đơn model ([bảng](../../compute/results/10k-single-model-compute.csv)), **15/15** mixed ([bảng](../../compute/results/10k-mixed-10k-compute.csv)),
   **9/9** MobiHet DT đủ tỷ số `× FedAvg` ([bảng](../../compute/results/10k-mobihet-dt-compute.csv), `cnn-bigru-attention = 1.162034`).
-- Payload 270/270 lượt / 90/90 dòng ([results/communication/](../../results/communication/)). Lịch sử 50 round 9/9 kịch bản (321/324 exact R50 + 3 BERT `PROXY_SAME_SEED_HISTORY`).
-- Hồ sơ run 324/324. Release `results-10k-final` 13/13 asset verified; chỉ mục `docs/operations/releases.csv`.
+- Payload 270/270 lượt / 90/90 dòng ([results/communication/](../../results/communication/)). Lịch sử 50 round 9/9 kịch bản: 323/324 khớp bảng tuyệt đối + 1 BERT V2X-HTFL s42 `PROXY_SAME_SEED_HISTORY` (08/12 sửa 4 ô gắn nhầm nguồn, `scripts/fix_rounds_zips_dec08.py`).
+- Hồ sơ run 324/324, mỗi run đúng 5 file (`rounds.jsonl` trong Git, bỏ `log/`, owner 08/12). Release `results-10k-final` 13/13 asset verified; chỉ mục `docs/operations/releases.csv`.
 - Cấu trúc thư mục đợt 3 xong (07/12, `7ca3520`). 08/12: link tài liệu BERT archive trỏ sang repo 5k (`../experiment/archive/docs/bert/`).
 
 ## Quyết định chờ owner
