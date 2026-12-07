@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "tinyproto",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-tinyproto-s42/hoangdang1711--cnn-bigru-attention-10k-fl-tinyproto-s42-repair1--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

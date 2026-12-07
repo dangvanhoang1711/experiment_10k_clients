@@ -1,0 +1,302 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "tinyproto",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "tinyproto",
+    "seed": "42",
+    "round": "50",
+    "ref": "datninhz/mix128-10k-case3-tinyproto-s42-replay1130/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case3-tinyproto-s42-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-RUN_STATUS.json",
+      "size": 210,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-cms_r050.npz",
+      "size": 1250006,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-config.json",
+      "size": 103209,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-experiment_manifest.json",
+      "size": 8845,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-manifest.json",
+      "size": 4126,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-rounds.jsonl",
+      "size": 900759,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-state_rank0.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-state_rank0.pt.part02",
+      "size": 968237141,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-tinyproto-s42-r050-replay1130-state_rank1.pt.part02",
+      "size": 1072791445,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-0ce627e4-RUN_STATUS.json",
+      "size": 210,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-193cb97d-config.json",
+      "size": 4569,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-57a94b28-cms_r002.npz",
+      "size": 2138,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-69072381-config.json",
+      "size": 103209,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-6f41617b-cms_r050.npz",
+      "size": 1250006,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-72d57eaf-experiment_manifest.json",
+      "size": 8845,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-ae1b2f75-RUN_STATUS.json",
+      "size": 210,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-d6253858-rounds.jsonl",
+      "size": 30833,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-ee4c915c-rounds.jsonl",
+      "size": 900759,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2-state_rank0.pt",
+      "size": 8743125,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-f19aa7ba76c2.json",
+      "size": 5842,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-0ce627e4-RUN_STATUS.json",
+      "size": 210,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-193cb97d-config.json",
+      "size": 4569,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-57a94b28-cms_r002.npz",
+      "size": 2138,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-69072381-config.json",
+      "size": 103209,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-6f41617b-cms_r050.npz",
+      "size": 1250006,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-72d57eaf-experiment_manifest.json",
+      "size": 8845,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-ae1b2f75-RUN_STATUS.json",
+      "size": 210,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-d6253858-rounds.jsonl",
+      "size": 30833,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-ee4c915c-rounds.jsonl",
+      "size": 900759,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642-state_rank1.pt",
+      "size": 8210517,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "datninhz--mix128-10k-case3-tinyproto-s42-replay1130--1-5cd490fe1642.json",
+      "size": 5842,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

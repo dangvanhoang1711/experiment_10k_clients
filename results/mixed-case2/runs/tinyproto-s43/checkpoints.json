@@ -1,0 +1,92 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "tinyproto",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case2",
+    "method": "tinyproto",
+    "seed": "43",
+    "round": "50",
+    "ref": "trtai0111/mix128-10k-case2-tinyproto-s43-replay1130/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case2-tinyproto-s43-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-RUN_STATUS.json",
+      "size": 210,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-cms_r050.npz",
+      "size": 1278789,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-config.json",
+      "size": 101734,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-experiment_manifest.json",
+      "size": 8845,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-manifest.json",
+      "size": 3654,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-rounds.jsonl",
+      "size": 577245,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-state_rank0.pt",
+      "size": 375600261,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s43-r050-replay1130-state_rank1.pt",
+      "size": 376868997,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

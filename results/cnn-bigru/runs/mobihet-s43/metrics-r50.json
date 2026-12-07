@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "private": {
+      "accuracy": 0.9263922092318317,
+      "precision_macro": 0.9007055108050428,
+      "precision_micro": 0.9263922092318317,
+      "precision_weighted": 0.925899911385415,
+      "recall_macro": 0.880790692628056,
+      "recall_micro": 0.9263922092318317,
+      "recall_weighted": 0.9263922092318317,
+      "f1_macro": 0.8881747768386422,
+      "f1_micro": 0.9263922092318317,
+      "f1_weighted": 0.9242067412206281
+    }
+  }
+}

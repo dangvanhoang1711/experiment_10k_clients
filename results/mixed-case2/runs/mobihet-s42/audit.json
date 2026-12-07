@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "mobihet",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::mixed-case2-mobihet-s42/thuyanh316--alder-isthmus--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

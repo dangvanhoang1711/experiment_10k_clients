@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "perfedskd",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9222975029416393,
+      "precision_macro": 0.934880097542806,
+      "precision_micro": 0.9222975029416393,
+      "precision_weighted": 0.9267950306432656,
+      "recall_macro": 0.8556379047051013,
+      "recall_micro": 0.9222975029416393,
+      "recall_weighted": 0.9222975029416394,
+      "f1_macro": 0.884612761640063,
+      "f1_micro": 0.9222975029416393,
+      "f1_weighted": 0.9185347225562592
+    }
+  }
+}

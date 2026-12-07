@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fedproto",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-fedproto-s43/minhiw--cnn-bigru-attention-10k-fl-fedproto-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

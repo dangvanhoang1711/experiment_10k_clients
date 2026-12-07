@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "pfedes",
+    "seed": "41",
+    "round": "50",
+    "ref": "hoangdangnhi/bert-10k-fl-pfedes-s41-resume-r24/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-41-ab9692f8646d.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s41-r050-state.pt",
+      "size": 1558713182,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s41-r050-state_rank1.pt",
+      "size": 1558400742,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

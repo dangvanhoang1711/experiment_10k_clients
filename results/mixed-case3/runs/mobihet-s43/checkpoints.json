@@ -1,0 +1,218 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "mobihet",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "DT",
+    "seed": "43",
+    "round": "50",
+    "ref": "minhtrit06/betony-palazzo/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "5",
+    "bytes": "5766719854",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-mixed-case3-dt-s43-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s43-r050-manifest.json",
+      "size": 1530,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s43-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s43-r050-state_rank0.pt.zst.part02",
+      "size": 793188502,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s43-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s43-r050-state_rank1.pt.zst.part02",
+      "size": 888701267,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-config.json",
+      "size": 105728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-rounds.jsonl",
+      "size": 493392,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-state_rank0.pt.part002",
+      "size": 838534965,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s43-r050-state_rank1.pt.part002",
+      "size": 942996661,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-0ce627e4-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-193cb97d-config.json",
+      "size": 8623,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-57a94b28-cms_r002.npz",
+      "size": 12751,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-69072381-config.json",
+      "size": 105680,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-6f41617b-cms_r050.npz",
+      "size": 571188,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-72d57eaf-experiment_manifest.json",
+      "size": 8843,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-ae1b2f75-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-d6253858-rounds.jsonl",
+      "size": 18821,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-ee4c915c-rounds.jsonl",
+      "size": 484579,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2-state_rank0.pt",
+      "size": 61458741,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-f19aa7ba76c2.json",
+      "size": 5760,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-5cd490fe1642-state_rank1.pt",
+      "size": 70372981,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "levanloc1806--mix128-10k-case3-mobihet-s43-a3--1-5cd490fe1642.json",
+      "size": 697,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

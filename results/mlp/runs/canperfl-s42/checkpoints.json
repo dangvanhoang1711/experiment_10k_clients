@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mlp",
+    "method": "canperfl",
+    "seed": "42",
+    "round": "10",
+    "ref": "hoangdangnhi/mlp-10k-fl-canperfl-s42/1",
+    "release": "checkpoints-10k-mlp-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mlp-v1/mlp-checkpoint-manifest-40-aed53d9b92fd.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-canperfl-s42-r010-state.pt",
+      "size": 152069217,
+      "category": "FINAL",
+      "round": 10
+    },
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-canperfl-s42-r010-state_rank1.pt",
+      "size": 152037923,
+      "category": "FINAL",
+      "round": 10
+    }
+  ]
+}

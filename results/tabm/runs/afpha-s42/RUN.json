@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "afpha",
+  "seed": 42,
+  "official_ref": "anduyvo06/tabm-10k-fl-afpha-s42/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_PRESENT"
+}

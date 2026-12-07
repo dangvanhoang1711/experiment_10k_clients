@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 43,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mlp-baseline-rounds.zip::mlp-canperfl-s43/buidinh0303--mlp-10k-fl-canperfl-s43-r10-checkpoint-rerun--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -32,7 +32,7 @@ Owner sau đó yêu cầu push chạy lại. Đã thêm test CUDA-fp16 forward/b
 
 **Bản v4.** [PyTorch model](../../core/grande.py) có 32 cây đầy đủ sâu 4, 77 feature đã scale, 16 logits/lá; 32 × [15 × 77 × 2 + 16 × (16 + 1)] = 82.624 tham số. Ma trận chọn/định tuyến tính fp32 dưới outer AMP để tránh đổi nhánh gần ngưỡng. Dùng đủ feature và batch cho mỗi cây, tree dropout 0. Bài gốc đánh giá 19 bộ nhị phân, batch 64 và tune optimizer/regularization; run này dùng CE 16 lớp, AdamW/cosine chung và global batch 4.096 như các baseline. CPU kiểm routing bằng traversal độc lập (cả tie), entmax gradcheck và resume. Notebook chạy probe DAGSNet W1 và GRANDE trên cùng cache và global batch, 3 step warmup + 6 step đo train, eval mẫu riêng. Sau probe khởi tạo mới cho 50 epoch.
 
-Quyết định owner 09/11/2026. Mỗi run train riêng trên fold train + val của cả 5.343 xe, chấm toàn bộ test mỗi epoch. Tỷ lệ phân xe của thí nghiệm FL không áp dụng. Headline là epoch 50. DAGSNet có kết quả từ [baseline](../archive/research/results-5k-dagsnet-20261104.md).
+Quyết định owner 09/11/2026. Mỗi run train riêng trên fold train + val của cả 5.343 xe, chấm toàn bộ test mỗi epoch. Tỷ lệ phân xe của thí nghiệm FL không áp dụng. Headline là epoch 50. DAGSNet có kết quả từ [baseline](../../archive/docs/research/results-5k-dagsnet-20261104.md).
 
 | Backbone | Đối chiếu paper gốc | Cấu hình VeReMi đã chọn | Tham số |
 |---|---|---|---:|

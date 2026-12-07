@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "fedproto",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-fedproto-s41/huygia1611--bert-10k-fl-fedproto-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

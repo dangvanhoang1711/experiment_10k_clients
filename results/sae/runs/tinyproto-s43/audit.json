@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "tinyproto",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-sae-baseline-rounds.zip::sae-tinyproto-s43/huygia1611--sae-10k-fl-tinyproto-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,153 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9282215403417254,
+      "precision_macro": 0.9161869648580232,
+      "precision_micro": 0.9282215403417254,
+      "precision_weighted": 0.9279323692730492,
+      "recall_macro": 0.8915845938532478,
+      "recall_micro": 0.9282215403417254,
+      "recall_weighted": 0.9282215403417254,
+      "f1_macro": 0.9020492985849489,
+      "f1_micro": 0.9282215403417254,
+      "f1_weighted": 0.9266728409636851
+    },
+    "client_proto": {
+      "accuracy": 0.8539381808040263,
+      "precision_macro": 0.760088913965765,
+      "precision_micro": 0.8539381808040263,
+      "precision_weighted": 0.8419333477927561,
+      "recall_macro": 0.8260510718755638,
+      "recall_micro": 0.8539381808040263,
+      "recall_weighted": 0.8539381808040263,
+      "f1_macro": 0.7875797401375845,
+      "f1_micro": 0.8539381808040263,
+      "f1_weighted": 0.8456640169252989
+    },
+    "model/bert/client": {
+      "accuracy": 0.9402276153893772,
+      "precision_macro": 0.9305920601747042,
+      "precision_micro": 0.9402276153893772,
+      "precision_weighted": 0.940389476009213,
+      "recall_macro": 0.9144300828197249,
+      "recall_micro": 0.9402276153893772,
+      "recall_weighted": 0.9402276153893772,
+      "f1_macro": 0.9206744503578429,
+      "f1_micro": 0.9402276153893772,
+      "f1_weighted": 0.9386643800829194
+    },
+    "model/bert/client_proto": {
+      "accuracy": 0.8761949178416932,
+      "precision_macro": 0.7895716126189074,
+      "precision_micro": 0.8761949178416932,
+      "precision_weighted": 0.8590044230258763,
+      "recall_macro": 0.846206289708213,
+      "recall_micro": 0.8761949178416932,
+      "recall_weighted": 0.8761949178416932,
+      "f1_macro": 0.813991794934936,
+      "f1_micro": 0.8761949178416932,
+      "f1_weighted": 0.865813400454898
+    },
+    "model/cnn-bigru-attention/client": {
+      "accuracy": 0.9066715304198111,
+      "precision_macro": 0.876653187792455,
+      "precision_micro": 0.9066715304198111,
+      "precision_weighted": 0.9057127653007369,
+      "recall_macro": 0.8505254941672451,
+      "recall_micro": 0.9066715304198111,
+      "recall_weighted": 0.9066715304198111,
+      "f1_macro": 0.8618101085678848,
+      "f1_micro": 0.9066715304198111,
+      "f1_weighted": 0.90519749832828
+    },
+    "model/cnn-bigru-attention/client_proto": {
+      "accuracy": 0.8343420856182914,
+      "precision_macro": 0.7296927162192761,
+      "precision_micro": 0.8343420856182914,
+      "precision_weighted": 0.8234446027323554,
+      "recall_macro": 0.7926826122928774,
+      "recall_micro": 0.8343420856182914,
+      "recall_weighted": 0.8343420856182914,
+      "f1_macro": 0.7558670537848384,
+      "f1_micro": 0.8343420856182914,
+      "f1_weighted": 0.8264444841043281
+    },
+    "model/dagsnet/client": {
+      "accuracy": 0.9368890248337812,
+      "precision_macro": 0.9268338745880482,
+      "precision_micro": 0.9368890248337812,
+      "precision_weighted": 0.9361767086155427,
+      "recall_macro": 0.9057557437492938,
+      "recall_micro": 0.9368890248337812,
+      "recall_weighted": 0.9368890248337813,
+      "f1_macro": 0.915022551529207,
+      "f1_micro": 0.9368890248337812,
+      "f1_weighted": 0.9356351446435092
+    },
+    "model/dagsnet/client_proto": {
+      "accuracy": 0.8763099031951073,
+      "precision_macro": 0.8109747221669372,
+      "precision_micro": 0.8763099031951073,
+      "precision_weighted": 0.8685870859842783,
+      "recall_macro": 0.8302521864210135,
+      "recall_micro": 0.8763099031951073,
+      "recall_weighted": 0.8763099031951073,
+      "f1_macro": 0.8197895572859073,
+      "f1_micro": 0.8763099031951073,
+      "f1_weighted": 0.8720385251323756
+    },
+    "model/sae/client": {
+      "accuracy": 0.9238477819763038,
+      "precision_macro": 0.9176728356383075,
+      "precision_micro": 0.9238477819763038,
+      "precision_weighted": 0.9248141181831298,
+      "recall_macro": 0.885245093539067,
+      "recall_micro": 0.9238477819763038,
+      "recall_weighted": 0.9238477819763039,
+      "f1_macro": 0.8986816595035076,
+      "f1_micro": 0.9238477819763038,
+      "f1_weighted": 0.9222227427490491
+    },
+    "model/sae/client_proto": {
+      "accuracy": 0.822866948449165,
+      "precision_macro": 0.7129230529755903,
+      "precision_micro": 0.822866948449165,
+      "precision_weighted": 0.817853635102249,
+      "recall_macro": 0.8217562830131124,
+      "recall_micro": 0.822866948449165,
+      "recall_weighted": 0.8228669484491651,
+      "f1_macro": 0.7512652206791087,
+      "f1_micro": 0.822866948449165,
+      "f1_weighted": 0.8113354697112857
+    },
+    "model/tabm/client": {
+      "accuracy": 0.9336818558880758,
+      "precision_macro": 0.9294342296634134,
+      "precision_micro": 0.9336818558880758,
+      "precision_weighted": 0.9336479663875794,
+      "recall_macro": 0.9032541015339328,
+      "recall_micro": 0.9336818558880758,
+      "recall_weighted": 0.9336818558880758,
+      "f1_macro": 0.9141861328499328,
+      "f1_micro": 0.9336818558880758,
+      "f1_weighted": 0.9318314045395344
+    },
+    "model/tabm/client_proto": {
+      "accuracy": 0.8601982792018052,
+      "precision_macro": 0.7818549319076392,
+      "precision_micro": 0.8601982792018052,
+      "precision_weighted": 0.8497288976904059,
+      "recall_macro": 0.8396374268547693,
+      "recall_micro": 0.8601982792018052,
+      "recall_weighted": 0.8601982792018054,
+      "f1_macro": 0.8049922870576377,
+      "f1_micro": 0.8601982792018052,
+      "f1_weighted": 0.8529190400798821
+    }
+  }
+}

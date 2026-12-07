@@ -1,0 +1,50 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "nilm",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "nilm",
+    "seed": "42",
+    "round": "50",
+    "ref": "minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount/2",
+    "release": "checkpoints-10k-cnn-bigru-attention-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-cnn-bigru-attention-v1/cnn-bigru-attention-checkpoint-manifest-41-d4c3159bdca3.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-nilm-s42-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-nilm-s42-r050-state.pt.part002",
+      "size": 377455579,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-nilm-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-nilm-s42-r050-state_rank1.pt.part002",
+      "size": 376981033,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

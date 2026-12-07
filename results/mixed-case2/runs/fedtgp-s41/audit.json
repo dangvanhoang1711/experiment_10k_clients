@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "fedtgp",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mixed-baseline-rounds.zip::mixed-case2-fedtgp-s41/nguyenminhtran060113--mix128-10k-case2-fedtgp-s41-a3--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "nilm",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-nilm-s41/hoangphung06--dagsnet-10k-fl-nilm-s41-xresume-r9--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -4,6 +4,7 @@ Nghiên cứu phát hiện xâm nhập V2X trên VeReMi NextGen. Phân hoạch k
 Mỗi client học trên train + val và được chấm trên test của chính client. Dùng sáu backbone
 DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 [Hợp đồng dữ liệu](knowledge/dataset-10k.md) · [Ma trận thí nghiệm](experiments/10k-experiment-plan.json).
+[Chỉ mục dự án](INDEX.md).
 
 ## Trạng thái — 05/12/2026 18:30 (+07)
 
@@ -28,7 +29,7 @@ Single-model **252/252 baseline có metric chính thức** (cộng mixed: 297/29
 | Dữ liệu, phân hoạch, model và môi trường đã khóa thế nào? | [Knowledge](knowledge/README.md), [BERT](bert/README.md) |
 | Hồ sơ năm phương pháp theo mixed case? | [Case1](docs/research/mixed-10k/case1/README.md), [Case2](docs/research/mixed-10k/case2/README.md), [Case3](docs/research/mixed-10k/case3/README.md) |
 | Bảng gán, đánh giá và cách tính FLOP/byte? | [Protocol mixed](docs/research/mixed-10k.md) |
-| Kết quả 10k nằm đâu? | [Mixed R50](reports/10k-mixed-10k-results.csv), [FLOP](reports/10k-mixed-10k-compute.csv), [Byte](reports/10k-mixed-10k-communication.csv), [Single-model](reports/10k-single-model-results.md), [archive MobiHet](experiments/archive/mobihet-pre-dt/README.md) |
+| Kết quả 10k nằm đâu? | [Mixed R50](reports/10k-mixed-10k-results.csv), [FLOP](reports/10k-mixed-10k-compute.csv), [Byte](reports/10k-mixed-10k-communication.csv), [Single-model](reports/10k-single-model-results.md), [archive MobiHet](archive/results/mobihet-pre-dt/README.md) |
 | Cần đọc bài học nào trước khi chạy? | [Kỹ thuật](LESSONS.md), [Vận hành](docs/operations/lessons.md), [Sổ lỗi notebook](docs/operations/notebook-errors.md) |
 | Backup hoặc khôi phục artifact từ đâu? | [Git và DVC](docs/operations/backup.md) |
 

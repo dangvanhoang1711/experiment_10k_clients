@@ -1,0 +1,71 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "v2x_htfl",
+    "seed": "42",
+    "round": "50",
+    "ref": "tuntrnhvminh/mix128-10k-case3-v2x-htfl-s42-a4-h3/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case3-v2x-htfl-s42-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r002-smoke-state_rank0.pt",
+      "size": 10902877,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r002-smoke-state_rank1.pt",
+      "size": 10370269,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r050-manifest.json",
+      "size": 1540,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r050-state_rank0.pt.zst.part02",
+      "size": 1039081952,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-v2x-htfl-s42-r050-state_rank1.pt.zst.part02",
+      "size": 1135052221,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

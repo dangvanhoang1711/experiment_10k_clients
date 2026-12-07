@@ -1,0 +1,589 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "fedprox",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "fedprox",
+    "seed": "41",
+    "round": "50",
+    "ref": "hiulhuy/bert-10k-fl-fedprox-s41/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-30-dea5895edcc0.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-fedprox-s41-r050-state.pt",
+      "size": 319969,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-fedprox-s41-r050-state_rank1.pt",
+      "size": 319075,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-05b81f17895c-r016.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-08b28efeaa47-r039.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-0ca0108fc710-r044.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-0ca0108fc710.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-0e769157beef-r013.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-0e769157beef.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-12a1dc9d2cdc-r047.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-12a1dc9d2cdc.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-185b58e26e48-r020.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-1f20843d24a7-r010.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-1f20843d24a7.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-24864c75a12e-r019.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-2f69540aa3df-r028.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586-19fb5aca-config.json",
+      "size": 630,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586-36921210-source_manifest.json",
+      "size": 14244,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586-903c1dd2-cms_r050.npz",
+      "size": 534131,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586-e0068b70-rounds.jsonl",
+      "size": 59613,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586-r002.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-352247ff0586.json",
+      "size": 2325,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-378728602a4d-r003.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-378728602a4d.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-37d80e52c967-r026.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-3cb809dd24b0-r032.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-3ecf09757b91-r036.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-4374241d03ea-r050.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-4455a914619f-r030.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-4c244c683933-r006.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-4c244c683933.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-50674fbd7f0d-r045.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-50674fbd7f0d.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5091ee960b5a-r040.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc-19fb5aca-config.json",
+      "size": 630,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc-36921210-source_manifest.json",
+      "size": 14244,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc-903c1dd2-cms_r050.npz",
+      "size": 534131,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc-e0068b70-rounds.jsonl",
+      "size": 59613,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc-r001.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-5e27879270dc.json",
+      "size": 2325,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-61a598662ec0-r049.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-61a598662ec0.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-67cceb68af38-r041.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-6f233dc55bb3-r004.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-6f233dc55bb3.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-7359218b74d8-r018.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-75f535aeaeb8-r037.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-7885b1b6ea5a-r042.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-7e9e60dc315c-r046.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-7e9e60dc315c.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-7f33573849c1-r034.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-824f8f01fedb-r027.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-9108f428b8a2-r023.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-9247f66f53c2-r029.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-961416a94151-r008.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-961416a94151.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-990f47414d16-r031.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-9ea485b67c90-r021.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-a08b5b849edb-r048.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-a08b5b849edb.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-abbc8354f4ff-r038.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-ad5e346cf0a8-r035.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-b76d15f2ec58-r033.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-bed0a631b97d-r015.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-bed0a631b97d.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-cfb4489b00a2-r022.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-cfcf84bf9851-r009.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-cfcf84bf9851.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-d35227990aff-r017.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-d4a69fb55f76-r014.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-d4a69fb55f76.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-d798eb5d58ce-r024.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-dbb14d01f018-r005.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-dbb14d01f018.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-e8345ff54048-r025.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-f0b1e31de5b0-r007.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-f0b1e31de5b0.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-f778af1e3170-r011.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-f778af1e3170.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-faf16b62b176-r043.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-fffb36ee3ca3-r012.pt",
+      "size": 313293,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-006",
+      "asset": "hiulhuy--bert-10k-fl-fedprox-s41--1-fffb36ee3ca3.json",
+      "size": 634,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

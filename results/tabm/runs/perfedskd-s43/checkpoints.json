@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "perfedskd",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "perfedskd",
+    "seed": "43",
+    "round": "50",
+    "ref": "hoangdang1711/tabm-10k-fl-perfedskd-s43/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-perfedskd-s43-r050.zip",
+      "size": 262174519,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

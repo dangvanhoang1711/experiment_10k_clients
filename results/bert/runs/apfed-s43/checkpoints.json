@@ -1,0 +1,64 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "apfed",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "apfed",
+    "seed": "43",
+    "round": "50",
+    "ref": "alexdannguyen/bert-10k-fl-apfed-s43-xresume-r35/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-33-cf63c0e1d063.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-bert-apfed-s43-r035-parent-state.pt.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 35
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-bert-apfed-s43-r035-parent-state.pt.part02",
+      "size": 527971416,
+      "category": "ARCHIVE",
+      "round": 35
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s43-r050-state.pt.part001.retry-b05186b40450",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s43-r050-state.pt.part002",
+      "size": 335677016,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s43-r050-state_rank1.pt.part001.retry-83a6a06c6566",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s43-r050-state_rank1.pt.part002",
+      "size": 335210796,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

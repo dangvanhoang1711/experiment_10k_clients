@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "tinyproto",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "tinyproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "phamquang0606/tabm-10k-fl-tinyproto-s41/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-tinyproto-s41-r050.zip",
+      "size": 272547378,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

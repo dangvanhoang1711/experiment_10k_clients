@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fedtgp",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-fedtgp-s42/unknown/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,127 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "v2x_htfl",
+    "seed": "41",
+    "round": "50",
+    "ref": "ohkazu/mix128-10k-case1-v2x-htfl-s41-a4-h2/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case1-v2x-htfl-s41-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r002-recover1125-smoke-state_rank0.pt",
+      "size": 20553933,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r002-recover1125-smoke-state_rank1.pt",
+      "size": 10282189,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank0.pt.zst.part03",
+      "size": 672339324,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r043-recover1125-parent-state_rank1.pt.zst.part03",
+      "size": 557689187,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-manifest.json",
+      "size": 1972,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank0.pt.zst.part03",
+      "size": 672371069,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-v2x-htfl-s41-r050-state_rank1.pt.zst.part03",
+      "size": 557647545,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

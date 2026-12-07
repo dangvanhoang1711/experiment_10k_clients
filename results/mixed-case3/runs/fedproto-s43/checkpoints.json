@@ -1,0 +1,106 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "fedproto",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "fedproto",
+    "seed": "43",
+    "round": "50",
+    "ref": "tkayyy/mix128-10k-case3-fedproto-s43-replay1130/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case3-fedproto-s43-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-RUN_STATUS.json",
+      "size": 209,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-cms_r050.npz",
+      "size": 1211150,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-config.json",
+      "size": 103208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-experiment_manifest.json",
+      "size": 8844,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-manifest.json",
+      "size": 4112,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-rounds.jsonl",
+      "size": 897532,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-state_rank0.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-state_rank0.pt.part02",
+      "size": 947668365,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedproto-s43-r050-replay1130-state_rank1.pt.part02",
+      "size": 1052226765,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

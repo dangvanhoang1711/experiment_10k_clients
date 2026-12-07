@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "perfedskd",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-sae-baseline-rounds.zip::sae-perfedskd-s41/hoangdang1711--sae-10k-fl-perfedskd-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

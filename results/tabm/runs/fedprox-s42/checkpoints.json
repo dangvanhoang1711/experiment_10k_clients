@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "fedprox",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "fedprox",
+    "seed": "42",
+    "round": "50",
+    "ref": "hngc31256/tabm-10k-fl-fedprox-s42/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-fedprox-s42-r050.zip",
+      "size": 129361,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

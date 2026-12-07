@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mlp-baseline-rounds.zip::mlp-canperfl-s42/hoangdangnhi--mlp-10k-fl-canperfl-s42--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

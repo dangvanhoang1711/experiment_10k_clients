@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fedavg",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "fedavg",
+    "seed": "41",
+    "round": "50",
+    "ref": "nguynt298/cnn-bigru-attention-10k-fl-fedavg-s41/1",
+    "release": "checkpoints-10k-cnn-bigru-attention-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-cnn-bigru-attention-v1/cnn-bigru-attention-checkpoint-manifest-41-d4c3159bdca3.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedavg-s41-r050-state.pt",
+      "size": 482145,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedavg-s41-r050-state_rank1.pt",
+      "size": 481187,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

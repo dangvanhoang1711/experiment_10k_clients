@@ -1,0 +1,57 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "fedtgp",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "fedtgp",
+    "seed": "42",
+    "round": "50",
+    "ref": "dinhan20t/mix128-10k-case3-fedtgp-s42-a3-h2/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case3-fedtgp-s42-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedtgp-s42-r050-manifest.json",
+      "size": 1525,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedtgp-s42-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedtgp-s42-r050-state_rank0.pt.zst.part02",
+      "size": 736248623,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedtgp-s42-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-fedtgp-s42-r050-state_rank1.pt.zst.part02",
+      "size": 832936254,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

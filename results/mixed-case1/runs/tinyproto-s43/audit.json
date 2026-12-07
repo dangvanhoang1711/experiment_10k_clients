@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "tinyproto",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mixed-baseline-rounds.zip::mixed-case1-tinyproto-s43/emtrangtri--mix128-10k-case1-tinyproto-s43-a3-h2--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

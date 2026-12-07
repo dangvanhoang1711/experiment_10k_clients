@@ -1,0 +1,57 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "tinyproto",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case2",
+    "method": "tinyproto",
+    "seed": "42",
+    "round": "50",
+    "ref": "odixe0502/mix128-10k-case2-tinyproto-s42-a3/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case2-tinyproto-s42-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case2-tinyproto-s42-r002-smoke-state_rank0.pt",
+      "size": 1161733,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case2-tinyproto-s42-r002-smoke-state_rank1.pt",
+      "size": 1183173,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s42-r050-manifest.json",
+      "size": 1079,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s42-r050-state_rank0.pt.zst",
+      "size": 331187815,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-tinyproto-s42-r050-state_rank1.pt.zst",
+      "size": 332402111,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

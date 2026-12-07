@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "pfedes",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "pfedes",
+    "seed": "42",
+    "round": "50",
+    "ref": "nguynkhacao/tabm-10k-fl-pfedes-s42/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-pfedes-s42-r050.zip",
+      "size": 262080140,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "pfedes",
+  "seed": 43,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-pfedes-s43/hoanghien269--cnn-bigru-10k-fl-pfedes-s43-xresume-r46--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

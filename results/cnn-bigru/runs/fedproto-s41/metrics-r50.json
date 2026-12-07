@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fedproto",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9096357502220604,
+      "precision_macro": 0.8843059958024195,
+      "precision_micro": 0.9096357502220604,
+      "precision_weighted": 0.9093088808008651,
+      "recall_macro": 0.8441989266964841,
+      "recall_micro": 0.9096357502220604,
+      "recall_weighted": 0.9096357502220604,
+      "f1_macro": 0.8614441410718722,
+      "f1_micro": 0.9096357502220604,
+      "f1_weighted": 0.9079262152064018
+    },
+    "client_proto": {
+      "accuracy": 0.8950997354530467,
+      "precision_macro": 0.8358604130213196,
+      "precision_micro": 0.8950997354530467,
+      "precision_weighted": 0.9081660700100265,
+      "recall_macro": 0.8397075223381265,
+      "recall_micro": 0.8950997354530467,
+      "recall_weighted": 0.8950997354530467,
+      "f1_macro": 0.8300180616832911,
+      "f1_micro": 0.8950997354530467,
+      "f1_weighted": 0.9005377175455255
+    }
+  }
+}

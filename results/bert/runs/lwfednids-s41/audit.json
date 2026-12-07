@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "lwfednids",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-lwfednids-s41/sonlebaodac--bert-10k-fl-lwfednids-s41-resume1--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

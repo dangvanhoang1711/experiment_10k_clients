@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "fd_ids",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.8560377394217323,
+      "precision_macro": 0.8001467439379448,
+      "precision_micro": 0.8560377394217323,
+      "precision_weighted": 0.8316155743306513,
+      "recall_macro": 0.6924649790570079,
+      "recall_micro": 0.8560377394217323,
+      "recall_weighted": 0.8560377394217324,
+      "f1_macro": 0.7177570527278203,
+      "f1_micro": 0.8560377394217323,
+      "f1_weighted": 0.8284097764497865
+    }
+  }
+}

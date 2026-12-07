@@ -1,0 +1,918 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "apfed",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "sae",
+    "method": "apfed",
+    "seed": "41",
+    "round": "50",
+    "ref": "minhgia2026/sae-10k-fl-apfed-s41/1",
+    "release": "checkpoints-10k-sae-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-sae-v1/sae-checkpoint-manifest-42-caf45c905e7c.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-apfed-s41-r050-state.pt",
+      "size": 213475032,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-apfed-s41-r050-state_rank1.pt",
+      "size": 213431276,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-02b6525e6a09-r043.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-02b6525e6a09.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0a1e4fdcb405-r019.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0a1e4fdcb405.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0d9788244787-r018.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0d9788244787.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0f466c2e672f-r017.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-0f466c2e672f.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-148e3abb1c5c-r040.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-148e3abb1c5c.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-15f8a5135b66-r033.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-15f8a5135b66.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-170962e19458-r048.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-170962e19458.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1995fa502d70-r032.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1995fa502d70.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1ae7b63319dd-r020.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1ae7b63319dd.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1d9aae38c235-r039.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-1d9aae38c235.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-20f1769982ab-r012.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-20f1769982ab.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-25c4eaa33431-r002.pt",
+      "size": 715512,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-25c4eaa33431.json",
+      "size": 600,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-2715d7b807fe-r022.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-2715d7b807fe.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-296c3b84f20d-r016.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-296c3b84f20d.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-32425de8df86-r028.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-32425de8df86.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-193cb97d-config.json",
+      "size": 801,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-3c63baa6-source_manifest.json",
+      "size": 5670,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-57a94b28-cms_r002.npz",
+      "size": 3000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-5c13cf4d-cms_r050.npz",
+      "size": 1344398,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-72d57eaf-experiment_manifest.json",
+      "size": 463,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-78ed2793-RUN_STATUS.json",
+      "size": 2623,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-b6643073-rounds.jsonl",
+      "size": 104818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-c559f360-config.json",
+      "size": 804,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-d6253858-rounds.jsonl",
+      "size": 3788,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1-state.pt",
+      "size": 722392,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3378f00856e1.json",
+      "size": 4328,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3cd47d9ae06f-r011.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3cd47d9ae06f.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3d7f7668f36c-r045.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-3d7f7668f36c.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-402d628e8f7b-r035.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-402d628e8f7b.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-41d8bd8be62b-r013.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-41d8bd8be62b.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-193cb97d-config.json",
+      "size": 801,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-3c63baa6-source_manifest.json",
+      "size": 5670,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-57a94b28-cms_r002.npz",
+      "size": 3000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-5c13cf4d-cms_r050.npz",
+      "size": 1344398,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-72d57eaf-experiment_manifest.json",
+      "size": 463,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-78ed2793-RUN_STATUS.json",
+      "size": 2623,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-b6643073-rounds.jsonl",
+      "size": 104818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-c559f360-config.json",
+      "size": 804,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-d6253858-rounds.jsonl",
+      "size": 3788,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566-state_rank1.pt",
+      "size": 721324,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-42796548d566.json",
+      "size": 4346,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-483548379ed4-r038.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-483548379ed4.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-490870a3d933-r007.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-490870a3d933.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-569ed55e957f-r001.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-569ed55e957f.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-57729a8b2293-r009.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-57729a8b2293.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-60b327f96e90-r008.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-60b327f96e90.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6472d4ceb6fd-r001.pt",
+      "size": 715512,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6472d4ceb6fd.json",
+      "size": 600,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6610929414f9-r029.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6610929414f9.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6987b5f014fc-r042.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6987b5f014fc.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6b501e3a4142-r005.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6b501e3a4142.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6c2ddc8f3d9c-r023.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-6c2ddc8f3d9c.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-702ddf1ba468-r031.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-702ddf1ba468.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-72958c378510-r024.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-72958c378510.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-79910c77f8a9-r049.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-79910c77f8a9.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-7e0518555f90-r027.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-7e0518555f90.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-7ecdbab4199c-r036.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-7ecdbab4199c.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-86278c51fda2-r026.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-86278c51fda2.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-8a425f8bcbbb-r002.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-8a425f8bcbbb.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9c6552b29290-r030.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9c6552b29290.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9c7d9b36c4dd-r004.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9c7d9b36c4dd.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9f9675964ac2-r046.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-9f9675964ac2.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-a1fbf7a1fab2-r034.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-a1fbf7a1fab2.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ad65abf9a1b0-r025.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ad65abf9a1b0.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-be0d7eddfd2d-r015.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-be0d7eddfd2d.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-c19181a08c0b-r003.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-c19181a08c0b.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-c2dc878233d6-r037.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-c2dc878233d6.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-df4ae12b6ea6-r047.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-df4ae12b6ea6.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e01eca1aee14-r010.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e01eca1aee14.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e49b6762476d-r006.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e49b6762476d.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e5719ad4f256-r050.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-e5719ad4f256.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ed63a8c3ee33-r044.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ed63a8c3ee33.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ef6285b25714-r014.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ef6285b25714.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-f9a6d5890fdc-r041.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-f9a6d5890fdc.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ff1dd4f82527-r021.pt",
+      "size": 32326,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-011",
+      "asset": "minhgia2026--sae-10k-fl-apfed-s41--1-ff1dd4f82527.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

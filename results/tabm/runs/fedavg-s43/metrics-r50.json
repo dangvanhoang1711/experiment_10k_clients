@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "fedavg",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.8654156823314109,
+      "precision_macro": 0.8704348761402956,
+      "precision_micro": 0.8654156823314109,
+      "precision_weighted": 0.845634980435884,
+      "recall_macro": 0.7351864056702117,
+      "recall_micro": 0.8654156823314109,
+      "recall_weighted": 0.8654156823314108,
+      "f1_macro": 0.7624000273116458,
+      "f1_micro": 0.8654156823314109,
+      "f1_weighted": 0.8419828331733168
+    }
+  }
+}

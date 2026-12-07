@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "pfedes",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mixed-baseline-rounds.zip::mixed-case3-pfedes-s41/gialut--mix128-10k-case3-pfedes-s41-cedar-brook-h2--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

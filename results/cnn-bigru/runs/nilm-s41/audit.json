@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "nilm",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-nilm-s41/hiulhuy--cnn-bigru-attention-10k-fl-nilm-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

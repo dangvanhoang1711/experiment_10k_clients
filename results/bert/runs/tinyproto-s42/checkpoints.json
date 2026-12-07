@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "tinyproto",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "tinyproto",
+    "seed": "42",
+    "round": "50",
+    "ref": "dangthiet/bert-10k-fl-tinyproto-s42-resume-r46/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-41-ab9692f8646d.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-tinyproto-s42-r050-state.pt",
+      "size": 1569040600,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-tinyproto-s42-r050-state_rank1.pt",
+      "size": 1568726060,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

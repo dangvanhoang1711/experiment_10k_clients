@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-v2x_htfl-s41/huynhkyy--dagsnet-10k-fl-v2x-htfl-s41-r50-checkpoint-rerun--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

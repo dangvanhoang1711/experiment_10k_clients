@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "fedprox",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.7083733833821209,
+      "precision_macro": 0.5084117877557175,
+      "precision_micro": 0.7083733833821209,
+      "precision_weighted": 0.6569062173930904,
+      "recall_macro": 0.4204188119600034,
+      "recall_micro": 0.7083733833821209,
+      "recall_weighted": 0.7083733833821207,
+      "f1_macro": 0.4125265591097823,
+      "f1_micro": 0.7083733833821209,
+      "f1_weighted": 0.6322947148412013
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "fedtgp",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9397858013737955,
+      "precision_macro": 0.9315923412225746,
+      "precision_micro": 0.9397858013737955,
+      "precision_weighted": 0.9394573867134963,
+      "recall_macro": 0.9178285859512759,
+      "recall_micro": 0.9397858013737955,
+      "recall_weighted": 0.9397858013737955,
+      "f1_macro": 0.9235592130731624,
+      "f1_micro": 0.9397858013737955,
+      "f1_weighted": 0.9385847592825434
+    },
+    "client_proto": {
+      "accuracy": 0.9413022205833127,
+      "precision_macro": 0.9328385959134351,
+      "precision_micro": 0.9413022205833127,
+      "precision_weighted": 0.940905441750914,
+      "recall_macro": 0.9183322610021402,
+      "recall_micro": 0.9413022205833127,
+      "recall_weighted": 0.9413022205833127,
+      "f1_macro": 0.9244246939774199,
+      "f1_micro": 0.9413022205833127,
+      "f1_weighted": 0.9402337337685992
+    }
+  }
+}

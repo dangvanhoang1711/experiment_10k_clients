@@ -1,0 +1,50 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fedproto",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "fedproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "honghunhnh/cnn-bigru-attention-10k-fl-fedproto-s41/1",
+    "release": "checkpoints-10k-cnn-bigru-attention-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-cnn-bigru-attention-v1/cnn-bigru-attention-checkpoint-manifest-41-d4c3159bdca3.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedproto-s41-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedproto-s41-r050-state.pt.part002",
+      "size": 376990171,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedproto-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-fedproto-s41-r050-state_rank1.pt.part002",
+      "size": 376515561,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

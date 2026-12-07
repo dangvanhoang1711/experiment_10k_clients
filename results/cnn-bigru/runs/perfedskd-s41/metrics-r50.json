@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "perfedskd",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9088478541036764,
+      "precision_macro": 0.8902069649690421,
+      "precision_micro": 0.9088478541036764,
+      "precision_weighted": 0.9096203187105345,
+      "recall_macro": 0.8282075168978523,
+      "recall_micro": 0.9088478541036764,
+      "recall_weighted": 0.9088478541036764,
+      "f1_macro": 0.850854975474569,
+      "f1_micro": 0.9088478541036764,
+      "f1_weighted": 0.9049133809372074
+    }
+  }
+}

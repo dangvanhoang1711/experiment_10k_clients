@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "pfedes",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.8542730232820361,
+      "precision_macro": 0.8578035625752373,
+      "precision_micro": 0.8542730232820361,
+      "precision_weighted": 0.8625146329102287,
+      "recall_macro": 0.711432105819098,
+      "recall_micro": 0.8542730232820361,
+      "recall_weighted": 0.8542730232820361,
+      "f1_macro": 0.7595779694437347,
+      "f1_micro": 0.8542730232820361,
+      "f1_weighted": 0.8488041918442355
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "apfed",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "apfed",
+    "seed": "43",
+    "round": "50",
+    "ref": "phamquang0606/dagsnet-10k-fl-apfed-s43-repair4/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt",
+      "size": 1603425,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.bank_b",
+      "size": 55191671,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.bank_p.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.bank_p.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.bank_p.part003",
+      "size": 1783572126,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.one_minus_theta.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state.pt.one_minus_theta.part002",
+      "size": 1302288548,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt",
+      "size": 1602467,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.bank_b",
+      "size": 55164902,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.bank_p.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.bank_p.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.bank_p.part003",
+      "size": 1780327030,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.one_minus_theta.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-apfed-s43-r050-state_rank1.pt.one_minus_theta.part002",
+      "size": 1301327852,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

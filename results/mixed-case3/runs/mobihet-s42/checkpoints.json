@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "huygia1611/honeysuckle-promenade/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "5",
+    "bytes": "5766720345",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-mixed-case3-dt-s42-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case3-mobihet-s42-r002-smoke-state_rank0.pt",
+      "size": 61458741,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case3-mobihet-s42-r002-smoke-state_rank1.pt",
+      "size": 70372981,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s42-r050-manifest.json",
+      "size": 1529,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s42-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s42-r050-state_rank0.pt.zst.part02",
+      "size": 792493812,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s42-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s42-r050-state_rank1.pt.zst.part02",
+      "size": 888006266,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-config.json",
+      "size": 105728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-rounds.jsonl",
+      "size": 493883,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-state_rank0.pt.part002",
+      "size": 838534965,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s42-r050-state_rank1.pt.part002",
+      "size": 942996661,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

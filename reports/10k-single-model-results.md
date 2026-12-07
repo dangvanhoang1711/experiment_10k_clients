@@ -2,7 +2,7 @@
 
 **244/252 cấu hình có metric chính thức** tại 03/12/2026, gồm 226 R50 và 18 CANPerFL R10 fine-tune sau FedAvg R50. BERT có bảy checkpoint chính thức chờ metric và một ô chờ checkpoint.
 [CSV theo kịch bản](../experiments/README.md) giữ đủ 10 metric, view và exact version. [FLOP](10k-single-model-compute.csv) ·
-[Byte theo run](10k-single-model-communication-per-run.csv) · [Archive MobiHet L4](../experiments/archive/mobihet-pre-dt/README.md).
+[Byte theo run](10k-single-model-communication-per-run.csv) · [Archive MobiHet L4](../archive/results/mobihet-pre-dt/README.md).
 
 - [Cấu hình và lịch sử snapshot gốc 24/11](10k-result-artifacts.zip) · [Artifact theo model](10k-final-artifacts/README.md).
 - Các gói bổ sung đã audit: [245](10k-final-artifacts-245-supplement.zip) · [249](10k-final-artifacts-249-supplement.zip) ·

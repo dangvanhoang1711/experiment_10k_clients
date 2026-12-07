@@ -1,0 +1,190 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "pfedes",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "pfedes",
+    "seed": "43",
+    "round": "50",
+    "ref": "levanloc1806/mix128-10k-case3-pfedes-s43-crimson-dell-h2/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case3-pfedes-s43-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-RUN_STATUS.json",
+      "size": 208,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-cms_r045.npz",
+      "size": 607150,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-config.json",
+      "size": 101886,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-experiment_manifest.json",
+      "size": 8842,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-manifest.json",
+      "size": 4123,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-rounds.jsonl",
+      "size": 412952,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-source_manifest.json",
+      "size": 8259,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-state_rank0.pt.part01",
+      "size": 1800000000,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-state_rank0.pt.part02",
+      "size": 587851597,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r045-replay1130-h1-state_rank1.pt.part02",
+      "size": 687806285,
+      "category": "INTERMEDIATE",
+      "round": 45
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-RUN_STATUS.json",
+      "size": 207,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-cms_r050.npz",
+      "size": 607473,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-config.json",
+      "size": 101886,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-experiment_manifest.json",
+      "size": 22465,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-manifest.json",
+      "size": 4098,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-rounds.jsonl",
+      "size": 458862,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-state_rank0.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-state_rank0.pt.part02",
+      "size": 587851597,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-pfedes-s43-r050-replay1130-state_rank1.pt.part02",
+      "size": 687806285,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

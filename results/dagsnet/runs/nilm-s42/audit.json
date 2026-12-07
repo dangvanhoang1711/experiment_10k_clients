@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "nilm",
+  "seed": 42,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-nilm-s42/qwerasdf3004--dagsnet-10k-fl-nilm-s42-xresume-r47--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

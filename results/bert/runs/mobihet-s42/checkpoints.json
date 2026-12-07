@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "minhtrit06/bullfinch-clearing/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "4",
+    "bytes": "3268514071",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-bert-dt-s42-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-bert-dt-s42-r050-config.json",
+      "size": 2197,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-bert-dt-s42-r050-models.tar",
+      "size": 47011840,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-bert-dt-s42-r050-rounds.jsonl",
+      "size": 78326,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-bert-dt-s42-r050-state.pt",
+      "size": 1634421899,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-bert-dt-s42-r050-state_rank1.pt",
+      "size": 1634011649,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-RUN_STATUS.json",
+      "size": 1921,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-cms_r050.npz",
+      "size": 524583,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-config.json",
+      "size": 2069,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-experiment_manifest.json",
+      "size": 6389,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-manifest.json",
+      "size": 3075,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-rounds.jsonl",
+      "size": 77334,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-source_manifest.json",
+      "size": 4627,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-state.pt",
+      "size": 1634421835,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-bert-mobihet-s42-r050-state_rank1.pt",
+      "size": 1634011649,
+      "category": "ARCHIVE",
+      "round": 50
+    }
+  ]
+}

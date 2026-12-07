@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "mobihet",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::mlp-mobihet-s43/khunglongtrex--brisket-meridian--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

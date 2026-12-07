@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "afpha",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-afpha-s43/honghunhnh--dagsnet-10k-fl-afpha-s43-repair1--3/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,295 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mlp",
+    "method": "canperfl",
+    "seed": "41",
+    "round": "10",
+    "ref": "buidinh0303/mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun/1",
+    "release": "checkpoints-10k-mlp-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mlp-v1/mlp-checkpoint-manifest-42-ae81b7238796.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-canperfl-s41-r010-state.pt",
+      "size": 152069217,
+      "category": "FINAL",
+      "round": 10
+    },
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-canperfl-s41-r010-state_rank1.pt",
+      "size": 152037923,
+      "category": "FINAL",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-25c4eaa33431-r002.pt",
+      "size": 488077,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-25c4eaa33431.json",
+      "size": 648,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-2b81b87fee04-r003.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-2b81b87fee04.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-193cb97d-config.json",
+      "size": 742,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-23593ee8-rounds.jsonl",
+      "size": 21452,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-3c63baa6-source_manifest.json",
+      "size": 5776,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-54c9ccf6-cms_r010.npz",
+      "size": 1099438,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-57a94b28-cms_r002.npz",
+      "size": 4363,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-72d57eaf-experiment_manifest.json",
+      "size": 480,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-78ed2793-RUN_STATUS.json",
+      "size": 2639,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-81f3e225-config.json",
+      "size": 745,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-d6253858-rounds.jsonl",
+      "size": 4273,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1-state.pt",
+      "size": 494817,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-3378f00856e1.json",
+      "size": 4599,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-42796548d566-state_rank1.pt",
+      "size": 493859,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-42796548d566.json",
+      "size": 685,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-58f410233b27-r001.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-58f410233b27.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-6472d4ceb6fd-r001.pt",
+      "size": 488077,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-6472d4ceb6fd.json",
+      "size": 648,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-846e826b79d4-r009.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-846e826b79d4.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-86dc41281a81-r008.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-86dc41281a81.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-8d884c48fb0f-r006.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-8d884c48fb0f.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-a5baca09f0bd-r005.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-a5baca09f0bd.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-ab2a1a4cef4e-r004.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-ab2a1a4cef4e.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-cc9a9b559523-r010.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-cc9a9b559523.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-d02d3503947c-r002.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-d02d3503947c.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-d3d2215b78bf-r007.pt",
+      "size": 1492,
+      "category": "COPY",
+      "round": 10
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "buidinh0303--mlp-10k-fl-canperfl-s41-r10-checkpoint-rerun--1-d3d2215b78bf.json",
+      "size": 680,
+      "category": "COPY",
+      "round": 10
+    }
+  ]
+}

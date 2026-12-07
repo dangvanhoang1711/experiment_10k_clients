@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "PROXY_SAME_SEED_HISTORY",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-v2x_htfl-s42/voxuandatapply--bert-10k-fl-v2x-htfl-s42-resume-r22--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,302 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "mobihet",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case3",
+    "method": "DT",
+    "seed": "41",
+    "round": "50",
+    "ref": "odixe0502/marjoram-ridge/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "5",
+    "bytes": "5766719896",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-mixed-case3-dt-s41-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s41-r050-manifest.json",
+      "size": 1524,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s41-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s41-r050-state_rank0.pt.zst.part02",
+      "size": 793057877,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s41-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case3-mobihet-s41-r050-state_rank1.pt.zst.part02",
+      "size": 888421454,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-config.json",
+      "size": 105728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-rounds.jsonl",
+      "size": 493434,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-state_rank0.pt.part002",
+      "size": 838534965,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case3-dt-s41-r050-state_rank1.pt.part002",
+      "size": 942996661,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-0ce627e4-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-193cb97d-config.json",
+      "size": 8623,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-57a94b28-cms_r002.npz",
+      "size": 12818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-69072381-config.json",
+      "size": 105680,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-6f41617b-cms_r050.npz",
+      "size": 571450,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-72d57eaf-experiment_manifest.json",
+      "size": 8843,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-ae1b2f75-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-d6253858-rounds.jsonl",
+      "size": 18818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-ee4c915c-rounds.jsonl",
+      "size": 484406,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642-state_rank1.pt",
+      "size": 70372981,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-004",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-5cd490fe1642.json",
+      "size": 5676,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-0ce627e4-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-193cb97d-config.json",
+      "size": 8623,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-57a94b28-cms_r002.npz",
+      "size": 12818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-69072381-config.json",
+      "size": 105680,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-6f41617b-cms_r050.npz",
+      "size": 571450,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-72d57eaf-experiment_manifest.json",
+      "size": 8843,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-ae1b2f75-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-d6253858-rounds.jsonl",
+      "size": 18818,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-ee4c915c-rounds.jsonl",
+      "size": 484406,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2-state_rank0.pt",
+      "size": 61458741,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-010",
+      "asset": "lcsinh--mix128-10k-case3-mobihet-s41-a3--1-f19aa7ba76c2.json",
+      "size": 5676,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

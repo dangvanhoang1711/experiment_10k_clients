@@ -1,0 +1,92 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "perfedskd",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "perfedskd",
+    "seed": "41",
+    "round": "50",
+    "ref": "voxuandatapply/dagsnet-10k-fl-perfedskd-s41-resume2/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state.pt.part005",
+      "size": 9075924,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state_rank1.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state_rank1.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s41-r050-state_rank1.pt.part005",
+      "size": 7480208,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

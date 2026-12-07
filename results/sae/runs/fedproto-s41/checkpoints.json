@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "fedproto",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "sae",
+    "method": "fedproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "hoangdv1711/sae-10k-fl-fedproto-s41/1",
+    "release": "checkpoints-10k-sae-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-sae-v1/sae-checkpoint-manifest-42-caf45c905e7c.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-fedproto-s41-r050-state.pt",
+      "size": 152335963,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-fedproto-s41-r050-state_rank1.pt",
+      "size": 152304425,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

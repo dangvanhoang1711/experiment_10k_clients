@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "nilm",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "nilm",
+    "seed": "43",
+    "round": "50",
+    "ref": "minhiw/bert-10k-fl-nilm-s43-resume-r31/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-41-ab9692f8646d.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-nilm-s43-r050-state.pt",
+      "size": 1559023643,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-nilm-s43-r050-state_rank1.pt",
+      "size": 1558711209,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "mobihet",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "DT",
+    "seed": "41",
+    "round": "50",
+    "ref": "sunny070306/savanna-moorland1/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "5",
+    "bytes": "8623296935",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-mixed-case1-dt-s41-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "10k",
+      "name": "10k-mixed-case1-dt-s41-r044",
+      "ref": "sunny070306/cress-savanna/1",
+      "round": "44",
+      "kind": "session end",
+      "release": "checkpoints-10k-mobihet-dt-v1",
+      "files": "5",
+      "bytes": "8623255538",
+      "backup": "VERIFIED",
+      "evidence": "runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mixed-case1-dt-s41-r044.json"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r002-smoke-state_rank0.pt",
+      "size": 99153437,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r002-smoke-state_rank1.pt",
+      "size": 95761629,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank0.pt.zst.part03",
+      "size": 421509561,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-mobihet-s41-r048-parent-state_rank1.pt.zst.part03",
+      "size": 307562250,
+      "category": "ARCHIVE",
+      "round": 48
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-manifest.json",
+      "size": 1970,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank0.pt.zst.part03",
+      "size": 421444372,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s41-r050-state_rank1.pt.zst.part03",
+      "size": 307345945,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-config.json",
+      "size": 104388,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-rounds.jsonl",
+      "size": 302916,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r044-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-config.json",
+      "size": 104388,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-rounds.jsonl",
+      "size": 344313,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s41-r050-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "INTERMEDIATE",
+      "round": 50
+    }
+  ]
+}

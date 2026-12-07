@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "canperfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "canperfl",
+    "seed": "41",
+    "round": "10",
+    "ref": "luciadang/bert-10k-fl-canperfl-s41/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-30-dea5895edcc0.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-canperfl-s41-r010-state.pt",
+      "size": 1558711649,
+      "category": "FINAL",
+      "round": 10
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-canperfl-s41-r010-state_rank1.pt",
+      "size": 1558399139,
+      "category": "FINAL",
+      "round": 10
+    }
+  ]
+}

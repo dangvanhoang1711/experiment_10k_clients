@@ -1,0 +1,222 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "hunhtnduytn/causey-moorland1/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "5",
+    "bytes": "8623297379",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-mixed-case1-dt-s42-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "10k",
+      "name": "10k-mixed-case1-dt-s42-r042",
+      "ref": "hunhtnduytn/yarrow-causey/1",
+      "round": "42",
+      "kind": "session end",
+      "release": "checkpoints-10k-mobihet-dt-v1",
+      "files": "5",
+      "bytes": "8623242038",
+      "backup": "VERIFIED",
+      "evidence": "runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/10k-mixed-case1-dt-s42-r042.json"
+    },
+    {
+      "project": "10k",
+      "name": "10k-mixed-case1-dt-s42-r043",
+      "ref": "khunglongtrex/teasel-causeway/1",
+      "round": "43",
+      "kind": "session end",
+      "release": "",
+      "files": "",
+      "bytes": "",
+      "backup": "LOST",
+      "evidence": "account dropped before pull; chain replaced by yarrow-causey -> causey-moorland1"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-manifest.json",
+      "size": 1965,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank0.pt.zst.part03",
+      "size": 420814165,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-mobihet-s42-r050-state_rank1.pt.zst.part03",
+      "size": 307003539,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-config.json",
+      "size": 104388,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-rounds.jsonl",
+      "size": 289416,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r042-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-config.json",
+      "size": 104388,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-rounds.jsonl",
+      "size": 344757,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case1-dt-s42-r050-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

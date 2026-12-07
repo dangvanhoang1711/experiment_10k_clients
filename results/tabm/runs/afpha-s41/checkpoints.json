@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "afpha",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "afpha",
+    "seed": "41",
+    "round": "50",
+    "ref": "qwerasdf3004/tabm-10k-fl-afpha-s41/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-afpha-s41-r050.zip",
+      "size": 173114,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

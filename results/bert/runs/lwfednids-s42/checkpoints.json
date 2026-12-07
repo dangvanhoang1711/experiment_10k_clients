@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "lwfednids",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "lwfednids",
+    "seed": "42",
+    "round": "50",
+    "ref": "kinhongkhctrung/bert-10k-fl-lwfednids-s42-xresume-r41/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-30-dea5895edcc0.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-lwfednids-s42-r050-state.pt",
+      "size": 49121,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-lwfednids-s42-r050-state_rank1.pt",
+      "size": 48227,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

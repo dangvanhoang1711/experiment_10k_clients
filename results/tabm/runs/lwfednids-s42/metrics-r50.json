@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "lwfednids",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.7874140735898184,
+      "precision_macro": 0.6729180013304578,
+      "precision_micro": 0.7874140735898184,
+      "precision_weighted": 0.7747368692642979,
+      "recall_macro": 0.5533595325478842,
+      "recall_micro": 0.7874140735898184,
+      "recall_weighted": 0.7874140735898183,
+      "f1_macro": 0.5686526335126765,
+      "f1_micro": 0.7874140735898184,
+      "f1_weighted": 0.7452815424200461
+    }
+  }
+}

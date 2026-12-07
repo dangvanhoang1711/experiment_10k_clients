@@ -1,0 +1,288 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "apfed",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "apfed",
+    "seed": "41",
+    "round": "50",
+    "ref": "anduyvo06/bert-10k-fl-apfed-s41-xresume-r35/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-30-dea5895edcc0.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s41-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s41-r050-state.pt.part002",
+      "size": 335677016,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-apfed-s41-r050-state_rank1.pt.part002",
+      "size": 335210796,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-07363fdaf8e2-r042.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-07363fdaf8e2.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-1eb85d750ca2-r041.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-1eb85d750ca2.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-4b8467d65562-r047.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-4b8467d65562.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-520e5c8ba0de-r049.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-520e5c8ba0de.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-52f8efb4ce3b-r039.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-52f8efb4ce3b.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-5d3fcd762890-r050.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-5d3fcd762890.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-6d509a83ae50-r044.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-6d509a83ae50.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-701e6f2c3e3d-r046.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-701e6f2c3e3d.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-85e8f647f150-r037.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-85e8f647f150.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8649f90b532f-r043.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8649f90b532f.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8f19bc22132b-r048.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8f19bc22132b.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8fa7ba646fa1-r040.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-8fa7ba646fa1.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137-307f1ddd-cms_r050.npz",
+      "size": 1019168,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137-36921210-source_manifest.json",
+      "size": 14244,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137-5ce396c2-config.json",
+      "size": 628,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137-7312104c-rounds.jsonl",
+      "size": 109930,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137-r036.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-b6c2b90fe137.json",
+      "size": 2391,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-cba19d7503a9-r038.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-cba19d7503a9.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-e489666d8b30-r045.pt",
+      "size": 313478,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1-e489666d8b30.json",
+      "size": 654,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

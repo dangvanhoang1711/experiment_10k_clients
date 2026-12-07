@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "mobihet",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::mixed-case3-mobihet-s42/huygia1611--honeysuckle-promenade--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "canperfl",
+  "seed": 41,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-tabm-baseline-rounds.zip::tabm-canperfl-s41/dangthiet--tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

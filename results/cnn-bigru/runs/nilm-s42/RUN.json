@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "nilm",
+  "seed": 42,
+  "official_ref": "minhiw/cnn-bigru-10k-fl-nilm-s42-xresume-r21-mount/2",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_AUDITED"
+}

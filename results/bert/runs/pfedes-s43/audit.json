@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 43,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "PROXY_SAME_SEED_HISTORY",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-pfedes-s43/nguynkhacao--bert-10k-fl-pfedes-s43-resume-r26--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

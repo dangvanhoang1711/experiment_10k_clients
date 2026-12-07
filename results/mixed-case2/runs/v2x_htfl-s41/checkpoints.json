@@ -1,0 +1,92 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case2",
+    "method": "v2x_htfl",
+    "seed": "41",
+    "round": "50",
+    "ref": "nlphk252/mix128-10k-case2-v2x-htfl-s41-replay1130/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case2-v2x-htfl-s41-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-RUN_STATUS.json",
+      "size": 209,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-cms_r050.npz",
+      "size": 1208516,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-config.json",
+      "size": 101734,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-experiment_manifest.json",
+      "size": 8844,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-manifest.json",
+      "size": 3643,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-rounds.jsonl",
+      "size": 578112,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-state_rank0.pt",
+      "size": 689188045,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-v2x-htfl-s41-r050-replay1130-state_rank1.pt",
+      "size": 690394253,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

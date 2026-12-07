@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "canperfl",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-sae-baseline-rounds.zip::sae-canperfl-s43/hngc31256--sae-10k-fl-canperfl-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "tinyproto",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-tinyproto-s41/nguyntngquckhnh--bert-10k-fl-tinyproto-s41-xresume-r46--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

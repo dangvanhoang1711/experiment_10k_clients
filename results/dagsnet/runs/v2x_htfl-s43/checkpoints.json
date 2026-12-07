@@ -1,0 +1,610 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "v2x_htfl",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "v2x_htfl",
+    "seed": "43",
+    "round": "50",
+    "ref": "kinhongkhctrung/dagsnet-10k-fl-v2x-htfl-s43-xresume-r41-savefix/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state.pt.part005.slice010",
+      "size": 125803219,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice012",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice013",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice014",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part001.slice015",
+      "size": 113246208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice006.retry-89dbc67bad4c",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice012",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice013",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice014",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part002.slice015",
+      "size": 113246208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice012",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice013",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice014",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part003.slice015",
+      "size": 113246208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice012",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice013",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice014",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part004.slice015",
+      "size": 113246208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-v2x-htfl-s43-r050-state_rank1.pt.part005.slice010",
+      "size": 123943333,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

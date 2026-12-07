@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "mobihet",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "DT",
+    "seed": "43",
+    "round": "50",
+    "ref": "thuyanh316/cliffside-morrow/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "3",
+    "bytes": "444283736",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts/10k-tabm-dt-s43-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-tabm-dt-s43-r050-evidence.zip",
+      "size": 32659148,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-tabm-dt-s43-r050-local-models.tar",
+      "size": 4177920,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-tabm-dt-s43-r050-manifest.json",
+      "size": 1181,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-tabm-dt-s43-r050-state.pt",
+      "size": 205874763,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-tabm-dt-s43-r050-state_rank1.pt",
+      "size": 205749825,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-RUN_STATUS.json",
+      "size": 1956,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-cms_r050.npz",
+      "size": 562246,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-config.json",
+      "size": 2209,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-experiment_manifest.json",
+      "size": 9191,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-manifest.json",
+      "size": 3068,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-rounds.jsonl",
+      "size": 78974,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-source_manifest.json",
+      "size": 7377,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-state.pt",
+      "size": 205874699,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-tabm-mobihet-s43-r050-state_rank1.pt",
+      "size": 205749825,
+      "category": "ARCHIVE",
+      "round": 50
+    }
+  ]
+}

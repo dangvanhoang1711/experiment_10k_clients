@@ -1,0 +1,197 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case2",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "thuyanh316/alder-isthmus/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "3",
+    "bytes": "891795352",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts/10k-mixed-case2-dt-s42-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s42-r050-manifest.json",
+      "size": 1075,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s42-r050-state_rank0.pt.zst",
+      "size": 379728029,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s42-r050-state_rank1.pt.zst",
+      "size": 381259896,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r002-smoke-state_rank0.pt",
+      "size": 9396381,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r002-smoke-state_rank1.pt",
+      "size": 9197341,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r050-evidence.zip",
+      "size": 29701790,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r050-manifest.json",
+      "size": 1211,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r050-state_rank0.pt",
+      "size": 430458717,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s42-r050-state_rank1.pt",
+      "size": 431634845,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-0ce627e4-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-193cb97d-config.json",
+      "size": 7202,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-57a94b28-cms_r002.npz",
+      "size": 12353,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-69072381-config.json",
+      "size": 104262,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-6f41617b-cms_r050.npz",
+      "size": 561742,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-72d57eaf-experiment_manifest.json",
+      "size": 8843,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-ae1b2f75-RUN_STATUS.json",
+      "size": 208,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-d6253858-rounds.jsonl",
+      "size": 12204,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-ee4c915c-rounds.jsonl",
+      "size": 315532,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2-state_rank0.pt",
+      "size": 9396381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-003",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-f19aa7ba76c2.json",
+      "size": 5744,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-5cd490fe1642-state_rank1.pt",
+      "size": 9197341,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case2-mobihet-s42-a3--1-5cd490fe1642.json",
+      "size": 693,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

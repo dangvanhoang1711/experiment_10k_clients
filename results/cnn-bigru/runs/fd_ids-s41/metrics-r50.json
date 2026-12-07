@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "fd_ids",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.8477181340951053,
+      "precision_macro": 0.7714095296486723,
+      "precision_micro": 0.8477181340951053,
+      "precision_weighted": 0.8201520476638577,
+      "recall_macro": 0.6762191916160643,
+      "recall_micro": 0.8477181340951053,
+      "recall_weighted": 0.8477181340951052,
+      "f1_macro": 0.6902776752858777,
+      "f1_micro": 0.8477181340951053,
+      "f1_weighted": 0.8191240594271062
+    }
+  }
+}

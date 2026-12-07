@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "nilm",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9338556662033431,
+      "precision_macro": 0.9576678228801137,
+      "precision_micro": 0.9338556662033431,
+      "precision_weighted": 0.9399011817606027,
+      "recall_macro": 0.8861233190555975,
+      "recall_micro": 0.9338556662033431,
+      "recall_weighted": 0.933855666203343,
+      "f1_macro": 0.9129336158137829,
+      "f1_micro": 0.9338556662033431,
+      "f1_weighted": 0.9304644235585415
+    },
+    "proxy": {
+      "accuracy": 0.9083991865788288,
+      "precision_macro": 0.8964393498184722,
+      "precision_micro": 0.9083991865788288,
+      "precision_weighted": 0.8753630150609069,
+      "recall_macro": 0.8435288185415637,
+      "recall_micro": 0.9083991865788288,
+      "recall_weighted": 0.9083991865788288,
+      "f1_macro": 0.8579396684398407,
+      "f1_micro": 0.9083991865788288,
+      "f1_weighted": 0.8862227641848592
+    }
+  }
+}

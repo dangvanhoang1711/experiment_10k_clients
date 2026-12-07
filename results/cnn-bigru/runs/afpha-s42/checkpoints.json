@@ -1,0 +1,855 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "afpha",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "afpha",
+    "seed": "42",
+    "round": "50",
+    "ref": "buidinh0303/cnn-bigru-attention-10k-fl-afpha-s42/1",
+    "release": "checkpoints-10k-cnn-bigru-attention-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-cnn-bigru-attention-v1/cnn-bigru-attention-checkpoint-manifest-41-d4c3159bdca3.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-afpha-s42-r050-state.pt",
+      "size": 502366,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-cnn-bigru-attention-v1",
+      "asset": "10k-cnn-bigru-afpha-s42-r050-state_rank1.pt",
+      "size": 501414,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-091c541fb9ef-r008.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-091c541fb9ef.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0b12f0cfbbfe-r010.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0b12f0cfbbfe.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0b62803dc784-r038.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0b62803dc784.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0e44cdaefa2e-r018.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-0e44cdaefa2e.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-159ccc1607ce-r021.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-159ccc1607ce.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-1fb44f51c353-r017.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-1fb44f51c353.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-20e3f9a60f7d-r045.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-20e3f9a60f7d.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-25c4eaa33431-r002.pt",
+      "size": 475590,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-25c4eaa33431.json",
+      "size": 632,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-2f5827e260a5-r029.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-2f5827e260a5.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-1460e725-rounds.jsonl",
+      "size": 60791,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-193cb97d-config.json",
+      "size": 703,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-3c63baa6-source_manifest.json",
+      "size": 5776,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-57a94b28-cms_r002.npz",
+      "size": 2503,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-72d57eaf-experiment_manifest.json",
+      "size": 481,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-78ed2793-RUN_STATUS.json",
+      "size": 1583,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-8c791548-cms_r050.npz",
+      "size": 646123,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-c99eb43a-config.json",
+      "size": 706,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-d6253858-rounds.jsonl",
+      "size": 2129,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1-state.pt",
+      "size": 482462,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3378f00856e1.json",
+      "size": 4548,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-358158a393df-r036.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-358158a393df.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3900f91a9e05-r025.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3900f91a9e05.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3c940606b4a1-r026.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3c940606b4a1.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3df9928b6ac9-r012.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3df9928b6ac9.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3e08cfc9c0a8-r031.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-3e08cfc9c0a8.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-40142cdc4d3e-r022.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-40142cdc4d3e.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-42796548d566-state_rank1.pt",
+      "size": 481510,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-42796548d566.json",
+      "size": 669,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-4470c6ba53bd-r047.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-4470c6ba53bd.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-536b7226cece-r049.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-536b7226cece.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-57461f7af89d-r044.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-57461f7af89d.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-5989b8f54f6c-r001.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-5989b8f54f6c.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-607b94d64013-r039.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-607b94d64013.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-639e56c90caa-r015.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-639e56c90caa.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6414009cff19-r004.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6414009cff19.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6472d4ceb6fd-r001.pt",
+      "size": 475590,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6472d4ceb6fd.json",
+      "size": 632,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6a05f6bfaa2e-r037.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-6a05f6bfaa2e.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-741e65ec9d7b-r050.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-741e65ec9d7b.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-7583062057b7-r005.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-7583062057b7.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-7913e2ea91e3-r011.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-7913e2ea91e3.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-8b86b18b82b4-r030.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-8b86b18b82b4.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-8d88319ef63a-r009.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-8d88319ef63a.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-910dd269ac3d-r040.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-910dd269ac3d.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-96fcb580a224-r013.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-96fcb580a224.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9ac3647d16a6-r048.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9ac3647d16a6.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9ec82548d3e0-r024.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9ec82548d3e0.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9f87d6a15b1b-r003.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-9f87d6a15b1b.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-a8567c10f6fa-r020.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-a8567c10f6fa.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-ac9c778f5ab5-r014.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-ac9c778f5ab5.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-afb7b7d9a136-r023.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-afb7b7d9a136.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-be66aa399446-r007.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-be66aa399446.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-bec7ea7a357c-r041.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-bec7ea7a357c.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c1a284808a32-r034.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c1a284808a32.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c9910f009655-r019.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c9910f009655.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c9b1eccfcffe-r046.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-c9b1eccfcffe.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d16ec106456f-r016.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d16ec106456f.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d5916f1f0f99-r035.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d5916f1f0f99.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d65b474431e7-r032.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-d65b474431e7.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-daed8c281c38-r002.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-daed8c281c38.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-dea9b905e3c6-r043.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-dea9b905e3c6.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e3257a8e7e51-r027.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e3257a8e7e51.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e6337f43ec41-r028.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e6337f43ec41.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e7835acd68a6-r033.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-e7835acd68a6.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-f4af07bc7fff-r042.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-f4af07bc7fff.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-fac421155d9f-r006.pt",
+      "size": 495558,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1-fac421155d9f.json",
+      "size": 694,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

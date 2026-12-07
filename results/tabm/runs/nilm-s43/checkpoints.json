@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "nilm",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "nilm",
+    "seed": "43",
+    "round": "50",
+    "ref": "ttalgies/tabm-10k-fl-nilm-s43/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-nilm-s43-r050.zip",
+      "size": 262177336,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

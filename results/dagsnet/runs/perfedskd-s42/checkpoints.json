@@ -1,0 +1,183 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "perfedskd",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "perfedskd",
+    "seed": "42",
+    "round": "50",
+    "ref": "anduyvo06/dagsnet-10k-fl-perfedskd-s42/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state.pt.part005",
+      "size": 9075924,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state_rank1.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state_rank1.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-perfedskd-s42-r050-state_rank1.pt.part005",
+      "size": 7480208,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-09876549ea1d-r003.pt",
+      "size": 1616582,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-09876549ea1d.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-657ff39b3314-r004.pt",
+      "size": 1616582,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-657ff39b3314.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-9cd416f61f30-r005.pt",
+      "size": 1616582,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-cbb59d0c5526-r002.pt",
+      "size": 1616582,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-cbb59d0c5526.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c-3c63baa6-source_manifest.json",
+      "size": 17143,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c-bfb712b3-cms_r050.npz",
+      "size": 568307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c-d9be80d5-config.json",
+      "size": 840,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c-edfa8512-rounds.jsonl",
+      "size": 63974,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c-r001.pt",
+      "size": 1616582,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-001",
+      "asset": "anduyvo06--dagsnet-10k-fl-perfedskd-s42--1-e30027befa8c.json",
+      "size": 2383,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

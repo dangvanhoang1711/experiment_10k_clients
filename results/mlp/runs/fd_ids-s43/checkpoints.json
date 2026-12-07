@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "fd_ids",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "mlp",
+    "method": "fd_ids",
+    "seed": "43",
+    "round": "50",
+    "ref": "nguyntngquckhnh/mlp-10k-fl-fd-ids-s43/1",
+    "release": "checkpoints-10k-mlp-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mlp-v1/mlp-checkpoint-manifest-40-aed53d9b92fd.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-fd-ids-s43-r050-state.pt",
+      "size": 38753,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-fd-ids-s43-r050-state_rank1.pt",
+      "size": 37859,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

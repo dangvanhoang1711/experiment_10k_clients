@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "v2x_htfl",
+  "seed": 43,
+  "official_ref": "minhtriethihi/mix128-10k-case3-v2x-htfl-s43-a4/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_PRESENT"
+}

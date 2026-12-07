@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "afpha",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.9131026001213777,
+      "precision_macro": 0.917975127866137,
+      "precision_micro": 0.9131026001213777,
+      "precision_weighted": 0.8968069476171019,
+      "recall_macro": 0.8678378241788264,
+      "recall_micro": 0.9131026001213777,
+      "recall_weighted": 0.9131026001213776,
+      "f1_macro": 0.8773523479526544,
+      "f1_micro": 0.9131026001213777,
+      "f1_weighted": 0.8915759701995233
+    }
+  }
+}

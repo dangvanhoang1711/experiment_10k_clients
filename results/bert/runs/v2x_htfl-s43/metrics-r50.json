@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9405269479193712,
+      "precision_macro": 0.9341507666686553,
+      "precision_micro": 0.9405269479193712,
+      "precision_weighted": 0.940564083148778,
+      "recall_macro": 0.9163081031311047,
+      "recall_micro": 0.9405269479193712,
+      "recall_weighted": 0.9405269479193712,
+      "f1_macro": 0.923519795501887,
+      "f1_micro": 0.9405269479193712,
+      "f1_weighted": 0.9389623554268288
+    },
+    "client_proto": {
+      "accuracy": 0.9284439484924546,
+      "precision_macro": 0.9061107150748147,
+      "precision_micro": 0.9284439484924546,
+      "precision_weighted": 0.930398199904202,
+      "recall_macro": 0.9131881392821144,
+      "recall_micro": 0.9284439484924546,
+      "recall_weighted": 0.9284439484924547,
+      "f1_macro": 0.9076795913909798,
+      "f1_micro": 0.9284439484924546,
+      "f1_weighted": 0.9288880896541567
+    }
+  }
+}

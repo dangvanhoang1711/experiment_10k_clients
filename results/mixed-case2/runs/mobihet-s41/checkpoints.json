@@ -1,0 +1,85 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "mobihet",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case2",
+    "method": "DT",
+    "seed": "41",
+    "round": "50",
+    "ref": "heykewtiie/willow-rivulet/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "3",
+    "bytes": "891853522",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts/10k-mixed-case2-dt-s41-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s41-r050-manifest.json",
+      "size": 1070,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s41-r050-state_rank0.pt.zst",
+      "size": 379966412,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case2-mobihet-s41-r050-state_rank1.pt.zst",
+      "size": 381456288,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r002-smoke-state_rank0.pt",
+      "size": 9396381,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r002-smoke-state_rank1.pt",
+      "size": 9197341,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r050-evidence.zip",
+      "size": 29759960,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r050-manifest.json",
+      "size": 1212,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r050-state_rank0.pt",
+      "size": 430458717,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mixed-case2-dt-s41-r050-state_rank1.pt",
+      "size": 431634845,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

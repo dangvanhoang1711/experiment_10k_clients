@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "apfed",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-apfed-s41/anduyvo06--bert-10k-fl-apfed-s41-xresume-r35--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

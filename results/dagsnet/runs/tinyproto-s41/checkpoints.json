@@ -1,0 +1,890 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "tinyproto",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "tinyproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "buidinh0303/dagsnet-10k-fl-tinyproto-s41/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state.pt.part005",
+      "size": 48534060,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state_rank1.pt.part003",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state_rank1.pt.part004",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-tinyproto-s41-r050-state_rank1.pt.part005",
+      "size": 46930216,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-005ffa6c94f2-r046.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-005ffa6c94f2.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-02788bff59ea-r043.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-02788bff59ea.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-03bb40a6e573-r042.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-03bb40a6e573.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-07bc8c8efa9d-r001.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-07bc8c8efa9d.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-0e20f4196bdc-r045.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-0e20f4196bdc.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-134c310d66bc-r032.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-134c310d66bc.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-1430535d9dd0-r024.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-1430535d9dd0.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-21a8f990b5e8-r009.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-21a8f990b5e8.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-324a09ec8e61-r030.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-324a09ec8e61.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2-18fa9814-rounds.jsonl",
+      "size": 120121,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2-3ade170e-cms_r050.npz",
+      "size": 1169257,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2-3c63baa6-source_manifest.json",
+      "size": 16939,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2-5d4db674-config.json",
+      "size": 791,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2-r002.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-353c8df364a2.json",
+      "size": 2395,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3b1da4fca6a1-r033.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3b1da4fca6a1.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3c6eeb747fb1-r028.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3c6eeb747fb1.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3e44c0d8e9fb-r035.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-3e44c0d8e9fb.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-4ac8152002ef-r019.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-4ac8152002ef.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-50d7cf587615-r016.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-50d7cf587615.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-5ac82ea9e44e-r034.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-5ac82ea9e44e.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-5cd8d4806fa4-r026.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-5cd8d4806fa4.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-62fe0a333df0-r012.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-62fe0a333df0.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-648e8ce9aa3c-r004.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-648e8ce9aa3c.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-650e9c0ab3d8-r037.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-650e9c0ab3d8.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-688f8154c97e-r039.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-688f8154c97e.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-18fa9814-rounds.jsonl",
+      "size": 120121,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-3ade170e-cms_r050.npz",
+      "size": 1169257,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-3c63baa6-source_manifest.json",
+      "size": 16939,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-5d4db674-config.json",
+      "size": 791,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-state_rank1.pt.part02",
+      "size": 1800000000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-state_rank1.pt.part03",
+      "size": 1800000000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-state_rank1.pt.part04",
+      "size": 1800000000,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d-state_rank1.pt.part05",
+      "size": 816107816,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6a345f73cd8d.json",
+      "size": 3409,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6e55cc281067-r041.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-6e55cc281067.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-7e6b65ec3cbd-r017.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-7e6b65ec3cbd.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-7e6cbcf115cb-r048.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-7e6cbcf115cb.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-82b0b8210b54-r031.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-82b0b8210b54.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8393988f89cc-r036.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8393988f89cc.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8a4cbdb4ee91-r014.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8a4cbdb4ee91.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8c07d7a2d7ae-r018.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-8c07d7a2d7ae.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-90f655b89732-r007.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-90f655b89732.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-93a44122a710-r008.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-93a44122a710.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-9e382087c159-r011.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-9e382087c159.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-b5dd6c025c1b-r021.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-b5dd6c025c1b.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bacb31cd45be-r022.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bacb31cd45be.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bd38fbf37715-r015.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bd38fbf37715.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bf322a1a1083-r038.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bf322a1a1083.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bf7ac196ebac-r040.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-bf7ac196ebac.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c38cfdca9a82-r013.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c38cfdca9a82.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c52ec14841cf-r020.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c52ec14841cf.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c73652f2cb2c-r044.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c73652f2cb2c.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c7f170cc52ff-r027.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c7f170cc52ff.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c93bd8a66c56-r047.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-c93bd8a66c56.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-cdac1ee45dcd-r050.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-cdac1ee45dcd.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-d4e45eda8520-r029.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-d4e45eda8520.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-d6bfbc56d634-r023.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-d6bfbc56d634.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-e7ae5b9a67ca-r049.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-e7ae5b9a67ca.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-eb3a9cb0d1e4-r003.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-eb3a9cb0d1e4.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-ec621505daae-r005.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-ec621505daae.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-ec96afbeef44-r006.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-ec96afbeef44.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-f23585a8dfe1-r025.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-f23585a8dfe1.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-fb86c29bc39a-r010.pt",
+      "size": 98189,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-002",
+      "asset": "buidinh0303--dagsnet-10k-fl-tinyproto-s41--1-fb86c29bc39a.json",
+      "size": 660,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

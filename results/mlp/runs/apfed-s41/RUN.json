@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "apfed",
+  "seed": 41,
+  "official_ref": "nguynkhacao/mlp-10k-fl-apfed-s41/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_PRESENT"
+}

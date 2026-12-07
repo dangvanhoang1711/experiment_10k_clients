@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "perfedskd",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-perfedskd-s42/iamabighotdog--bert-10k-fl-perfedskd-s42-resume1--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

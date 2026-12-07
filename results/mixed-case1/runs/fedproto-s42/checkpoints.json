@@ -1,0 +1,85 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "fedproto",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "fedproto",
+    "seed": "42",
+    "round": "50",
+    "ref": "odixe0502/mix128-10k-case1-fedproto-s42-a3/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case1-fedproto-s42-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-fedproto-s42-r002-smoke-state_rank0.pt",
+      "size": 18332093,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-fedproto-s42-r002-smoke-state_rank1.pt",
+      "size": 8060349,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-manifest.json",
+      "size": 1972,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank0.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank0.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank0.pt.zst.part03",
+      "size": 368557047,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank1.pt.zst.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank1.pt.zst.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedproto-s42-r050-state_rank1.pt.zst.part03",
+      "size": 253921469,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

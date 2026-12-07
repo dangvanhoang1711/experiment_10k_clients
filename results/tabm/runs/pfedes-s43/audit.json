@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "pfedes",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-tabm-baseline-rounds.zip::tabm-pfedes-s43/hngc31256--tabm-10k-fl-pfedes-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

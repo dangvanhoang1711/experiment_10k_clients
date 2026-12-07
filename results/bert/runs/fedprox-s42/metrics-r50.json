@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "fedprox",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.904832846741956,
+      "precision_macro": 0.9074310933525002,
+      "precision_micro": 0.904832846741956,
+      "precision_weighted": 0.8907287615896464,
+      "recall_macro": 0.8673493281621705,
+      "recall_micro": 0.904832846741956,
+      "recall_weighted": 0.904832846741956,
+      "f1_macro": 0.8717401584169883,
+      "f1_micro": 0.904832846741956,
+      "f1_weighted": 0.8832215793332918
+    }
+  }
+}

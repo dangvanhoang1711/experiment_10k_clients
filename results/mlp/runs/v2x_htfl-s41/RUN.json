@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "official_ref": "nguynkhacao/mlp-10k-fl-v2x-htfl-s41/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_PRESENT"
+}

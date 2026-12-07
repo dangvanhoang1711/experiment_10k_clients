@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "apfed",
+  "seed": 41,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-apfed-s41/hoanghien269--dagsnet-10k-fl-apfed-s41-repair4--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

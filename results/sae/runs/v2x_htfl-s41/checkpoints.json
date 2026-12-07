@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "sae",
+    "method": "v2x_htfl",
+    "seed": "41",
+    "round": "50",
+    "ref": "kinhongkhctrung/sae-10k-fl-v2x-htfl-s41/1",
+    "release": "checkpoints-10k-sae-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-sae-v1/sae-checkpoint-manifest-42-caf45c905e7c.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-v2x-htfl-s41-r050-state.pt",
+      "size": 329763151,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-sae-v1",
+      "asset": "10k-sae-v2x-htfl-s41-r050-state_rank1.pt",
+      "size": 329696377,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

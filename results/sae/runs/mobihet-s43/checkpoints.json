@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "mobihet",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "sae",
+    "method": "DT",
+    "seed": "43",
+    "round": "50",
+    "ref": "khunglongtrex/pumice-stairwell/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "3",
+    "bytes": "487122872",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts/10k-sae-dt-s43-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-sae-dt-s43-r050-evidence.zip",
+      "size": 32859948,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-sae-dt-s43-r050-local-models.tar",
+      "size": 4823040,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-sae-dt-s43-r050-manifest.json",
+      "size": 1181,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-sae-dt-s43-r050-state.pt",
+      "size": 227196171,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-sae-dt-s43-r050-state_rank1.pt",
+      "size": 227066753,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-RUN_STATUS.json",
+      "size": 1960,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-cms_r050.npz",
+      "size": 581031,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-config.json",
+      "size": 2391,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-experiment_manifest.json",
+      "size": 9188,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-manifest.json",
+      "size": 3063,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-rounds.jsonl",
+      "size": 78858,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-source_manifest.json",
+      "size": 7377,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-state.pt",
+      "size": 227196171,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-sae-mobihet-s43-r050-state_rank1.pt",
+      "size": 227066753,
+      "category": "ARCHIVE",
+      "round": 50
+    }
+  ]
+}

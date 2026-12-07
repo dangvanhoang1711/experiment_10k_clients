@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 43,
+  "official_ref": "buidinh0303/mlp-10k-fl-canperfl-s43-r10-checkpoint-rerun/1",
+  "round_start": 1,
+  "round_end": 10,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_AUDITED"
+}

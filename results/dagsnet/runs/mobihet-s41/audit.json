@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "mobihet",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::dagsnet-mobihet-s41/sunny0703--oystercatcher-lagoon--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

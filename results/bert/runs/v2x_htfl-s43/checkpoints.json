@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "v2x_htfl",
+    "seed": "43",
+    "round": "50",
+    "ref": "phamquang0606/bert-10k-fl-v2x-htfl-s43-resume-r31/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-41-ab9692f8646d.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-v2x-htfl-s43-r050-state.pt",
+      "size": 1643552079,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-v2x-htfl-s43-r050-state_rank1.pt",
+      "size": 1643222777,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

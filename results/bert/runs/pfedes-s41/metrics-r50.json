@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9335016745868145,
+      "precision_macro": 0.9179919088346684,
+      "precision_micro": 0.9335016745868145,
+      "precision_weighted": 0.9331764684613145,
+      "recall_macro": 0.9063467642931375,
+      "recall_micro": 0.9335016745868145,
+      "recall_weighted": 0.9335016745868145,
+      "f1_macro": 0.9107092869428537,
+      "f1_micro": 0.9335016745868145,
+      "f1_weighted": 0.932122970296944
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "perfedskd",
+  "seed": 41,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-perfedskd-s41/hoangdv1711--bert-10k-fl-perfedskd-s41-xresume-r49--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

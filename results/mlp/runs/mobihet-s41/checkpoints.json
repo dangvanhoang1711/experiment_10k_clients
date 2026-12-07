@@ -1,0 +1,120 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "mobihet",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mlp",
+    "method": "DT",
+    "seed": "41",
+    "round": "50",
+    "ref": "odixe0502/magpie-trellis/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "3",
+    "bytes": "487204603",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts/10k-mlp-dt-s41-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mlp-dt-s41-r050-evidence.zip",
+      "size": 33461999,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mlp-dt-s41-r050-local-models.tar",
+      "size": 4823040,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mlp-dt-s41-r050-manifest.json",
+      "size": 1175,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mlp-dt-s41-r050-state.pt",
+      "size": 226935883,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-mlp-dt-s41-r050-state_rank1.pt",
+      "size": 226806721,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-RUN_STATUS.json",
+      "size": 1951,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-cms_r050.npz",
+      "size": 559286,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-config.json",
+      "size": 2214,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-experiment_manifest.json",
+      "size": 9188,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-manifest.json",
+      "size": 3057,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-rounds.jsonl",
+      "size": 78971,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-source_manifest.json",
+      "size": 7377,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-state.pt",
+      "size": 226935819,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-mlp-mobihet-s41-r050-state_rank1.pt",
+      "size": 226806721,
+      "category": "ARCHIVE",
+      "round": 50
+    }
+  ]
+}

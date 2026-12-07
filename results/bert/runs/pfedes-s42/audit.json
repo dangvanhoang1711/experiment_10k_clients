@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 42,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "PROXY_SAME_SEED_HISTORY",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-pfedes-s42/hoangdang1711--bert-10k-fl-pfedes-s42-resume-r27--2/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

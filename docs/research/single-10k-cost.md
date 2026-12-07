@@ -35,7 +35,7 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
 - 29/11: 90/90 trace audit PASS. Notebook c1 thiếu `bert/scripts/run_t3.py` trong source nhúng nên `bert-mobihet` lỗi.
   Builder đã thêm file. Bản c2 chỉ chạy `bert-mobihet`, COMPLETE và audit lúc 17:58 (+07).
 
-[Hồ sơ MobiHet L4 trước DT](../../experiments/archive/mobihet-pre-dt/README.md) giữ kết quả và hướng dẫn tái lập.
+[Hồ sơ MobiHet L4 trước DT](../../archive/results/mobihet-pre-dt/README.md) giữ kết quả và hướng dẫn tái lập.
 
 ## MobiHet DT
 
@@ -55,17 +55,22 @@ và bổ sung MobiHet (L4 bỏ LA) cho 6 backbone × seed 41/42/43.
 | mixed-case3 | client | 0.9407 | 0.9224 |
 
 Byte truyền thông là trung bình ba seed, tính bootstrap và payload hai chiều trong 50 round.
-FLOP lấy source frozen của seed 42. Harness dùng panel 200 subclient đã khóa cùng đối chứng, đếm eager trên RTX 3050.
+FLOP g1 dùng source frozen của seed 42, panel 200 subclient và đếm eager trên Kaggle 2×T4.
 Chi phí R50 bằng bootstrap + R1 + 49 × R2, tách preprocessing và evaluation. CSV có thêm ước lượng toàn 10k theo tỷ lệ số dòng train.
 
-FLOP dưới đây là bản đo cũ (packing 4096, chỉ 4 kịch bản); bản đo lại theo cấu hình chung g1 cho cả 9 kịch bản đang chạy.
+FLOP dưới đây đo theo cấu hình chung **g1** (`group_rows=64`, panel 200, seed 42, R50 = bootstrap + R1 + 49×R2, đệm 0,47–0,62%) cho đủ 9 kịch bản. Bản cũ g4096 đã lưu tại [archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv](../../archive/compute-g4096/10k-mobihet-dt-compute-g4096.csv). Còn 1 ô `so đối chứng` (`cnn-bigru-attention`) chờ baseline FedAvg g1.
 
 | Kịch bản | TFLOP R50 trên panel | So đối chứng | kB/subclient R50 |
 |---|---:|---:|---:|
-| tabm | 33.191 | 2.015× FedAvg | 331.13 |
-| sae | 7.861 | 1.976× FedAvg | 332.05 |
-| mlp | 12.154 | 1.991× FedAvg | 329.86 |
-| mixed-case2 | 107.249 | 1.952× FedProto | 330.35 |
+| dagsnet | 697.481 | 1.161× FedAvg | 323.55 |
+| bert | 2113.803 | 1.162× FedAvg | 327.65 |
+| cnn-bigru-attention | 1271.607 | chờ FedAvg g1 | 330.10 |
+| tabm | 5.347 | 1.210× FedAvg | 331.13 |
+| sae | 1.436 | 1.345× FedAvg | 332.05 |
+| mlp | 2.099 | 1.281× FedAvg | 329.86 |
+| mixed-case1 | 1252.297 | 1.221× FedProto | 327.60 |
+| mixed-case2 | 6.937 | 1.231× FedProto | 330.35 |
+| mixed-case3 | 748.302 | 1.252× FedProto | 329.23 |
 
-[CSV FLOP](../../reports/10k-mobihet-dt-compute.csv) · [CSV payload](../../reports/10k-mobihet-dt-communication.csv) ·
-[CSV 10 metric](../../reports/10k-mobihet-dt-results.csv).
+[CSV FLOP](../../reports/10k-mobihet-dt-compute.csv) · [CSV payload](../../results/mobihet/communication.csv) ·
+[CSV 10 metric](../../results/mobihet/results.csv).

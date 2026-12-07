@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "fedproto",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-tabm-baseline-rounds.zip::tabm-fedproto-s41/hoangdangnhi--tabm-10k-fl-fedproto-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

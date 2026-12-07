@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "apfed",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "apfed",
+    "seed": "43",
+    "round": "50",
+    "ref": "hibwyli/tabm-10k-fl-apfed-s43/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-apfed-s43-r050.zip",
+      "size": 350927824,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

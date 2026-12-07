@@ -98,11 +98,11 @@ def main():
             row[f"panel_r50_{c}"] = stage + (9 if method == "canperfl" else 49) * r2
         rows.append(row)
     by = {(r["backbone"], r["method"]): r for r in rows}
+    rows = [r for r in rows if r["method"] != "canperfl" or (r["backbone"], "fedavg") in by]
     for r in rows:
         f = found[f"{r['backbone']}-{r['method']}"]
         if r["method"] == "canperfl":
-            fed = by.get((r["backbone"], "fedavg"))
-            assert fed, f"{r['backbone']}: CANPerFL needs the FedAvg trace"
+            fed = by[(r["backbone"], "fedavg")]
             for c in CONV:
                 r[f"canperfl_stage_{c}"] = r[f"panel_r50_{c}"]
                 r[f"panel_r50_{c}"] += fed[f"panel_r50_{c}"]

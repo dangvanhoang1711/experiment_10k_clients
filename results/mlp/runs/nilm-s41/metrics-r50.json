@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "nilm",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.92167788388968,
+      "precision_macro": 0.9462004105048831,
+      "precision_micro": 0.92167788388968,
+      "precision_weighted": 0.9290081048893896,
+      "recall_macro": 0.8559449053796473,
+      "recall_micro": 0.92167788388968,
+      "recall_weighted": 0.92167788388968,
+      "f1_macro": 0.8875423900490997,
+      "f1_micro": 0.92167788388968,
+      "f1_weighted": 0.9170033572939471
+    },
+    "proxy": {
+      "accuracy": 0.8663791300492881,
+      "precision_macro": 0.811799137977834,
+      "precision_micro": 0.8663791300492881,
+      "precision_weighted": 0.8403859820683233,
+      "recall_macro": 0.7300331545726062,
+      "recall_micro": 0.8663791300492881,
+      "recall_weighted": 0.8663791300492881,
+      "f1_macro": 0.753117865124372,
+      "f1_micro": 0.8663791300492881,
+      "f1_weighted": 0.8413671263959221
+    }
+  }
+}

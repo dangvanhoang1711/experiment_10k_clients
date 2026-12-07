@@ -1,0 +1,246 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "fedtgp",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "fedtgp",
+    "seed": "41",
+    "round": "50",
+    "ref": "hunhtnduytn/mix128-10k-case1-fedtgp-s41-replay1130/1",
+    "release": "checkpoints-10k-mixed-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mixed-v1/mixed-case1-fedtgp-s41-replay1130-r050-manifest.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-fedtgp-s41-r002-smoke-state_rank0.pt",
+      "size": 18474001,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "archive-10k-orico-20261204",
+      "asset": "10k-mixed-case1-fedtgp-s41-r002-smoke-state_rank1.pt",
+      "size": 8202257,
+      "category": "ARCHIVE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-RUN_STATUS.json",
+      "size": 207,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-cms_r050.npz",
+      "size": 1203146,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-config.json",
+      "size": 101829,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-experiment_manifest.json",
+      "size": 8842,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-manifest.json",
+      "size": 4542,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-rounds.jsonl",
+      "size": 614850,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-source_manifest.json",
+      "size": 8259,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank0.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank0.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank0.pt.part03",
+      "size": 690799761,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank1.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mixed-v1",
+      "asset": "10k-mixed-case1-fedtgp-s41-r050-replay1130-state_rank1.pt.part03",
+      "size": 567097361,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-5cd490fe1642-state_rank1.pt",
+      "size": 8202257,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-5cd490fe1642.json",
+      "size": 707,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-0ce627e4-RUN_STATUS.json",
+      "size": 207,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-193cb97d-config.json",
+      "size": 3197,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-3c63baa6-source_manifest.json",
+      "size": 8259,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-474fb42e-checkpoint.json",
+      "size": 308,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-4dde89e7-checkpoint.json",
+      "size": 307,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-57a94b28-cms_r002.npz",
+      "size": 2038,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-69072381-config.json",
+      "size": 101829,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-6f41617b-cms_r050.npz",
+      "size": 1203146,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-72d57eaf-experiment_manifest.json",
+      "size": 8842,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-ae1b2f75-RUN_STATUS.json",
+      "size": 207,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-d6253858-rounds.jsonl",
+      "size": 20956,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-ee4c915c-rounds.jsonl",
+      "size": 614850,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2-state_rank0.pt",
+      "size": 18474001,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-10k-recovery-20261202-007",
+      "asset": "hunhtnduytn--mix128-10k-case1-fedtgp-s41-replay1130--1-f19aa7ba76c2.json",
+      "size": 5844,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

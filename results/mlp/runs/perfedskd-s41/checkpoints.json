@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "perfedskd",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "mlp",
+    "method": "perfedskd",
+    "seed": "41",
+    "round": "50",
+    "ref": "hoangdangnhi/mlp-10k-fl-perfedskd-s41/1",
+    "release": "checkpoints-10k-mlp-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-mlp-v1/mlp-checkpoint-manifest-40-aed53d9b92fd.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-perfedskd-s41-r050-state.pt",
+      "size": 152120216,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mlp-v1",
+      "asset": "10k-mlp-perfedskd-s41-r050-state_rank1.pt",
+      "size": 152089004,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

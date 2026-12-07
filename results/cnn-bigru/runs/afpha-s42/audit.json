@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "afpha",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-cnn-bigru-baseline-rounds.zip::cnn-bigru-afpha-s42/buidinh0303--cnn-bigru-attention-10k-fl-afpha-s42--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

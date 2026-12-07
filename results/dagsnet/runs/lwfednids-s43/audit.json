@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "lwfednids",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-lwfednids-s43/voxuandatapply--dagsnet-10k-fl-lwfednids-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

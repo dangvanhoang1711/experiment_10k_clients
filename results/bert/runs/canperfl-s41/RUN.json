@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "canperfl",
+  "seed": 41,
+  "official_ref": "luciadang/bert-10k-fl-canperfl-s41/1",
+  "round_start": 1,
+  "round_end": 10,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_PRESENT"
+}

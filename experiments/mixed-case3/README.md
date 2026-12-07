@@ -7,4 +7,4 @@
 - [Byte](../../reports/10k-mixed-10k-communication.csv) · [Protocol chung](../../docs/research/protocol.md).
 
 `MISSING` là ô thiếu kết quả. `HISTORY_ONLY` có đủ lịch sử round. `CM_PRESENT` có thêm CM cuối. `CM_AUDITED` lấy trực tiếp số đã đối chiếu CM.
-[Bàn giao và trạng thái checkpoint](../../docs/operations/continue.md) · [MobiHet trước DT](../archive/mobihet-pre-dt/README.md).
+[Bàn giao và trạng thái checkpoint](../../docs/operations/continue.md) · [MobiHet trước DT](../../archive/results/mobihet-pre-dt/README.md).

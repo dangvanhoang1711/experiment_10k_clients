@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "mobihet",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::tabm-mobihet-s43/thuyanh316--cliffside-morrow--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

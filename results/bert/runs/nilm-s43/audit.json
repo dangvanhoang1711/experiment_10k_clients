@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "nilm",
+  "seed": 43,
+  "table_status": "CM_AUDITED",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-nilm-s43/minhiw--bert-10k-fl-nilm-s43-resume-r31--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

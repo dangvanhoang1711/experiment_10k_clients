@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "apfed",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mlp-baseline-rounds.zip::mlp-apfed-s43/hoangdang1711--mlp-10k-fl-apfed-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,190 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "pfedes",
+    "seed": "42",
+    "round": "50",
+    "ref": "hoangdang1711/bert-10k-fl-pfedes-s42-resume-r27/2",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-41-ab9692f8646d.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state.pt.part001.slice012",
+      "size": 82318174,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice001",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice002",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice003",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice004",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice005",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice006",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice007",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice008",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice009",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice010",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice011",
+      "size": 134217728,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-pfedes-s42-r050-state_rank1.pt.part001.slice012",
+      "size": 82005734,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

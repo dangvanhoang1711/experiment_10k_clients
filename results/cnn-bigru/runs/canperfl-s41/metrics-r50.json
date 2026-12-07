@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "canperfl",
+  "seed": 41,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.9357889803447466,
+      "precision_macro": 0.9233386747880622,
+      "precision_micro": 0.9357889803447466,
+      "precision_weighted": 0.935638961940952,
+      "recall_macro": 0.8877351545914349,
+      "recall_micro": 0.9357889803447466,
+      "recall_weighted": 0.9357889803447464,
+      "f1_macro": 0.902916497217758,
+      "f1_micro": 0.9357889803447466,
+      "f1_weighted": 0.9340635530708253
+    },
+    "global": {
+      "accuracy": 0.8710583664672268,
+      "precision_macro": 0.837566737109194,
+      "precision_micro": 0.8710583664672268,
+      "precision_weighted": 0.8485089181474597,
+      "recall_macro": 0.7490181007780878,
+      "recall_micro": 0.8710583664672268,
+      "recall_weighted": 0.8710583664672267,
+      "f1_macro": 0.7631507897481687,
+      "f1_micro": 0.8710583664672268,
+      "f1_weighted": 0.847487908536987
+    }
+  }
+}

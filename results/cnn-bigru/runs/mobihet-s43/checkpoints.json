@@ -1,0 +1,148 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet",
+  "seed": 43,
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru-attention",
+    "method": "DT",
+    "seed": "43",
+    "round": "50",
+    "ref": "tamnp2807/pipit-seafront/1",
+    "release": "checkpoints-10k-mobihet-dt-v1",
+    "files": "4",
+    "bytes": "4890454261",
+    "backup": "VERIFIED",
+    "evidence": "release-receipts-dec05/10k-cnn-bigru-attention-dt-s43-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-config.json",
+      "size": 2337,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-models.tar",
+      "size": 199331840,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-rounds.jsonl",
+      "size": 80392,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-state.pt.part002",
+      "size": 453177611,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-dt-v1",
+      "asset": "10k-cnn-bigru-attention-dt-s43-r050-state_rank1.pt.part002",
+      "size": 452605121,
+      "category": "INTERMEDIATE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-RUN_STATUS.json",
+      "size": 1989,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-cms_r050.npz",
+      "size": 637276,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-config.json",
+      "size": 2292,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-experiment_manifest.json",
+      "size": 9236,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-manifest.json",
+      "size": 3557,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-rounds.jsonl",
+      "size": 79353,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-source_manifest.json",
+      "size": 7377,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-state.pt.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-state.pt.part02",
+      "size": 645471947,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "ARCHIVE",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-v1",
+      "asset": "10k-cnn-bigru-mobihet-s43-r050-state_rank1.pt.part02",
+      "size": 644899521,
+      "category": "ARCHIVE",
+      "round": 50
+    }
+  ]
+}

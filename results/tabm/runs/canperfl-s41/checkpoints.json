@@ -1,0 +1,29 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "canperfl",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "tabm",
+    "method": "canperfl",
+    "seed": "41",
+    "round": "10",
+    "ref": "dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/1",
+    "release": "checkpoints-10k-tabm-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-tabm-v1/tabm-checkpoint-manifest-v2.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-tabm-v1",
+      "asset": "10k-tabm-canperfl-s41-r010.zip",
+      "size": 262040503,
+      "category": "FINAL",
+      "round": 10
+    }
+  ]
+}

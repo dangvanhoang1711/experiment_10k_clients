@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "canperfl",
+  "seed": 41,
+  "official_ref": "dangthiet/tabm-10k-fl-canperfl-s41-r10-checkpoint-rerun/1",
+  "round_start": 1,
+  "round_end": 10,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "CM_AUDITED"
+}

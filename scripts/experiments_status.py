@@ -135,7 +135,7 @@ def render(scenarios, kind):
             "`CM_PRESENT` có thêm CM cuối. `CM_AUDITED` lấy trực tiếp số đã đối chiếu CM.\n"
             f"{pending_note}"
             "[Bàn giao và trạng thái checkpoint](../../docs/operations/continue.md) · "
-            "[MobiHet trước DT](../archive/mobihet-pre-dt/README.md).\n"
+            "[MobiHet trước DT](../../archive/results/mobihet-pre-dt/README.md).\n"
         )
         print(f"{name}: {len(scored)}/{len(runs)} results, {len(cost[name])} FLOP")
 

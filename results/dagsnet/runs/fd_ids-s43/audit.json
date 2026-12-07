@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "fd_ids",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-fd_ids-s43/phamquang0606--dagsnet-10k-fl-fd-ids-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

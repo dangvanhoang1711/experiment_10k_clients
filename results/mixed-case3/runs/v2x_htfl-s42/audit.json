@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mixed-baseline-rounds.zip::mixed-case3-v2x_htfl-s42/tuntrnhvminh--mix128-10k-case3-v2x-htfl-s42-a4-h3--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -2,11 +2,13 @@
 
 Private working repository for the **10,000-client** VeReMi experiment matrix.
 
+[Chỉ mục dự án](INDEX.md) · [Bắt đầu phiên](CONTEXT.md).
+
 Current scope:
 
 - 14 FL baselines × six single backbones × seeds 41/42/43, with 252 final results published.
-- Three fixed mixed cases with 45 audited baseline R50 endpoints. [Archive](experiments/archive/mobihet-pre-dt/README.md) holds MobiHet L4 and links to the 54-endpoint snapshot.
-- MobiHet DT on TabM, SAE, MLP and mixed case2 is tracked in the [live handoff](docs/operations/continue.md).
+- Three fixed mixed cases with 45 audited baseline R50 endpoints. [Archive](archive/results/mobihet-pre-dt/README.md) holds MobiHet L4 and links to the 54-endpoint snapshot.
+- MobiHet (DT version) has audited R50 results across nine scenarios. [Results](reports/10k-mobihet-dt-results.csv).
 - Shared training and evaluation contract with the 5,343-client experiment.
 
 BERT standalone FL from old main is under [bert/](bert/README.md).

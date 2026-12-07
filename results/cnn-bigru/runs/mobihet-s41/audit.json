@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mobihet-dt-rounds.zip::cnn-bigru-mobihet-s41/takids1909--mallard-embankment--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

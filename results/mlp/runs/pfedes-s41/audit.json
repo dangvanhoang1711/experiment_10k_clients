@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "pfedes",
+  "seed": 41,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-mlp-baseline-rounds.zip::mlp-pfedes-s41/hoangdang1711--mlp-10k-fl-pfedes-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

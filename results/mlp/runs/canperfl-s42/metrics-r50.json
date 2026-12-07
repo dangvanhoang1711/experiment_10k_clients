@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "canperfl",
+  "seed": 42,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.9463742817869548,
+      "precision_macro": 0.9473763441438517,
+      "precision_micro": 0.9463742817869548,
+      "precision_weighted": 0.9468901158846019,
+      "recall_macro": 0.9186530707187617,
+      "recall_micro": 0.9463742817869548,
+      "recall_weighted": 0.9463742817869549,
+      "f1_macro": 0.9303429777315235,
+      "f1_micro": 0.9463742817869548,
+      "f1_weighted": 0.9444998394290925
+    },
+    "global": {
+      "accuracy": 0.8857708956415812,
+      "precision_macro": 0.8699492345386326,
+      "precision_micro": 0.8857708956415812,
+      "precision_weighted": 0.8567221093645578,
+      "recall_macro": 0.7970866883006726,
+      "recall_micro": 0.8857708956415812,
+      "recall_weighted": 0.8857708956415811,
+      "f1_macro": 0.8150939335830036,
+      "f1_micro": 0.8857708956415812,
+      "f1_weighted": 0.8634694263478839
+    }
+  }
+}

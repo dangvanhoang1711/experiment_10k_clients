@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "perfedskd",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.942999754270552,
+      "precision_macro": 0.9465988367842648,
+      "precision_micro": 0.942999754270552,
+      "precision_weighted": 0.9444928053924186,
+      "recall_macro": 0.9209686078099338,
+      "recall_micro": 0.942999754270552,
+      "recall_weighted": 0.942999754270552,
+      "f1_macro": 0.9298523676849553,
+      "f1_micro": 0.942999754270552,
+      "f1_weighted": 0.940157123590162
+    }
+  }
+}

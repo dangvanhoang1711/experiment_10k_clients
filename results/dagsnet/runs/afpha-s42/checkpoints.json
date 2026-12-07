@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "afpha",
+  "seed": 42,
+  "final": {
+    "project": "10k",
+    "scenario": "dagsnet",
+    "method": "afpha",
+    "seed": "42",
+    "round": "50",
+    "ref": "dangthiet/dagsnet-10k-fl-afpha-s42/1",
+    "release": "checkpoints-10k-dagsnet-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-dagsnet-v1/dagsnet-checkpoint-manifest-42-a2e156a90f37.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-afpha-s42-r050-state.pt",
+      "size": 1623454,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-dagsnet-v1",
+      "asset": "10k-dagsnet-afpha-s42-r050-state_rank1.pt",
+      "size": 1622438,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

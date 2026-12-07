@@ -1,0 +1,33 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9337851674196344,
+      "precision_macro": 0.9262189579344646,
+      "precision_micro": 0.9337851674196344,
+      "precision_weighted": 0.933776635727317,
+      "recall_macro": 0.9014671568057944,
+      "recall_micro": 0.9337851674196344,
+      "recall_weighted": 0.9337851674196342,
+      "f1_macro": 0.9115292923401895,
+      "f1_micro": 0.9337851674196344,
+      "f1_weighted": 0.9319211053522045
+    },
+    "client_proto": {
+      "accuracy": 0.515758296792177,
+      "precision_macro": 0.5524079044876612,
+      "precision_micro": 0.515758296792177,
+      "precision_weighted": 0.48970767925955716,
+      "recall_macro": 0.6547042499824515,
+      "recall_micro": 0.515758296792177,
+      "recall_weighted": 0.515758296792177,
+      "f1_macro": 0.5813537106759323,
+      "f1_micro": 0.515758296792177,
+      "f1_weighted": 0.4952403016466609
+    }
+  }
+}

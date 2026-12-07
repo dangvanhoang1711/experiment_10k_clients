@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "canperfl",
+  "seed": 42,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-dagsnet-baseline-rounds.zip::dagsnet-canperfl-s42/anduyvo06--dagsnet-10k-fl-canperfl-s42--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "lwfednids",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-bert-baseline-rounds.zip::bert-lwfednids-s43/hoangphung06--bert-10k-fl-lwfednids-s43-xresume-r28--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

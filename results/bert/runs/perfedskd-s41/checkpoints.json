@@ -1,0 +1,36 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "perfedskd",
+  "seed": 41,
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "perfedskd",
+    "seed": "41",
+    "round": "50",
+    "ref": "hoangdv1711/bert-10k-fl-perfedskd-s41-xresume-r49/1",
+    "release": "checkpoints-10k-bert-v1",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "checkpoints-10k-bert-v1/bert-checkpoint-manifest-33-cf63c0e1d063.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-perfedskd-s41-r050-state.pt",
+      "size": 1559043864,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-bert-v1",
+      "asset": "10k-bert-perfedskd-s41-r050-state_rank1.pt",
+      "size": 1558731436,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

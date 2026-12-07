@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "sae",
+  "method": "fedavg",
+  "seed": 43,
+  "table_status": "CM_PRESENT",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "10k-sae-baseline-rounds.zip::sae-fedavg-s43/phamquang0606--sae-10k-fl-fedavg-s43--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}
