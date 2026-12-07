@@ -189,63 +189,63 @@
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-checkpoint.json",
       "size": 308,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-config.json",
       "size": 104388,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-rounds.jsonl",
       "size": 344309,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank0.pt.part001",
       "size": 1992294400,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank0.pt.part002",
       "size": 1992294400,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank0.pt.part003",
       "size": 388734809,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank1.pt.part001",
       "size": 1992294400,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank1.pt.part002",
       "size": 1992294400,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-mixed-case1-dt-s43-r050-state_rank1.pt.part003",
       "size": 264935517,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     }
   ]

@@ -70,35 +70,35 @@
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-bert-dt-s43-r050-config.json",
       "size": 2197,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-bert-dt-s43-r050-models.tar",
       "size": 1884160,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-bert-dt-s43-r050-rounds.jsonl",
       "size": 78320,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-bert-dt-s43-r050-state.pt",
       "size": 1634421899,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
       "tag": "checkpoints-10k-mobihet-dt-v1",
       "asset": "10k-bert-dt-s43-r050-state_rank1.pt",
       "size": 1634011649,
-      "category": "INTERMEDIATE",
+      "category": "FINAL",
       "round": 50
     },
     {
