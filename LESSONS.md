@@ -1,5 +1,14 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 09/12 full-client FLOP scaling & server attribution (`compute/src/build_per_round_costs.py`, `compute/src/measure_server_fullscale.py`):
+  1. `FedTGP._server` và `V2X-HtFL._server` chia `bs = ceil(N_p / 20)` cho 100 server epoch → mạng `TGP`/`GlobalProto` chạy cố định 2.000 bước/round (**$O(1)$**, không tăng theo $K$), chỉ `cdist`/`Pn @ gp.T` tăng $O(N_p)$. Nhân tuyến tính panel 200 lên 10.003 client phóng đại server FLOPs 7–16×; phải đo trực tiếp full `N_p = 106.975` với `with counter.autograd():` (kiểm chéo `panel_check` khớp 99,5–99,8%).
+  2. Mixed-case client scale phải dùng trọng số backbone thực tế $\sum_b c_{b,m} N_b^{\text{full}} / \sum_b c_{b,m} N_b^{\text{panel}}$ thay vì 1 hệ số chung để khử bias lấy mẫu panel 200.
+  3. Trace 10k single-backbone thiếu tag `server.*` khiến aggregation rơi vào `unattributed` (`Server GFLOPs = 0`), còn `PerFed-SKD` có client selection forward nằm trong `round_other`. Phải phân rạch client/server ở mức op trong `detail`.
+
+- 08/12 ablation DT 10k. Audit dùng chung (`audit_mixed_10k.config_identity`, `mobihet_single_10k.audit`) so hp với
+  `MOBIHET_HP` mặc định, nên arm NB/G0 cố ý ghi đè `real_tier_rows`, `synth_tier_rows`, `synth_step_floor` bị FAILED giả dù run khỏe.
+  Audit ablation phải so với hp đã áp arm (`driver.effective_hp`). Đọc message assert trước khi coi run hỏng.
+
 - 02/12 mixed MobiHet chuyển split train/test vào từng `GroupEnv` rồi giải phóng split cha. Probe cần chụp số dòng test trước khi tạo
   mixed method hoặc lấy tổng từ các group. Lỗi đọc `env.test.Y` sau constructor không phản ánh health của round.
 - 24/11 V2X-HtFL a4 trên 2×T4. Case1/3 seed 42 qua audit R1–R2 full-data với CNN loss scale 1024.
