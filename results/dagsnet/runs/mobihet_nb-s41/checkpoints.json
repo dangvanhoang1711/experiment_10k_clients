@@ -1,0 +1,9 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "final": "MISSING",
+  "intermediate": [],
+  "release_assets": []
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "official_ref": "hngc31256/kelp-ledge/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "veremi-nextgen-v4-scaled-10k-clients (10,003 subclients)",
+  "status": "PASS"
+}

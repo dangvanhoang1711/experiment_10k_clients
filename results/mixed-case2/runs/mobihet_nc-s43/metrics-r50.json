@@ -1,0 +1,57 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case2",
+  "method": "mobihet_nc",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.9395715235835548,
+      "precision_macro": 0.9428760864812004,
+      "precision_micro": 0.9395715235835548,
+      "precision_weighted": 0.9403105981317007,
+      "recall_macro": 0.903398604326866,
+      "recall_micro": 0.9395715235835548,
+      "recall_weighted": 0.9395715235835548,
+      "f1_macro": 0.9199659942056919,
+      "f1_micro": 0.9395715235835548,
+      "f1_weighted": 0.9374846081932049
+    },
+    "model/mlp/client": {
+      "accuracy": 0.9478521157577685,
+      "precision_macro": 0.9480009742851228,
+      "precision_micro": 0.9478521157577685,
+      "precision_weighted": 0.9477602833935235,
+      "recall_macro": 0.9252470089954146,
+      "recall_micro": 0.9478521157577685,
+      "recall_weighted": 0.9478521157577685,
+      "f1_macro": 0.9346114202457034,
+      "f1_micro": 0.9478521157577685,
+      "f1_weighted": 0.9461094426701256
+    },
+    "model/sae/client": {
+      "accuracy": 0.9267882878182366,
+      "precision_macro": 0.9298697690602111,
+      "precision_micro": 0.9267882878182366,
+      "precision_weighted": 0.9284625650846142,
+      "recall_macro": 0.8721052618522649,
+      "recall_micro": 0.9267882878182366,
+      "recall_weighted": 0.9267882878182367,
+      "f1_macro": 0.896331002844472,
+      "f1_micro": 0.9267882878182366,
+      "f1_weighted": 0.9244445324737525
+    },
+    "model/tabm/client": {
+      "accuracy": 0.9414631780947036,
+      "precision_macro": 0.948446376286537,
+      "precision_micro": 0.9414631780947036,
+      "precision_weighted": 0.9425520573187945,
+      "recall_macro": 0.9042899090166274,
+      "recall_micro": 0.9414631780947036,
+      "recall_weighted": 0.9414631780947036,
+      "f1_macro": 0.9221917892765804,
+      "f1_micro": 0.9414631780947036,
+      "f1_weighted": 0.9388949745597692
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet_nb",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "dangthiet/jasper-knoll/1::cnn-bigru-attention-10k-fl-mobihet-nb-s43/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

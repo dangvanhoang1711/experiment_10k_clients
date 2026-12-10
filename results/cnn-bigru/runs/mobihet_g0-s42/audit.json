@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet_g0",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "sonlebaodac/nettle-oasis/1::cnn-bigru-attention-10k-fl-mobihet-g0-s42/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

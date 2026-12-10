@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "khanhmay0304/maple-meadow/1::training/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

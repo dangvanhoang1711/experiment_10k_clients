@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "mlp",
+  "method": "mobihet_nb",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "hiulhuy/hemlock-kraal/1::mlp-10k-fl-mobihet-nb-s43/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

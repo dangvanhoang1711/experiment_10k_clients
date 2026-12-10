@@ -1,0 +1,9 @@
+{
+  "scale": "10k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet_nb",
+  "seed": 42,
+  "final": "MISSING",
+  "intermediate": [],
+  "release_assets": []
+}

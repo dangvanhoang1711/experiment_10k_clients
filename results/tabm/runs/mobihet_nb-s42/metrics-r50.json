@@ -1,0 +1,21 @@
+{
+  "scale": "10k",
+  "scenario": "tabm",
+  "method": "mobihet_nb",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "private": {
+      "accuracy": 0.9402517994038948,
+      "precision_macro": 0.9459532384359557,
+      "precision_micro": 0.9402517994038948,
+      "precision_weighted": 0.9414250137316283,
+      "recall_macro": 0.897461669438268,
+      "recall_micro": 0.9402517994038948,
+      "recall_weighted": 0.9402517994038947,
+      "f1_macro": 0.9171416778141255,
+      "f1_micro": 0.9402517994038948,
+      "f1_weighted": 0.9378542766860535
+    }
+  }
+}

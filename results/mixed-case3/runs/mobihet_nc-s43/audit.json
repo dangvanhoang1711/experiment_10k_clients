@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case3",
+  "method": "mobihet_nc",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "nhipham228/ivy-junction/1::training/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

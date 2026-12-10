@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "dagsnet",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "hoangdv1711/dahlia-enclave/1::dagsnet-10k-fl-mobihet-g0-s41/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

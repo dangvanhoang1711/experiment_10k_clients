@@ -1,0 +1,13 @@
+{
+  "scale": "10k",
+  "scenario": "bert",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "minhtran0601/delta-dovecote/1::bert-10k-fl-mobihet-nb-s41/rounds.jsonl + minhtran0601/kiwi-rill/1::bert-10k-fl-mobihet-nb-s41/rounds.jsonl + hngc31256/ursa-dune2/1::bert-10k-fl-mobihet-nb-s41/rounds.jsonl::",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "final_checkpoint_inventory"
+  ]
+}

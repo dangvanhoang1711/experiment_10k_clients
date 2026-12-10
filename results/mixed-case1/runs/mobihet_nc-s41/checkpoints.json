@@ -1,0 +1,9 @@
+{
+  "scale": "10k",
+  "scenario": "mixed-case1",
+  "method": "mobihet_nc",
+  "seed": 41,
+  "final": "MISSING",
+  "intermediate": [],
+  "release_assets": []
+}

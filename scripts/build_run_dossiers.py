@@ -124,6 +124,44 @@ def load_verified_rounds_zips(scale: str):
     return found
 
 
+def load_ablation_rounds(scale: str):
+    """10k DT-ablation (G0/NB/NC): (scenario, method, seed) -> (item, raw_bytes, source) from the driver ledger.
+    Each PASS session's rounds.jsonl (training/ for mixed, <run>/ for single) is merged with its parent sessions
+    (later session wins per round); only histories covering rounds 1..R contiguously are returned."""
+    found = {}
+    led = ROOT / "runs/mobihet-dtabl-10k-20261208"
+    if scale != "10k" or not (led / "collection.json").exists():
+        return found
+    results = json.loads((led / "collection.json").read_text())
+    jobs = {f"{j['ref']}/{j.get('version')}": j for j in json.loads((led / "submissions.json").read_text())}
+    for ref, res in results.items():
+        if res.get("status") != "PASS" or ref not in jobs:
+            continue
+        chain, cur = [], ref
+        while cur:
+            chain.append(cur)
+            cur = jobs.get(cur, {}).get("parent_ref")
+        rounds, srcs = {}, []
+        for r in reversed(chain):
+            path = Path(results.get(r, {}).get("path", ""))
+            files = [f for f in path.glob("*/rounds.jsonl") if f.parent.name != "smoke"]
+            if len(files) != 1:
+                break
+            for line in files[0].read_text().splitlines():
+                if line.strip():
+                    rounds[int(json.loads(line)["round"])] = line
+            srcs.append(f"{r}::{files[0].relative_to(path)}")
+        else:
+            last = max(rounds) if rounds else 0
+            if last != res.get("last_round") or sorted(rounds) != list(range(1, last + 1)):
+                continue
+            job = jobs[ref]
+            key = (norm_scen(job["scenario"]), norm_method(job["arm"]), int(job["seed"]))
+            raw = ("\n".join(rounds[i] for i in range(1, last + 1)) + "\n").encode()
+            found[key] = ({"match": "EXACT"}, raw, " + ".join(srcs))
+    return found
+
+
 def collect_official_runs(scale: str):
     """Collect official (scenario, method, seed) -> list of metric rows + official ref."""
     runs = {}
@@ -204,6 +242,8 @@ def main():
     inv, inter = load_inventory(scale)
     rel_assets = load_release_assets()
     rounds_map = load_verified_rounds_zips(scale)
+    for key, val in load_ablation_rounds(scale).items():
+        rounds_map.setdefault(key, val)
 
     built, with_rounds, missing_ref = 0, 0, 0
     for (scen, method, seed), info in sorted(runs.items()):
