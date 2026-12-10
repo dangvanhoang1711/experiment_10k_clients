@@ -6,15 +6,16 @@ DAGSNet, FeatureBERT, CNN-BiGRU-Attention, MLP, TabM và SAE.
 [Hợp đồng dữ liệu](knowledge/dataset-10k.md) · [Ma trận thí nghiệm](archive/results-legacy/10k-experiment-plan.json).
 [Chỉ mục dự án](INDEX.md).
 
-## Trạng thái — 08/12/2026 23:45 (+07): baseline + MobiHet DT HOÀN TẤT; ablation G0/NB/NC 10k ĐANG CHẠY (12/81 PASS)
+## Trạng thái — 10/12/2026: MỌI RUN HOÀN TẤT (baseline 297/297, MobiHet DT 27/27, ablation G0/NB/NC 81/81)
 
-- Mixed **45/45** baseline R50; single-model **252/252** (tổng baseline **297/297**); MobiHet (phiên bản DT) **27/27** R50. Ablation G0/NB/NC 10k (owner 08/12) đang chạy: driver nền + ổ ORICO phải mount — [bàn giao](docs/operations/continue.md).
-  Checkpoint **333/333** ô chính thức VERIFIED. [Bảng baseline](archive/results-legacy/10k-single-model-results.md) · [Bảng theo kịch bản](results/README.md).
-- FLOP g1 (`group_rows` 64): **84/84** đơn model, **15/15** mixed, **9/9** MobiHet DT; trace gốc lưu ở `compute/raw/` + `server-fullscale-measured.json`, bảng per-round full-client 10.003 client ở [per-round-compute.csv](compute/results/per-round-compute.csv). [compute/README.md](compute/README.md) · [Chi phí single-model](docs/research/single-10k-cost.md).
-- Payload **270/270 lượt / 90/90 dòng** + 27/27 MobiHet. [per-round-communication-summary.csv](results/per-round-communication-summary.csv) · [archive](archive/results-legacy/communication/).
-- Hồ sơ run **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`, 5 file như nhau, `rounds.jsonl` trong Git). Release `results-10k-final` 13/13 asset verified.
-- Cấu trúc thư mục đã đồng nhất với 5k (09/12, commit `e013cf3`): xóa `CLAUDE.md`, dời file cũ trong `results/` sang `artifacts/10k-results/` và `archive/results-legacy/`, thêm `results/scenarios.json` và `compute/README.md`.
-  [Bàn giao](docs/operations/continue.md) · [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md).
+- Mixed **45/45** baseline R50; single-model **252/252**; MobiHet (phiên bản DT) **27/27** R50; ablation G0/NB/NC **81/81** PASS R50
+  ([kết quả + chi phí](ablation/README.md)). Checkpoint 333/333 ô chính thức VERIFIED, ablation trên Release `checkpoints-10k-mobihet-ablation-{g0,nb,nc}-v1`.
+  [Bảng baseline](archive/results-legacy/10k-single-model-results.md) · [Bảng theo kịch bản](results/README.md) · [Bàn giao](docs/operations/continue.md).
+- FLOP g1: **84/84** đơn model, **15/15** mixed, **9/9** MobiHet DT, **27/27** ablation; trace ở `compute/raw/` + `server-fullscale-measured.json`,
+  per-round full-client 10.003 ở [per-round-compute.csv](compute/results/per-round-compute.csv). [compute/README.md](compute/README.md) · [Chi phí single-model](docs/research/single-10k-cost.md).
+- Payload 270/270 lượt baseline + 27/27 MobiHet + 81/81 ablation seed. [per-round-communication-summary.csv](results/per-round-communication-summary.csv) · [archive](archive/results-legacy/communication/).
+- Hồ sơ run **405/405** (`results/<kịch bản>/runs/<method>-s<seed>/`, 5 file như nhau, `rounds.jsonl` trong Git). Release `results-10k-final` 13/13 asset verified.
+- Cấu trúc thư mục đồng nhất với 5k (09/12, `e013cf3`). [Bàn giao chung 5k + 10k](../experiment/docs/operations/continue.md).
 
 [Sổ backup](docs/operations/backup.md) giữ các biên nhận GitHub Release và DVC.
 

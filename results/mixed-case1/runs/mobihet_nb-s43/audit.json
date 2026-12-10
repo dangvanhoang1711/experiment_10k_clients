@@ -7,7 +7,5 @@
   "rounds_history_status": "EXACT",
   "rounds_history_source": "hango2011/cedar-causeway/1::training/rounds.jsonl + hango2011/myrtle-plateau/1::training/rounds.jsonl + qwerasdf3004/vale-esplanade/1::training/rounds.jsonl::",
   "metrics_match_table": true,
-  "missing_fields": [
-    "final_checkpoint_inventory"
-  ]
+  "missing_fields": []
 }

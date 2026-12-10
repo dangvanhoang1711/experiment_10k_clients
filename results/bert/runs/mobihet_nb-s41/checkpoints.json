@@ -3,7 +3,146 @@
   "scenario": "bert",
   "method": "mobihet_nb",
   "seed": 41,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "bert",
+    "method": "NB",
+    "seed": "41",
+    "round": "50",
+    "ref": "hngc31256/ursa-dune2/1",
+    "release": "checkpoints-10k-mobihet-ablation-nb-v1",
+    "files": "5",
+    "bytes": "3275097730",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-bert-nb-s41-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-config.json",
+      "size": 2216,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-manifest.json",
+      "size": 2675,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-models.tar",
+      "size": 31969280,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-rounds.jsonl",
+      "size": 52734,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-state.pt",
+      "size": 1634421899,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r034-state_rank1.pt",
+      "size": 1634011649,
+      "category": "INTERMEDIATE",
+      "round": 34
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-config.json",
+      "size": 2216,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-manifest.json",
+      "size": 2868,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-models.tar",
+      "size": 40427520,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-rounds.jsonl",
+      "size": 66768,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-state.pt",
+      "size": 1634421899,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r043-state_rank1.pt",
+      "size": 1634011649,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-config.json",
+      "size": 2216,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-manifest.json",
+      "size": 2072,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-models.tar",
+      "size": 6584320,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-rounds.jsonl",
+      "size": 77646,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-state.pt",
+      "size": 1634421899,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-bert-nb-s41-r050-state_rank1.pt",
+      "size": 1634011649,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }

@@ -3,7 +3,202 @@
   "scenario": "sae",
   "method": "mobihet_g0",
   "seed": 43,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "sae",
+    "method": "G0",
+    "seed": "43",
+    "round": "50",
+    "ref": "fuocs2k6/ivory-lagoon/1",
+    "release": "checkpoints-10k-mobihet-ablation-g0-v1",
+    "files": "25",
+    "bytes": "3357889136",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-sae-g0-s43-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-config.json",
+      "size": 2378,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-manifest.json",
+      "size": 10990,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-models.tar",
+      "size": 4823040,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-rounds.jsonl",
+      "size": 78478,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r005--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r005--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r010--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r010--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r015--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r015--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r020--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r020--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r025--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r025--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r030--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r030--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r035--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r035--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r040--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r040--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r045--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r045--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r050--state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-snapshots--r050--state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-state.pt",
+      "size": 152424783,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-sae-g0-s43-r050-state_rank1.pt",
+      "size": 152392057,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }

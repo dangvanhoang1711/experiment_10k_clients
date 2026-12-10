@@ -13,6 +13,9 @@ and renames only when the byte count equals Content-Length. Files already local 
 backoff; after a pass, the listing is refreshed (signed URLs expire) and missing files are retried, up to --passes.
 Interrupted `.part` files are retained; later attempts request the remaining bytes with HTTP Range, validate
 Content-Range before appending, and safely restart if the server ignores Range.
+--segments N (default 1 = off) splits each file of at least --segment-min MiB into N Range segments fetched in parallel
+to `<name>.segK` (each resumable the same way), concatenated into `<name>.part` and renamed only after every byte is
+present: one HTTP stream tops out near 7.5 MiB/s while 8 streams reach the link (09/12 bench, Kaggle output via WARP).
 Exit status is non-zero if any file is still missing; also validate expected artifacts after the pull.
 The kernel log is written to <dest>/<slug>.log as the CLI does. Credentials come from the environment (kaggle_as.py).
 """
@@ -63,12 +66,60 @@ def fetch(sess, url, out, timeout):
         os.replace(part, out); return 'ok', n - offset
 
 
+def fetch_seg(sess, url, seg, lo, hi, timeout):
+    """Fetch bytes lo..hi (inclusive) into seg, resuming its current length. Raises on a short or invalid transfer."""
+    have = seg.stat().st_size if seg.is_file() else 0
+    want = hi - lo + 1
+    if have > want: seg.unlink(); have = 0
+    if have == want: return 0
+    with sess.get(url, stream=True, timeout=(30, timeout), headers={'Range': f'bytes={lo + have}-{hi}'}) as r:
+        r.raise_for_status()
+        span = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', r.headers.get('Content-Range', ''))
+        if r.status_code != 206 or not span or int(span[1]) != lo + have or int(span[2]) != hi:
+            raise IOError('invalid Content-Range; segment not appended')
+        n = 0
+        with open(seg, 'ab') as f:
+            for chunk in r.iter_content(1 << 20): f.write(chunk); n += len(chunk)
+    if have + n != want: raise IOError(f'{seg.name}: got {have + n} of {want} bytes')
+    return n
+
+
+def fetch_segmented(sess, url, out, timeout, nseg, min_bytes):
+    """-> ('skip'|'ok', bytes), or None when the file is small or a legacy .part exists (caller uses fetch)."""
+    if out.with_name(out.name + '.part').is_file(): return None
+    with sess.get(url, stream=True, timeout=(30, timeout), headers={'Range': 'bytes=0-0'}) as r:
+        r.raise_for_status()
+        span = re.fullmatch(r'bytes 0-0/(\d+)', r.headers.get('Content-Range', ''))
+        if r.status_code != 206 or not span: return None
+        size = int(span[1])
+    if out.is_file() and out.stat().st_size == size: return 'skip', 0
+    if size < min_bytes: return None
+    out.parent.mkdir(parents=True, exist_ok=True)
+    step = -(-size // nseg)
+    spans = [(i, i * step, min(size, (i + 1) * step) - 1) for i in range(nseg) if i * step < size]
+    segs = [out.with_name(f'{out.name}.seg{i}') for i, _, _ in spans]
+    with ThreadPoolExecutor(len(spans)) as ex:
+        got = sum(ex.map(lambda t: fetch_seg(sess, url, segs[t[0]], t[1], t[2], timeout), spans))
+    part = out.with_name(out.name + '.part')
+    with open(part, 'wb') as f:
+        for seg in segs:
+            with open(seg, 'rb') as g:
+                while b := g.read(64 << 20): f.write(b)
+    if part.stat().st_size != size: part.unlink(); raise IOError(f'{out.name}: joined size mismatch')
+    os.replace(part, out)
+    for seg in segs: seg.unlink()
+    return 'ok', got
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('kernel'); ap.add_argument('-p', '--path', required=True)
     ap.add_argument('-j', '--jobs', type=int, default=64); ap.add_argument('--pattern'); ap.add_argument('--passes', type=int, default=4)
     ap.add_argument('--retries', type=int, default=3); ap.add_argument('--timeout', type=float, default=120, help='read timeout per chunk, s')
+    ap.add_argument('--segments', type=int, default=1, help='parallel Range segments per large file (1 = off)')
+    ap.add_argument('--segment-min', type=float, default=256, help='MiB; smaller files use one stream')
     a = ap.parse_args(); dest = Path(a.path); dest.mkdir(parents=True, exist_ok=True); pat = re.compile(a.pattern) if a.pattern else None
-    sess = requests.Session(); sess.mount('https://', requests.adapters.HTTPAdapter(pool_connections=a.jobs, pool_maxsize=a.jobs))
+    sess = requests.Session(); pool = a.jobs * max(1, a.segments)
+    sess.mount('https://', requests.adapters.HTTPAdapter(pool_connections=pool, pool_maxsize=pool))
     t0, total, done, missing = time.monotonic(), 0, set(), set()
     for p in range(a.passes):
         slug, files, log = listing(a.kernel)
@@ -78,7 +129,11 @@ def main():
         def one(item):
             name, url = item
             for k in range(a.retries):
-                try: return name, *fetch(sess, url, dest / name, a.timeout)
+                try:
+                    if a.segments > 1:
+                        res = fetch_segmented(sess, url, dest / name, a.timeout, a.segments, a.segment_min * 2**20)
+                        if res: return name, *res
+                    return name, *fetch(sess, url, dest / name, a.timeout)
                 except Exception as e: err = e; time.sleep(2 ** k)
             return name, 'fail', type(err).__name__  # Exceptions may contain a signed private-output URL.
         missing = set()

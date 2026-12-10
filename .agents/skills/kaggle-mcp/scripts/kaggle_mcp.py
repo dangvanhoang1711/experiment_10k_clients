@@ -84,6 +84,9 @@ def main(argv):
         if tool in KERNEL_WRITES:
             with push_slot(owner):
                 result = run()
+            import kernel_registry    # MCP writes bypass kernels_push: flag the owner until `backfill` adopts the kernel
+            kernel_registry.append(kind="mcp_write", account=owner.lower(), tool=tool,
+                                   error=bool(result.get("isError")))
         else:
             result = run()
     else:

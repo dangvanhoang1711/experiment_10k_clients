@@ -3,7 +3,272 @@
   "scenario": "mixed-case1",
   "method": "mobihet_nc",
   "seed": 42,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "NC",
+    "seed": "42",
+    "round": "50",
+    "ref": "trtai0111/wheat-fountain/1",
+    "release": "checkpoints-10k-mobihet-ablation-nc-v1",
+    "files": "5",
+    "bytes": "8623296890",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-mixed-case1-nc-s42-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-checkpoint.json",
+      "size": 307,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-config.json",
+      "size": 7375,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-manifest.json",
+      "size": 1997,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-rounds.jsonl",
+      "size": 13319,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-state_rank0.pt",
+      "size": 99153437,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r002-smoke-state_rank1.pt",
+      "size": 95761629,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-config.json",
+      "size": 104425,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-manifest.json",
+      "size": 2838,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-rounds.jsonl",
+      "size": 89002,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r013-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "INTERMEDIATE",
+      "round": 13
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-config.json",
+      "size": 104425,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-manifest.json",
+      "size": 2844,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-rounds.jsonl",
+      "size": 295855,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r043-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "INTERMEDIATE",
+      "round": 43
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-config.json",
+      "size": 104425,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-manifest.json",
+      "size": 2841,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-rounds.jsonl",
+      "size": 344231,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank0.pt.part003",
+      "size": 388734809,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nc-v1",
+      "asset": "10k-mixed-case1-nc-s42-r050-state_rank1.pt.part003",
+      "size": 264935517,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }

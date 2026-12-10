@@ -3,13 +3,24 @@
 Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
 exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
 
+## Ablation MobiHet G0/NB/NC — 10/12/2026 (+07)
+
+- Release `checkpoints-10k-mobihet-ablation-{g0,nb,nc}-v1` (~551 GiB): state đủ **96 phiên** (81 R50 + 15 phiên cha `NEEDS_CONTINUATION`),
+  snapshot 5 round của model nhỏ, `models.tar`, `config.json`, `rounds.jsonl`, cùng state smoke R1/R2 của 18 phiên mixed đầu (`<ô>-r002-smoke-*`).
+  `release-states.py` (repo experiment) chia part 1.900 MiB, kiểm digest SHA-256 qua API rồi mới ghi biên nhận; `.pt` local bị xóa sau đó.
+- Biên nhận: `runs/mobihet-dtabl-10k-20261208/release-receipts/` (+ `smoke/`). Cùng nội dung có trên Release, theo khuôn Release DT:
+  `<name>-manifest.json` từng phiên, `10k-mobihet-ablation-<arm>-index.json`, `10k-mobihet-ablation-<arm>-results-cost.zip`.
+- Chỉ mục: 81 dòng FINAL trong [checkpoint-inventory.csv](checkpoint-inventory.csv), mọi asset trong [releases.csv](releases.csv)
+  (`runs/mobihet-dtabl-10k-20261208/finalize_index.py`). Tiêu đề/header chuẩn bằng `../experiment/scripts/release_relabel.py` (dùng chung 5k + 10k).
+- Phục hồi: tải các part theo thứ tự trong manifest, ghép, so SHA-256 từng part và cả file.
+
 ## Danh sách checkpoint chính thức — 06/12/2026 13:30 (+07)
 
 [checkpoint-inventory.csv](checkpoint-inventory.csv), sinh bằng `python scripts/checkpoint_inventory.py` trong repo experiment
 (cùng quy tắc `VERIFIED`: mọi phần còn trên Release đúng kích thước + SHA-256, hoặc asset bằng chứng audit 03/12 còn sống).
 
 - **10k: 329/333 VERIFIED**; 4 ô DT bổ sung còn train (BERT s41/s43, mixed1 s41/s43). BERT dùng ref
-  chính thức thay thế ([overrides](../../results/10k-bert-official-checkpoint-overrides.csv)).
+  chính thức thay thế ([overrides](../../archive/results-legacy/10k-bert-official-checkpoint-overrides.csv)).
 
 - **Checkpoint trung gian:** [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **22/23 VERIFIED**; 1 mất:
   mixed1 s42 R43 `khunglongtrex/teasel-causeway/1` (account bị khóa trước khi pull; chuỗi đã thay bằng yarrow-causey → causey-moorland1).
@@ -186,7 +197,7 @@ exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint
 
 ## 25/11 — Audited 10k single-model artifact supplement
 
-[Six model archives and per-run checksums](../../results/artifacts/10k-final-artifacts/README.md) for private GitHub `main`. All 241 configs and histories, 217 R50 and 14 CANPerFL R10 confusion matrices. The remaining ten matrices are inaccessible on Kaggle (HTTP 403). No checkpoints or mixed-model results in this supplement.
+[Six model archives and per-run checksums](../../artifacts/10k-results/10k-final-artifacts/README.md) for private GitHub `main`. All 241 configs and histories, 217 R50 and 14 CANPerFL R10 confusion matrices. The remaining ten matrices are inaccessible on Kaggle (HTTP 403). No checkpoints or mixed-model results in this supplement.
 
 ## 24/11 — 10k single-model FL snapshot
 

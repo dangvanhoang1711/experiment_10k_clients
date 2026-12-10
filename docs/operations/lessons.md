@@ -147,6 +147,46 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
 
 ## Collect, poll và máy local
 
+- 09/12 máy tắt sạch (systemd poweroff) lúc 00:08 ngày 09/12 và chỉ bật lại lúc 08:25. `driver.py loop` và `collect_count.py` chạy bằng `nohup`, không tự khởi động lại, nên ~8 h không ai pull. Lúc đó 20 kernel đã COMPLETE nhưng chưa collect. Ổ ORICO cũng không mount.
+  Đây không phải lỗi mạng. Sau mỗi boot làm theo thứ tự:
+  1. `journalctl --list-boots`: xem máy tắt từ lúc nào.
+  2. `ps -eo pid,args | grep "[p]ython runs/mobihet-dtabl"`: kiểm tiến trình còn sống không.
+  3. Mount ORICO.
+  4. Chạy lại hai tiến trình bằng `~/Tools/miniconda3/envs/nckh/bin/python`. Sau boot shell không có `python` trên PATH.
+  Driver đọc lại ledger. Kernel COMPLETE vẫn kéo được từ Kaggle, nên không mất output.
+- 09/12 `kernel_registry.py active --refresh` crash `TimeoutExpired` khi một owner treo quá 60 s (Kaggle trả chậm sau boot; gọi lại riêng owner đó chỉ mất 6 s).
+  Cả lượt refresh mất, dù status đã ghi cho các owner trước. Đã sửa `query()`: timeout trả `QUERY_ERROR` cho owner đó rồi đi tiếp. Bản sửa áp cho ba bản copy skill.
+  `QUERY_ERROR` nghĩa là chưa biết, không phải slot trống.
+- 09/12 sáng mạng tới Kaggle chập chờn: DNS ổn, ping 0% mất gói nhưng RTT 28–227 ms, khoảng 1/6 request `curl` timeout 20 s ngay từ bước kết nối.
+  - `pull_kernel_output.py` gặp `ConnectTimeout` ở bước liệt kê output rồi trả `PULL_PENDING`.
+  - Pull chỉ đạt 7 MiB/s (đêm 08/12 là 71–73 MiB/s).
+  - Driver tự thử lại sau 5 phút. Không coi kernel đó là lỗi, không push lại.
+- 09/12 18:xx sau reboot, driver 8 kernel × `-j 64` (khoảng 140 kết nối 443): 4 kernel liên tiếp `PULL_PENDING` do `ConnectTimeout`, curl từ máy timeout 2/5.
+  Đo 60–90 s mỗi cấu hình (`du` trước/sau, probe curl 2 s):
+  - không pull: curl vẫn timeout 15%. Lỗi kết nối một phần do mạng/Kaggle, không chỉ do số luồng.
+  - 1×8: 10 MiB/s; 2×16: 22 MiB/s; 4×8: 20 MiB/s; 4×16: 17 MiB/s; 2×32: 13 MiB/s. Trần khoảng 20 MiB/s, thêm luồng không tăng.
+  - Chốt `DTABL_PULL_WORKERS=4`, `DTABL_PULL_JOBS=8` (mặc định trong `driver.py`). Mạng nhanh lại thì nâng qua biến môi trường.
+  - Lỗi `Authentication required` sau `ConnectTimeout` ở `GenerateAccessToken` là mạng, không phải token. `collect_one` thử pull 3 lần cách 30 s rồi mới `PULL_PENDING`.
+- 09/12 driver chuyển sang chạy đồng thời (owner):
+  - Tối đa 4 kernel pull/audit/backup cùng lúc, mỗi kernel `-j 8` (từ 09/12 tối; trước đó `-j 64`). Audit chạy tuần tự vì `audit_job` đổi `MOBIHET_HP` toàn cục.
+  - Luồng push chạy `continue_runs` trước `launch`. Account có run chờ nối phiên được giữ slot cho phiên nối.
+  - Mốc 15 phút tính từ lần đầu thấy COMPLETE (`complete_seen`), không tính từ lúc audit xong.
+  - Mọi lần ghi ledger đều đọc lại file dưới lock.
+- 09/12 nối phiên chéo account (owner muốn xong trong tuần). Ô nào chủ cũ còn < 3 h, hoặc đã đủ 2 session, thì chuyển sang account khác còn slot.
+  - Ô dài chỉ lên account HIGH.
+  - Single dùng `build_single(parent_urls=…)`. Notebook bật internet, tải 8 luồng từ URL output đã ký của parent:
+    - file tải: manifest gốc + thư mục run, bỏ `snapshots/` và `models/` (đã có trên Release);
+    - kiểm size + SHA-256 với receipt Release (file state) và bản pull trên ORICO (file khác), rồi resume từ `/kaggle/temp/parent`.
+  - Mixed dùng `parent_urls` có sẵn của `build_mixed_fl`.
+  - Notebook chứa URL để quyền 0600.
+  - Đã thử với bert NB s42 R35: 44 file; `rounds.jsonl` và `source_manifest.json` tải về khớp SHA; `state.pt` đúng 1.634.421.899 byte qua Range.
+- 09/12 push `hiulhuy/sage-valley` trả `CalledProcessError` không kèm version, `missing()` không trả 404, nên driver báo `REVIEW_REQUIRED` và dừng push.
+  Registry lại ghi push accepted v1 và `kernels status` trả RUNNING. Cách xử lý: dừng driver, ghi `version=1` vào `submissions.json`, chạy lại.
+  Tuyệt đối không push lại slug đó.
+- 09/12 10:22 lúc mạng chập chờn, `dataset-access` của một account timeout 90 s và ném `TimeoutExpired`. Lỗi làm hỏng cả lượt `continue_runs`.
+  Đã sửa: `access_ok()` và kiểm capacity bắt timeout, coi như account đó tạm không dùng được rồi xét account kế tiếp.
+  Mọi lời gọi mạng trong vòng lặp push phải chỉ làm hỏng phần việc của account đó, không làm hỏng cả bước.
+
 - 15/11 GitHub Actions dispatcher: Kaggle SDK2.2.4/0.1.37 `kernels_list_with_response`
   có thể trả `enable_gpu=False`/`current_version_number=0` mặc định dù kernel GPU/version1 thật.
   Không dùng các field listing này để suy slot trống hoặc version parent; lấy metadata kernel cho version.
@@ -204,3 +244,51 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   (`kaggle_mixed_10k.py run --method mobihet`) ghi phiên nối bằng `parent`.** Run MobiHet của owner trong danh sách recovery
   (`sunny070306`) bị auto_continue thử nối lại mỗi lượt loop (chỉ hỏng vì lỗi xác thực) → nguy cơ push phiên nối trùng.
   Đã sửa: run nào là `parent` của job khác cũng tính là đã nối. Hai công cụ nối cùng chạy trong một loop phải dùng chung một dấu hiệu.
+- **08/12/2026: Kaggle từ chối push khi account đã có 2 GPU batch session, kể cả session của project khác.**
+  Lỗi trả về là `Maximum batch GPU session count of 2 reached.`; reply `confirm_http_403`; không có kernel nào được tạo (status 404).
+  Ở đây `slots()` đếm thiếu session của project khác trên levanloc1806.
+  `mobihet_single_10k.exists()` chỉ đọc dòng cuối của output; với 404 thì dòng cuối là dòng gợi ý, nên hàm retry rồi raise chứ không trả `False`.
+  Đã sửa trong driver ablation: helper `missing()` đọc toàn bộ output; khi gặp 404 thì bỏ entry, bỏ account và push ô đó sang account kế (`PUSH_REFUSED`).
+- **08/12/2026: account "ưu tiên cao" cũng hay đủ 2 GPU batch session vì đang chạy kernel của project khác.**
+  Registry không ghi các kernel đó, nên `slots()` đếm thiếu, và chỉ biết lúc push bị từ chối (`confirm_http_403`).
+  Driver xử lý bằng `PUSH_REFUSED`: bỏ account đó trong lượt hiện tại và thử lại ở lượt sau.
+  Đừng dừng driver ngay sau một dòng `PUSH ... None`: phải đợi dòng `PUSH_REFUSED`, nếu không entry chưa xác nhận sẽ còn lại và chặn `launch()`.
+- **09/12/2026: tắt máy khi ORICO (exFAT) chưa unmount sạch làm hỏng file đang pull dở, dù file có đủ kích thước.**
+  Mount sau boot báo `exFAT-fs (sda2): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.`.
+  Kernel `iamabighotdog/nutmeg-outpost/1` (bert NC s41) đang pull lúc tắt máy. Sau boot, `pull_kernel_output.py` nối tiếp `.part` bằng Range.
+  Kết quả là `state.pt`/`state_rank1.pt` đúng size nhưng không phải zip hợp lệ (`state_rank1.pt` có đuôi toàn byte 0).
+  Audit vẫn PASS vì chỉ đọc metric và round, và một lần đọc qua page cache cho SHA khác lần đọc thẳng từ đĩa. Backup bắt được lỗi vì digest lệch.
+  Kiểm theo size không phát hiện được lỗi này. Sau một lần unmount bẩn: dừng driver, cho người dùng chạy `fsck.exfat`, rồi kiểm `zipfile.testzip()`
+  cho mọi `.pt` còn trên ổ và các bản Release đã backup sau boot. Những kernel đang pull dở lúc tắt máy thì xóa hoặc dời bản local và pull lại toàn bộ.
+  Trước khi tắt máy: dừng driver, `sync`, rồi `udisksctl unmount -b /dev/sda2`.
+- **10/12/2026: pull chậm vì mỗi file chỉ tải bằng một HTTP stream, không phải vì thiếu luồng.** `pull_kernel_output.py -j` là số
+  *file* tải song song. Mỗi file `state*.pt` 2–8 GB chạy một stream, khoảng 7,5 MiB/s qua WARP, nên phần cuối mỗi kernel chỉ còn khoảng 5 MiB/s.
+  Bench Range trên một file Kaggle output: 1 stream 7,5 MiB/s; 4 stream 30; 8 stream 55; 16 stream 53; 32 stream 51.
+  Đã thêm `--segments N` (mặc định 1, tức tắt): file ≥ `--segment-min` (256 MiB) được chia N đoạn Range tải song song vào `.segK`,
+  mỗi đoạn tự nối tiếp, ghép thành `.part` rồi mới đổi tên. Thử với file 2,7 GB: 47 MiB/s, SHA khớp biên nhận Release, CRC zip OK; ngắt giữa chừng rồi chạy lại vẫn khớp.
+  Driver ablation dùng `DTABL_PULL_SEGMENTS=8`. Upload Release (8 part × `gh`) đạt khoảng 20–30 MiB/s, bằng trần upload đo được, nên không cần sửa.
+- **10/12/2026: `/tmp` là tmpfs 7,7 GB (RAM). Không tải checkpoint vào scratchpad** (`/tmp/claude-1000/...`): file 8 GB làm đầy `/tmp`, và mọi lệnh Bash mất output.
+  File tạm lớn để trên NVMe (`~/.cache/...`), xóa ngay sau khi dùng.
+- **10/12/2026: `pgrep -f`/`pkill -f` với mẫu chữ thường sẽ khớp cả shell đang chạy chính lệnh đó** (dòng lệnh của shell chứa mẫu),
+  nên script tự giết mình giữa chừng (ví dụ trước khi kịp khởi động lại driver). Dùng mẫu `driver.p[y]`, `release-state[s].py`, hoặc kill đúng PID.
+- **10/12/2026 02:2x: sau khi bật pull chia đoạn, nút cổ chai chuyển từ mạng sang ổ ORICO.** `iostat`: ổ ghi chỉ khoảng 3,7 MB/s, bận 85%, `w_await` khoảng 450 ms,
+  `r_await` khoảng 500 ms; kernel không báo lỗi. Từ lúc boot ổ đã nhận khoảng 367 GB ghi. Đây là SSD qua USB (UAS 5 Gbps), exFAT, có thể không TRIM,
+  nên có khả năng bộ nhớ đệm ghi đã cạn và SSD đang tự dọn khối (chưa xác nhận). Mỗi byte được ghi 3 lần (`.segK`, ghép `.part`, bản sao `staging/` để upload).
+  Đã chuyển `staging` của backup sang NVMe (`~/.cache/dtabl-staging`, `DTABL_STAGING`) và upload 4 part song song.
+  Khi ổ chậm: đo `iostat -dxm sda`; owner có thể chạy `sudo fstrim -v /run/media/odixe/ORICO` (chưa thử).
+- **10/12/2026 chiều: pull chậm vì đường FPT → WARP mất gói, không phải vì máy hay code.** Wi‑Fi tới router ổn (2–22 ms), nhưng WARP (MASQUE)
+  báo `Network: unstable`, mất ~2,5% gói, RTT 1,3–3,3 s, tự tạo lại giao diện; mỗi lần như vậy mọi stream pull đứt (`ChunkedEncodingError`),
+  tổng tốc độ còn 0–3 MiB/s. Tắt WARP còn tệ hơn: GCS (output Kaggle) đi thẳng qua FPT chỉ ~0,1 MiB/s mỗi stream.
+  Cách đã giúp: `warp-cli --accept-tos disconnect && connect` (RTT 1,8 s → 81 ms), rồi `warp-cli --accept-tos tunnel protocol set WireGuard`
+  (ổn định hơn, ~8 MiB/s). Kiểm nhanh: `warp-cli --accept-tos status` (dòng `Network:`), `ping -c5 1.1.1.1`, so với `ping` router.
+  Sau khi đứt mạng, pull treo tối đa `--timeout` 120 s rồi driver tự pull lại, nối tiếp `.segK`; không cần làm tay.
+- **10/12/2026: owner muốn số trước, checkpoint sau.** Driver ablation có `DTABL_DEFER_BACKUP=1`: vẫn pull, audit, nối phiên, nhưng `backup()`
+  trả `BACKUP_PENDING` không upload. Lượt hoãn in lại dòng `AUDIT ... BACKUP_PENDING` mỗi 5 phút (monitor phải lọc lần đầu theo ref).
+  Single-model cần nối chéo account phải có biên nhận Release, nên khi hoãn backup chỉ nối được cùng account. Xong số thì chạy lại driver không cờ.
+- **10/12/2026: upload Release quá nhiều luồng trên đường ~5 MiB/s → `HTTP 408 Upload body timed out due to inactivity`.** Driver ablation chạy
+  4 ô × 4 part = 16 `gh release upload` cùng lúc, mỗi luồng ~300 KiB/s; 15 lần 408 + `TLS handshake timeout` trong ~1 h, mỗi lần mất cả part tới 2 GB
+  và `release-states.py` bỏ cả ô (driver thử lại lượt sau). Asset dở để lại `state=starter`; `release-states.py` tự xóa (`stale`) trước khi upload lại.
+  Khi uplink thấp: `DTABL_PULL_WORKERS=1` (1 ô × 4 part). Dừng driver chạy bằng `setsid`: `kill -- -<PGID>` để dừng cả các `gh` con.
+- **10/12/2026: backup của driver ablation chỉ quét thư mục run (`training/`), bỏ sót state smoke R1/R2 của phiên mixed đầu** (27 phiên, ~3 GiB `smoke/checkpoint-r00*/`).
+  Phát hiện khi đếm `.pt` còn lại sau khi mọi biên nhận đã đủ. Đã backup bằng `release-states.py --run-dir <pull>/smoke --name <ô>-r002-smoke` (biên nhận `release-receipts/smoke/`).
+  Trước khi tuyên bố "đã backup đủ": `find <pull> -name '*.pt'` phải rỗng sau khi xóa các file đã khớp SHA với biên nhận.

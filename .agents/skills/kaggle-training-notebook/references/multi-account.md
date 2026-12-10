@@ -39,7 +39,8 @@ high-quota account is free capacity, and a run does not need its whole budget in
 - Cross-account chains need a private dataset for the state (8.5 GB here) and are worth it only when the same owner cannot resume soon.
 - Each extra session repeats startup; see the federated-training-speed skill, "Session startup".
 - Pull the final state of every completed session in its collect (owner 04/12/2026), then back it up; never delete those kernel
-  versions. Only the latest round's state exists in each session output. A state left only on Kaggle is lost with the account.
+  versions. Only the latest round's state exists in each session output. A state left only on Kaggle is lost with the account
+  (5k: 14 baseline and 8 DT endpoints lost when their accounts died).
 
 ## Concurrent owner-scoped commands
 

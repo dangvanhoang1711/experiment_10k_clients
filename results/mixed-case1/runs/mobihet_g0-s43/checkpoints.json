@@ -3,7 +3,202 @@
   "scenario": "mixed-case1",
   "method": "mobihet_g0",
   "seed": 43,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "mixed-case1",
+    "method": "G0",
+    "seed": "43",
+    "round": "50",
+    "ref": "nguynkhacao/orchid-verge/1",
+    "release": "checkpoints-10k-mobihet-ablation-g0-v1",
+    "files": "5",
+    "bytes": "8473842128",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-mixed-case1-g0-s43-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-checkpoint.json",
+      "size": 307,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-config.json",
+      "size": 6578,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-manifest.json",
+      "size": 1995,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-rounds.jsonl",
+      "size": 13039,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-state_rank0.pt",
+      "size": 97596293,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r002-smoke-state_rank1.pt",
+      "size": 94266757,
+      "category": "INTERMEDIATE",
+      "round": 2
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-checkpoint.json",
+      "size": 308,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-config.json",
+      "size": 103523,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-manifest.json",
+      "size": 2838,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-rounds.jsonl",
+      "size": 318261,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank0.pt.part003",
+      "size": 313962281,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r047-state_rank1.pt.part003",
+      "size": 190259781,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-checkpoint.json",
+      "size": 308,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-config.json",
+      "size": 103523,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-manifest.json",
+      "size": 2841,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-rounds.jsonl",
+      "size": 338635,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank0.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank0.pt.part003",
+      "size": 313962281,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-g0-v1",
+      "asset": "10k-mixed-case1-g0-s43-r050-state_rank1.pt.part003",
+      "size": 190259781,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }

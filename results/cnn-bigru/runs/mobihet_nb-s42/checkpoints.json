@@ -3,7 +3,188 @@
   "scenario": "cnn-bigru",
   "method": "mobihet_nb",
   "seed": 42,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "NB",
+    "seed": "42",
+    "round": "50",
+    "ref": "qwerasdf3004/thyme-cloister/1",
+    "release": "checkpoints-10k-mobihet-ablation-nb-v1",
+    "files": "5",
+    "bytes": "4906407383",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-cnn-bigru-attention-nb-s42-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-config.json",
+      "size": 2356,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-manifest.json",
+      "size": 2928,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-models.tar",
+      "size": 87705600,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-rounds.jsonl",
+      "size": 34739,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-state.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-state.pt.part002",
+      "size": 453177611,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r022-state_rank1.pt.part002",
+      "size": 452605121,
+      "category": "INTERMEDIATE",
+      "round": 22
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-config.json",
+      "size": 2356,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-manifest.json",
+      "size": 2969,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-models.tar",
+      "size": 95682560,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-rounds.jsonl",
+      "size": 73154,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-state.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-state.pt.part002",
+      "size": 453177611,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r046-state_rank1.pt.part002",
+      "size": 452605121,
+      "category": "INTERMEDIATE",
+      "round": 46
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-config.json",
+      "size": 2356,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-manifest.json",
+      "size": 2536,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-models.tar",
+      "size": 15953920,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-rounds.jsonl",
+      "size": 79575,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-state.pt.part002",
+      "size": 453177611,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s42-r050-state_rank1.pt.part002",
+      "size": 452605121,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }

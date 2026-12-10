@@ -7,7 +7,5 @@
   "rounds_history_status": "EXACT",
   "rounds_history_source": "tuntrnhvminh/alder-gully/1::training/rounds.jsonl::",
   "metrics_match_table": true,
-  "missing_fields": [
-    "final_checkpoint_inventory"
-  ]
+  "missing_fields": []
 }

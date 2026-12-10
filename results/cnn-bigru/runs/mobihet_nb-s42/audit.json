@@ -7,7 +7,5 @@
   "rounds_history_status": "EXACT",
   "rounds_history_source": "buidinh0303/indigo-isle/1::cnn-bigru-attention-10k-fl-mobihet-nb-s42/rounds.jsonl + thuyanh316/teal-wold/1::cnn-bigru-attention-10k-fl-mobihet-nb-s42/rounds.jsonl + qwerasdf3004/thyme-cloister/1::cnn-bigru-attention-10k-fl-mobihet-nb-s42/rounds.jsonl::",
   "metrics_match_table": true,
-  "missing_fields": [
-    "final_checkpoint_inventory"
-  ]
+  "missing_fields": []
 }

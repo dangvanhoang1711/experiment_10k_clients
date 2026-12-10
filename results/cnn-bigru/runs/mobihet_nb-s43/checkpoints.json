@@ -3,7 +3,76 @@
   "scenario": "cnn-bigru",
   "method": "mobihet_nb",
   "seed": 43,
-  "final": "MISSING",
+  "final": {
+    "project": "10k",
+    "scenario": "cnn-bigru",
+    "method": "NB",
+    "seed": "43",
+    "round": "50",
+    "ref": "dangthiet/jasper-knoll/1",
+    "release": "checkpoints-10k-mobihet-ablation-nb-v1",
+    "files": "5",
+    "bytes": "5089785307",
+    "backup": "VERIFIED",
+    "evidence": "runs/mobihet-dtabl-10k-20261208/release-receipts/10k-cnn-bigru-attention-nb-s43-r050.json"
+  },
   "intermediate": [],
-  "release_assets": []
+  "release_assets": [
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-config.json",
+      "size": 2356,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-manifest.json",
+      "size": 3545,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-models.tar",
+      "size": 199331840,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-rounds.jsonl",
+      "size": 79579,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-state.pt.part002",
+      "size": 453177611,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-10k-mobihet-ablation-nb-v1",
+      "asset": "10k-cnn-bigru-attention-nb-s43-r050-state_rank1.pt.part002",
+      "size": 452605121,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
 }
