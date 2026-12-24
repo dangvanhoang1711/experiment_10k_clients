@@ -1,5 +1,11 @@
 # Git và DVC — VeReMi 10k
 
+## Ngừng dùng DVC — 24/12/2026
+
+Đã gỡ 7 pointer `.dvc` và cấu hình DVC khỏi Git. Dữ liệu nằm ở Release `checkpoints-10k-mixed-v1`, chỉ mục `10k-dvc-full-checkpoint-index-20261202.json`.
+Pointer cũ còn ở commit `e588212`.
+Các mục nhắc DVC bên dưới là lịch sử, lệnh `dvc pull` không còn dùng được.
+
 Checkpoint training trên DVC dùng một thư mục cho mỗi chuỗi run, giữ riêng từng
 exact version và round. [Cấu trúc và cách kiểm](run-layout.md#checkpoint-trên-dvc).
 
