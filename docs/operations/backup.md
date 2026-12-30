@@ -1,5 +1,10 @@
 # Git và DVC — VeReMi 10k
 
+## Dọn OneDrive — 30/12/2026
+
+OneDrive không còn dữ liệu của repo này. File cuối, Git bundle `experiment_10k_clients.bundle`, đã xóa sau khi kiểm mọi head (`0f90eed` (main), `05b29d5` (mixedcase)) đều nằm trong nhánh trên GitHub.
+Nguồn khôi phục: Git trên GitHub, checkpoint/kết quả trên GitHub Release. Các mục nhắc bundle/OneDrive bên dưới là lịch sử.
+
 ## Ngừng dùng DVC — 24/12/2026
 
 Đã gỡ 7 pointer `.dvc` và cấu hình DVC khỏi Git. Dữ liệu nằm ở Release `checkpoints-10k-mixed-v1`, chỉ mục `10k-dvc-full-checkpoint-index-20261202.json`.

@@ -4,6 +4,13 @@ Trạng thái chung 5k + 10k: **[bàn giao chung](../../../experiment/docs/opera
 Lịch sử: [ablation đang chạy, 10/12 07:30](../../archive/docs/continue-10k-20261210-ablation-running.md) ·
 [trước khi rút gọn, 05/12](../../archive/docs/continue-10k-20261205-before-cleanup.md) · [đến 29/11](../../archive/docs/continue-10k-20261129.md).
 
+## 24/12/2026 — mất account Kaggle
+
+Không có kernel nào cần chạy lại. 31 kernel 10k trong registry thuộc account đã mất đều đã có biên nhận/kết quả, hoặc là bản đã hủy có chủ ý.
+Output gốc trên Kaggle của các account đó không còn, nên dùng bản Release và ORICO.
+Dataset 10k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-10k-clients` (cùng byte, 4 sidecar khớp SHA trong contract). Notebook mới phải mount owner này. **Không sửa trường `dataset` trong `dataset_contract.json`**: nó nằm trong `CONTRACT_SHA256`, đổi là cache/checkpoint cũ bị từ chối.
+Danh sách account và phần 5k: [bàn giao chung](../../../experiment/docs/operations/continue.md).
+
 ## Đã chốt
 
 - Mixed **45/45** baseline R50, single-model **252/252** (BERT 42/42 chấm lại từ checkpoint R50 chính thức), MobiHet DT **27/27** R50.

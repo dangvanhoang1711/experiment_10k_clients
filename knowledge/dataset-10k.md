@@ -1,6 +1,7 @@
 # Locked 10k dataset — 21/11/2026
 
-Source: https://www.kaggle.com/datasets/odixe0502/veremi-nextgen-v4-scaled-10k-clients
+Source (re-upload 30/12/2026, same bytes; original owner account lost): https://www.kaggle.com/datasets/trietbackup/veremi-nextgen-v4-scaled-10k-clients
+Keep `dataset` in dataset_contract.json unchanged: it is part of CONTRACT_SHA256.
 
 Actual population **10,003 clients**, IDs 0..10002, from **5,343 parent vehicles**.
 The 1,165 largest vehicles each become five subclients, label-wise Dirichlet alpha0.1,
