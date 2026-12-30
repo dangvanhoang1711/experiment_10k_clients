@@ -18,6 +18,7 @@ import nbformat
 
 ROOT = str(Path(__file__).resolve().parents[1])
 CONTRACT = json.load(open(os.path.join(ROOT, "knowledge", "dataset_contract.json")))
+DATASET_SOURCE = "trietbackup/veremi-nextgen-v4-scaled-10k-clients"  # Kaggle mount; the contract keeps the locked identity
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
 
 REPO = "https://github.com/dangvanhoang1711/fl_dagsnet_veremi_10000clients.git"
@@ -134,7 +135,7 @@ def main():
     ap.add_argument("--owner", required=True)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--method", default="fedavg")
-    ap.add_argument("--dataset", default=CONTRACT["dataset"], choices=[CONTRACT["dataset"]], help="locked 10003-client dataset")
+    ap.add_argument("--dataset", default=DATASET_SOURCE, choices=[DATASET_SOURCE], help="locked 10003-client dataset (Kaggle mount)")
     ap.add_argument("--wandb", action="store_true", help="require embedded W&B credential; default off")
     ap.add_argument("--run", default="", help="run dir name (default slug); keep it across resume sessions")
     ap.add_argument("--rounds", type=int, default=50)

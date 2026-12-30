@@ -3,7 +3,7 @@ import ast
 import json
 from pathlib import Path
 import nbformat
-from build_mixed_fl import IMAGE, DATASET
+from build_mixed_fl import IMAGE, DATASET_SOURCE
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,7 +89,7 @@ print(status,flush=True)
     nbformat.write(nb,dest/(slug+'.ipynb'))
     meta=dict(id=owner+'/'+slug,title=slug,code_file=slug+'.ipynb',language='python',kernel_type='notebook',
               is_private=True,enable_gpu=True,enable_internet=True,machine_shape='NvidiaTeslaT4',docker_image=IMAGE,
-              dataset_sources=[DATASET],kernel_sources=[],competition_sources=[])
+              dataset_sources=[DATASET_SOURCE],kernel_sources=[],competition_sources=[])
     (dest/'kernel-metadata.json').write_text(json.dumps(meta,indent=2))
     return dict(case=job['case'],method=job['method'],seed=job['seed'],owner=owner,slug=slug,
                 artifact_slug=old,parent=job['ref'],parent_version=job['version'],resume_round=round_no,

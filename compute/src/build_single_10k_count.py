@@ -23,6 +23,7 @@ from scripts.build_mixed_fl import IMAGE  # noqa: E402
 from scripts.compute.single_10k_count import BACKBONES, jobs, panel  # noqa: E402
 
 DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
+DATASET_SOURCE = "trietbackup/veremi-nextgen-v4-scaled-10k-clients"  # Kaggle mount; DATASET stays the locked contract identity
 CLIENTS = ROOT/"runs/mixed-10k/dataset/clients.parquet"
 # heavier jobs first so the two GPU queues finish close together
 WEIGHT = {"nilm": 6, "apfed": 6, "pfedes": 8, "perfedskd": 5, "v2x_htfl": 5, "fd_ids": 4, "fedtgp": 4, "tinyproto": 4,
@@ -142,7 +143,7 @@ assert all(v == "done" for v in status.values()), status
     nbformat.write(nb, path)
     meta = dict(id=f"{owner}/{slug}", title=slug, code_file=path.name, language="python", kernel_type="notebook",
                 is_private=True, enable_gpu=True, enable_internet=False, machine_shape="NvidiaTeslaT4",
-                docker_image=IMAGE, dataset_sources=[DATASET], kernel_sources=[], competition_sources=[])
+                docker_image=IMAGE, dataset_sources=[DATASET_SOURCE], kernel_sources=[], competition_sources=[])
     (folder/"kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     return {"owner": owner, "slug": slug, "ref": f"{owner}/{slug}", "backbone": backbone, "jobs": names,
             "gpu_queues": queues, "hours": hours, "directory": str(folder), "source_sha256": total.hexdigest(),

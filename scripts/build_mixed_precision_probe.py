@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import nbformat
-from build_mixed_fl import IMAGE, DATASET
+from build_mixed_fl import IMAGE, DATASET_SOURCE
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--owner',default='haivohoanggg')
@@ -68,6 +68,6 @@ dest=Path('notebooks')/slug;dest.mkdir(exist_ok=True)
 nbformat.write(nb,dest/(slug+'.ipynb'))
 meta=dict(id=owner+'/'+slug,title=slug,code_file=slug+'.ipynb',language='python',kernel_type='notebook',
     is_private=True,enable_gpu=True,enable_internet=True,machine_shape='NvidiaTeslaT4',docker_image=IMAGE,
-    dataset_sources=[DATASET],kernel_sources=[],competition_sources=[])
+    dataset_sources=[DATASET_SOURCE],kernel_sources=[],competition_sources=[])
 (dest/'kernel-metadata.json').write_text(json.dumps(meta,indent=2))
 print(dest)

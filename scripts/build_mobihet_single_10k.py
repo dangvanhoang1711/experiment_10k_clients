@@ -28,6 +28,7 @@ from scripts.build_mixed_fl import IMAGE  # noqa: E402
 from scripts.run_mixed_fl import MOBIHET_HP  # noqa: E402
 
 DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
+DATASET_SOURCE = "trietbackup/veremi-nextgen-v4-scaled-10k-clients"  # Kaggle mount; DATASET stays the locked contract identity
 BUDGET_SHA256 = "3c18cc34694472d5e1b46a701a2522efb5343c7db11885910e8ad51add08c795"   # ../mobihet + la_mode (as 5k BERT)
 BACKBONES = ("dagsnet", "bert", "cnn-bigru-attention", "mlp", "tabm", "sae")
 
@@ -150,7 +151,7 @@ print(json.dumps(status), flush=True)
     nbformat.write(nb, path)
     meta = dict(id=f"{owner}/{slug}", title=slug, code_file=path.name, language="python", kernel_type="notebook",
                 is_private=True, enable_gpu=True, enable_internet=False, machine_shape="NvidiaTeslaT4",
-                docker_image=IMAGE, dataset_sources=[DATASET],
+                docker_image=IMAGE, dataset_sources=[DATASET_SOURCE],
                 kernel_sources=[parent.rsplit("/", 1)[0]] if parent else [], competition_sources=[])
     (folder/"kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     return dict(owner=owner, slug=slug, ref=f"{owner}/{slug}", backbone=backbone, seed=seed, session=session, attempt=attempt,

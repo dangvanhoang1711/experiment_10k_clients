@@ -17,7 +17,7 @@ import requests
 from kaggle.api.kaggle_api_extended import KaggleApi
 
 from audit_mixed_10k import audit, read, COMM
-from build_mixed_fl import DATASET, build
+from build_mixed_fl import DATASET_SOURCE, build
 from build_10k_plan import build_plan, CASES, MIXED_METHODS
 from cloud_dispatch import dispatcher
 
@@ -77,7 +77,7 @@ def child(args):
         from pull_kernel_output import listing
         print(json.dumps(dispatcher.read_call(lambda: listing(args.value))[1]))
     elif args.op == "dataset-access":
-        files = dispatcher.read_call(lambda: api.dataset_list_files(DATASET, page_size=100))
+        files = dispatcher.read_call(lambda: api.dataset_list_files(DATASET_SOURCE, page_size=100))
         assert files.files, "Dataset listing is empty"
         print("OK")
     elif args.op == "capacity":

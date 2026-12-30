@@ -8,7 +8,7 @@ Lịch sử: [ablation đang chạy, 10/12 07:30](../../archive/docs/continue-10
 
 Không có kernel nào cần chạy lại. 31 kernel 10k trong registry thuộc account đã mất đều đã có biên nhận/kết quả, hoặc là bản đã hủy có chủ ý.
 Output gốc trên Kaggle của các account đó không còn, nên dùng bản Release và ORICO.
-Dataset 10k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-10k-clients` (cùng byte, 4 sidecar khớp SHA trong contract). Notebook mới phải mount owner này. **Không sửa trường `dataset` trong `dataset_contract.json`**: nó nằm trong `CONTRACT_SHA256`, đổi là cache/checkpoint cũ bị từ chối.
+Dataset 10k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-10k-clients` (cùng byte, 4 sidecar khớp SHA trong contract). Builder đã mount owner này qua `DATASET_SOURCE` (30/12); `DATASET`/contract giữ danh tính cũ. Bản local: ORICO `/run/media/odixe/ORICO/mobihet-features-data/{v4-scaled,v4-scaled-10k}`, truy cập qua symlink trong `mobihet-features/data/` (phải mount ORICO). Chạy local/test đặt `V4_ROOT=/home/odixe/project/mobihet-features/data/v4-scaled-10k` vì `find_root` của repo này chỉ tự dò `/kaggle/input`. **Không sửa trường `dataset` trong `dataset_contract.json`**: nó nằm trong `CONTRACT_SHA256`, đổi là cache/checkpoint cũ bị từ chối.
 Danh sách account và phần 5k: [bàn giao chung](../../../experiment/docs/operations/continue.md).
 
 ## Đã chốt

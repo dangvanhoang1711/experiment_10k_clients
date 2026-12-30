@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from core.model_assignment import CASES, DATASET, load_assignment
 from scripts.build_10k_plan import MIXED_METHODS as METHODS
 
+DATASET_SOURCE = "trietbackup/veremi-nextgen-v4-scaled-10k-clients"  # Kaggle mount; DATASET stays the locked contract identity
 ASSIGNMENTS = ROOT / "results/mixed-model-10k-v1"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
@@ -219,7 +220,7 @@ print((out/"RUN_STATUS.json").read_text(), flush=True)
     nbformat.write(notebook, path)
     metadata = dict(id=f"{owner}/{slug}", title=slug, code_file=path.name, language="python",
                     kernel_type="notebook", is_private=True, enable_gpu=True, enable_internet=parent_urls is not None,
-                    machine_shape="NvidiaTeslaT4", docker_image=IMAGE, dataset_sources=[DATASET],
+                    machine_shape="NvidiaTeslaT4", docker_image=IMAGE, dataset_sources=[DATASET_SOURCE],
                     kernel_sources=[parent["ref"]] if parent and parent_urls is None else [], competition_sources=[])
     (folder/"kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return {**manifest, "owner": owner, "slug": slug, "directory": str(folder),

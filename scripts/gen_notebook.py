@@ -21,7 +21,7 @@ import nbformat
 
 ROOT = str(Path(__file__).resolve().parents[1])
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-10k-clients"
+DATASET = "trietbackup/veremi-nextgen-v4-scaled-10k-clients"
 REPO = "https://github.com/dangvanhoang1711/experiment_10k_clients.git"
 WANDB_PROJECT = "fl-dagsnet-veremi-v2"
 
